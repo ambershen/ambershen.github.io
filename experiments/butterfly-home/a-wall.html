@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · The wall — Amber Shen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shared.css">
+<style>
+  .tag { position: fixed; left: 0; top: 0; z-index: 4; pointer-events: auto; white-space: nowrap; text-decoration: none;
+         font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text);
+         opacity: .55; transition: opacity .35s; will-change: transform; padding: 6px; }
+  .tag::before { content: ''; display: inline-block; width: 18px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 8px; opacity: .6; }
+  .tag.on, .tag:focus-visible { opacity: 1; }
+  .line { position: fixed; left: 28px; bottom: 30px; z-index: 3; margin: 0; max-width: 520px; pointer-events: none;
+          font: 300 clamp(30px, 3.4vw, 46px)/1.08 var(--serif); letter-spacing: -.01em; }
+  @media (max-width: 600px) { .line { left: 16px; bottom: 54px; right: 16px; } }
+</style>
+<script src="/artwork/living-butterfly/species-data.js"></script>
+<script src="/artwork/living-butterfly/sketch.js"></script>
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="/">Amber Shen</a>
+  <nav aria-label="Sections"><a href="/#work" data-key="work">Work</a><a href="/#sketchbook" data-key="sketchbook">Sketchbook</a><a href="/#video" data-key="video">Video</a><a href="/#about">About</a></nav>
+</header>
+<p class="line">I build new brushes from code and everyday materials.</p>
+<div id="tags"></div>
+<div class="veil"></div>
+<nav class="proto-switch" aria-label="Directions"><a href="./a-wall.html" aria-current="page">A</a><a href="./b-specimens.html">B</a><a href="./c-words.html">C</a><a href="./d-detect.html">D</a><a href="./d-detect.html?gray=full">D grey</a><a href="./e-panel.html">E</a></nav>
+<script type="module">
+  import { makeHouse, leave, cursorFor } from './common.js';
+  // A · The wall. The butterfly house as the home page: three guides fly among the others,
+  // each trailing the name of the part of the site it stands for. Hover one and it stays
+  // with you; click it and it carries you there.
+  const house = makeHouse({ count: 14, guide: { size: 1.35 } });
+  if (house) {
+    const tags = document.querySelector('#tags'), navLinks = [...document.querySelectorAll('.bar nav a[data-key]')];
+    let held = null;
+    for (const f of house.guides) {
+      const a = document.createElement('a');
+      a.className = 'tag'; a.href = f.guide.href; a.textContent = f.guide.label;
+      a.addEventListener('click', e => { e.preventDefault(); leave(house, f); });
+      a.addEventListener('pointerenter', () => hold(f));
+      tags.append(a); f.tag = a;
+    }
+    const hold = f => {
+      if (held === f) return;
+      if (held) house.setMode(held, 'free');
+      held = f;
+      if (f) house.setMode(f, 'hover', [f.x, f.drawY]);
+    };
+    house.onFrame(() => {
+      for (const f of house.guides) {
+        const s = f.scale;
+        f.tag.style.transform = `translate(${Math.round(f.x + s * 0.55)}px, ${Math.round(f.drawY + s * 0.5)}px)`;
+        const on = held === f;
+        f.tag.classList.toggle('on', on);
+        navLinks.find(l => l.dataset.key === f.guide.key)?.classList.toggle('lit', on);
+      }
+    });
+    // hover: the guide under the pointer stops to circle where it was caught
+    addEventListener('pointermove', () => {
+      const [x, y] = house.mouse, f = house.hit(x, y, { guidesOnly: true, reach: 1.4 });
+      if (f) hold(f);
+      else if (held && Math.hypot(x - held.x, y - held.drawY) > held.scale * 2.6) hold(null);
+    });
+    addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.4 });
+      if (f) leave(house, f);
+    });
+    cursorFor(house, { guidesOnly: true, reach: 1.4 });
+  }
+</script>
+</body>
+</html>

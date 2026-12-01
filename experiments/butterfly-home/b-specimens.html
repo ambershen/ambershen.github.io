@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Specimens — Amber Shen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shared.css">
+<style>
+  .line { position: fixed; left: 0; right: 0; top: 15vh; z-index: 3; margin: 0; text-align: center; pointer-events: none; padding: 0 16px;
+          font: 300 clamp(28px, 3vw, 42px)/1.1 var(--serif); letter-spacing: -.01em; }
+  .label { position: fixed; left: 0; top: 0; z-index: 4; width: 220px; margin-left: -110px; text-align: center; text-decoration: none;
+           padding: 8px 0; opacity: 0; transition: opacity 1.2s; }
+  .label.ready { opacity: 1; }
+  .label b { display: block; font: 400 30px/1 var(--serif); }
+  .label small { display: block; margin-top: 9px; font: 400 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
+  .label i { display: block; width: 1px; height: 18px; margin: 0 auto 10px; background: var(--line); transition: background .3s; }
+  .label.on small { color: var(--accent); }
+  .label.on i { background: var(--accent); }
+  @media (max-width: 600px) { .label b { font-size: 26px; } .line { top: 11vh; } }
+</style>
+<script src="/artwork/living-butterfly/species-data.js"></script>
+<script src="/artwork/living-butterfly/sketch.js"></script>
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="/">Amber Shen</a>
+  <nav aria-label="Sections"><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<p class="line">I build new brushes from code and everyday materials.</p>
+<div id="labels"></div>
+<div class="veil"></div>
+<nav class="proto-switch" aria-label="Directions"><a href="./a-wall.html">A</a><a href="./b-specimens.html" aria-current="page">B</a><a href="./c-words.html">C</a><a href="./d-detect.html">D</a><a href="./d-detect.html?gray=full">D grey</a><a href="./e-panel.html">E</a></nav>
+<script type="module">
+  import { makeHouse, leave, cursorFor } from './common.js';
+  // B · Specimens. Three butterflies fly in and settle in a row, like a case of pinned
+  // specimens, each over its label. Come close and one lifts off to flutter, painting
+  // around its place; click it and it flies off with you to that part of the site.
+  const house = makeHouse({ count: 5, size: 0.8, guide: { size: 1.9, orbit: 34 } });
+  if (house) {
+    const mobile = () => house.W < 640;
+    const spot = i => {                         // each specimen's place on the wall
+      const W = house.W, H = house.H;
+      if (mobile()) return [W / 2, H * (0.34 + i * 0.22)];
+      const gap = Math.min(W * 0.25, 360);
+      return [W / 2 + (i - 1) * gap, H * 0.52];
+    };
+    const labels = document.querySelector('#labels');
+    let held = null;
+    house.guides.forEach((f, i) => {
+      f.anchor = () => spot(i);
+      house.setMode(f, 'perch', () => spot(i));
+      const a = document.createElement('a');
+      a.className = 'label'; a.href = f.guide.href;
+      a.innerHTML = `<i></i><b></b><small></small>`;
+      a.querySelector('b').textContent = f.guide.label;
+      a.querySelector('small').textContent = `${f.g.palette} · No. ${f.n}`;
+      a.addEventListener('click', e => { e.preventDefault(); leave(house, f); });
+      a.addEventListener('pointerenter', () => hold(f));
+      a.addEventListener('focus', () => hold(f));
+      labels.append(a); f.label = a;
+    });
+    const hold = f => {
+      if (held === f) return;
+      if (held && held.mode !== 'leave') house.setMode(held, 'perch', held.anchor);
+      held = f;
+      if (f) house.setMode(f, 'hover', f.anchor);
+    };
+    house.onFrame(() => {
+      for (const f of house.guides) {
+        const [x, y] = f.anchor(), r = 95 * house.U * f.st.size * f.big;
+        f.label.style.transform = `translate(${Math.round(x)}px, ${Math.round(y + r * (mobile() ? 0.62 : 0.9))}px)`;
+        f.label.classList.toggle('on', held === f);
+        if (f.perched || performance.now() > 3500) f.label.classList.add('ready');
+      }
+    });
+    addEventListener('pointermove', e => {
+      if (e.target.closest('.label')) return;
+      let near = null;
+      for (const f of house.guides) {
+        const [x, y] = f.anchor();
+        if (Math.hypot(e.clientX - x, e.clientY - y) < 95 * house.U * f.big * 1.1) near = f;
+      }
+      hold(near);
+    });
+    addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.2 })
+        || house.guides.find(g => Math.hypot(e.clientX - g.anchor()[0], e.clientY - g.anchor()[1]) < 95 * house.U * g.big);
+      if (f) leave(house, f);
+    });
+    cursorFor(house, { guidesOnly: true, reach: 1.2 });
+  }
+</script>
+</body>
+</html>

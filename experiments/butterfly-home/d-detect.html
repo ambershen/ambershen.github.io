@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D · Detect — Amber Shen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shared.css">
+<style>
+  html, body { overflow: auto; height: auto; }
+  :root { --box: #d9b5a3; }
+  .hero { position: relative; height: 240vh; }
+  .line { position: sticky; top: calc(100vh - 150px); left: 0; z-index: 3; margin: 0 0 0 28px; max-width: 520px; pointer-events: none;
+          font: 300 clamp(30px, 3.4vw, 46px)/1.08 var(--serif); letter-spacing: -.01em; }
+
+  /* the detection layer: a box that follows each guide, its tag, and a line to its name in the rail */
+  #marks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+  #marks svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #marks line { stroke: var(--box); stroke-width: 1; }
+  .box { position: absolute; left: 0; top: 0; border: 1px solid var(--box); will-change: transform; }
+  .box b { position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; padding: 3px 5px 2px;
+           background: var(--box); color: #000; font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .box.on { border-width: 1.5px; }
+  /* 米字格: the diagonals and the middle lines, as on a specimen mount */
+  .box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .box svg line { stroke: var(--box); stroke-width: 1; stroke-dasharray: 3 4; opacity: .45; vector-effect: non-scaling-stroke; }
+  .box.on svg line { opacity: .7; }
+
+  /* the rail: just the names */
+  .rail { position: fixed; right: 0; top: 0; bottom: 0; width: 220px; z-index: 5; display: flex; flex-direction: column; justify-content: center; gap: 34px;
+          padding: 70px 28px 40px 0; opacity: 0; pointer-events: none; }
+  .rail.live { pointer-events: auto; }
+  .rail a { display: flex; align-items: baseline; gap: 12px; text-decoration: none; padding-left: 14px; position: relative; }
+  .rail a::before { content: ''; position: absolute; left: 0; top: 50%; width: 5px; height: 5px; margin-top: -2px; background: var(--box); }
+  .rail small { font: 400 10px/1 var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .rail span { font: 300 34px/1 var(--serif); transition: color .3s; }
+  .rail a.on span, .rail a:hover span { color: var(--accent); }
+
+  /* the plain index it settles into */
+  .list { position: relative; z-index: 6; background: #000; min-height: 100vh; padding: 16vh 28px 10vh; border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 60px 1fr auto; gap: 24px; align-items: baseline; padding: 30px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row small { font: 400 11px/1 var(--mono); letter-spacing: .1em; color: var(--muted); }
+  .row strong { font: 300 clamp(40px, 5vw, 72px)/1 var(--serif); transition: color .3s; }
+  .row em { font: 450 13px/1 var(--ui); font-style: normal; padding: 10px 16px; border: 1px solid var(--line); border-radius: 99px; align-self: center; transition: background .3s, color .3s, border-color .3s; }
+  .row:hover strong { color: var(--accent); }
+  .row:hover em { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  .proto-switch { z-index: 7; }
+  @media (max-width: 700px) {
+    .line { margin-left: 16px; top: calc(100vh - 230px); }
+    .rail { top: auto; left: 0; width: auto; flex-direction: row; justify-content: space-around; padding: 24px 16px 48px; gap: 0; }
+    .rail span { font-size: 24px; }
+    .list { padding: 10vh 16px; }
+    .row { grid-template-columns: 36px 1fr; }
+    .row em { display: none; }
+  }
+</style>
+<script src="/artwork/living-butterfly/species-data.js"></script>
+<script src="/artwork/living-butterfly/sketch.js"></script>
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="/">Amber Shen</a>
+  <nav aria-label="Sections"><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<div class="hero"><p class="line">I build new brushes from code and everyday materials.</p></div>
+<div id="marks" aria-hidden="true"><svg></svg></div>
+<nav class="rail" aria-label="Sections"></nav>
+<section class="list" aria-label="Index"><div id="rows"></div></section>
+<div class="veil"></div>
+<nav class="proto-switch" aria-label="Directions"><a href="./a-wall.html">A</a><a href="./b-specimens.html">B</a><a href="./c-words.html">C</a><a href="./d-detect.html" data-gray="soft">D</a><a href="./d-detect.html?gray=full" data-gray="full">D grey</a><a href="./e-panel.html">E</a></nav>
+<script type="module">
+  import { makeHouse, leave } from './common.js';
+  // D · Detect. The wall (A) in full colour, its three guides faintly boxed. Move the pointer and the
+  // others turn grey and the boxes sharpen; leave it a few seconds and the colour comes back. Scroll, and the other butterflies and their paint turn grey while the guides
+  // keep their colour, each boxed and tied by a line to its name in the rail. The guides never fly
+  // off the screen; click one, or its name, to go. Below, a plain index.
+  // Soft grey by default (a little colour kept); ?gray=full for true grey.
+  const SOFT = new URLSearchParams(location.search).get('gray') !== 'full';   // soft grey by default; ?gray=full for true grey
+  document.querySelector(`.proto-switch [data-gray="${SOFT ? 'soft' : 'full'}"]`).setAttribute('aria-current', 'page');
+  const GREY = SOFT ? { ambient: 0.15, dim: 0.75 } : { ambient: 0, dim: 0.6 };
+
+  const house = makeHouse({ count: 14, guide: { size: 1.35 } });
+  if (house) {
+    const marks = document.querySelector('#marks'), svg = marks.querySelector('svg'), rail = document.querySelector('.rail'), rows = document.querySelector('#rows');
+    const narrow = matchMedia('(max-width: 700px)');
+    let held = null, lastMove = -1e9, detect = 0;
+
+    house.guides.forEach((f, i) => {
+      const no = String(i + 1).padStart(2, '0');
+      const box = document.createElement('div'); box.className = 'box';
+      box.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><b></b>'; box.querySelector('b').textContent = f.guide.label;
+      marks.append(box); f.box = box;
+      const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); svg.append(ln); f.ln = ln;
+
+      const name = document.createElement('a'); name.href = f.guide.href;
+      name.innerHTML = '<small></small><span></span>';
+      name.querySelector('small').textContent = no; name.querySelector('span').textContent = f.guide.label;
+      name.addEventListener('pointerenter', () => hold(f)); name.addEventListener('pointerleave', () => hold(null));
+      name.addEventListener('focus', () => hold(f)); name.addEventListener('blur', () => hold(null));
+      name.addEventListener('click', e => { e.preventDefault(); leave(house, f); });
+      rail.append(name); f.name = name;
+
+      const row = document.createElement('a'); row.className = 'row'; row.href = f.guide.href;
+      row.innerHTML = '<small></small><strong></strong><em>Open</em>';
+      row.querySelector('small').textContent = no; row.querySelector('strong').textContent = f.guide.label;
+      rows.append(row);
+    });
+
+    // the three stay on screen, clear of the header, and clear of the rail while it is out
+    house.bounds = (f, m) => {
+      const W = house.W, H = house.H, out = detect > 0.05;
+      if (narrow.matches) return [m, m + 70, W - m, H - m - (out ? 110 : 0)];
+      return [m, m + 70, W - m - (out ? 240 : 0), H - m];
+    };
+
+    const hold = f => {
+      if (held === f) return;
+      if (held && held.mode !== 'leave') house.setMode(held, 'free');
+      held = f;
+      if (f) house.setMode(f, 'hover', [f.x, f.drawY]);
+    };
+    addEventListener('pointermove', e => {
+      lastMove = performance.now();
+      if (e.target.closest('.rail')) return;
+      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.4 });
+      if (f) hold(f);
+      else if (held && Math.hypot(e.clientX - held.x, e.clientY - held.drawY) > held.scale * 2.6) hold(null);
+      document.body.classList.toggle('over', !!f);
+    });
+    document.documentElement.addEventListener('pointerleave', () => { lastMove = -1e9; });   // off the page: let it rest
+    addEventListener('pointerdown', () => { lastMove = performance.now(); });              // (a tap counts)
+    addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.4 });
+      if (f) leave(house, f);
+    });
+
+    const ease = t => t * t * (3 - 2 * t);
+    let active = 0;                                     // 0 resting .. 1 the pointer is about
+    house.onFrame((T, dt) => {
+      detect = ease(Math.min(1, Math.max(0, scrollY / (innerHeight * 0.8))));
+      // Move the pointer and the others turn grey, so the three stand out; leave it a few seconds
+      // and the wall flies back into full colour. Scrolled down, it stays grey.
+      const want = performance.now() - lastMove < 2500 ? 1 : 0;
+      active += (want - active) * Math.min(1, dt * (want ? 4 : 1.2));
+      const grey = Math.max(ease(active), detect);
+      house.tone.ambient = 1 + (GREY.ambient - 1) * grey;
+      house.tone.dim = 1 + (GREY.dim - 1) * grey;
+      const faint = 0.25 + 0.75 * ease(active);
+      rail.style.opacity = detect;
+      rail.style.transform = narrow.matches ? `translateY(${20 * (1 - detect)}px)` : `translateX(${20 * (1 - detect)}px)`;
+      rail.classList.toggle('live', detect > 0.5);
+      // two boxes should not sit on top of each other: the closer pair parts, each away from the other
+      const G = house.guides;
+      for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
+        const a = G[i], b = G[j], d = Math.hypot(a.x - b.x, a.y - b.y), need = (a.scale + b.scale) * 1.25;
+        if (d > need) continue;
+        const ux = (b.x - a.x) / (d || 1), uy = (b.y - a.y) / (d || 1), push = (need - d) * 0.15;
+        if (a.mode === 'free') { a.x -= ux * push; a.y -= uy * push; a.target = [a.x - ux * 400, a.y - uy * 400]; }
+        if (b.mode === 'free') { b.x += ux * push; b.y += uy * push; b.target = [b.x + ux * 400, b.y + uy * 400]; }
+      }
+      for (const f of house.guides) {
+        const s = f.scale * 1.6, x = f.x - s / 2, y = f.drawY - s / 2, on = held === f;
+        f.box.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        f.box.style.width = f.box.style.height = Math.round(s) + 'px';
+        f.box.style.opacity = f.mode === 'leave' ? 1 : on ? 1 : Math.max(faint, detect);
+        f.box.classList.toggle('on', on);
+        f.name.classList.toggle('on', on);
+        const r = f.name.getBoundingClientRect();
+        const toX = narrow.matches ? r.left + r.width / 2 : r.left, toY = narrow.matches ? r.top : r.top + r.height / 2;
+        const fromX = narrow.matches ? f.x : x + s, fromY = narrow.matches ? y + s : f.drawY;
+        f.ln.setAttribute('x1', fromX); f.ln.setAttribute('y1', fromY); f.ln.setAttribute('x2', toX); f.ln.setAttribute('y2', toY);
+        f.ln.style.opacity = detect * (on ? 1 : 0.5);
+      }
+    });
+  }
+</script>
+</body>
+</html>

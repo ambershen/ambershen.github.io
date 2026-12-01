@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G · Veil — Amber Shen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./shared.css">
+<style>
+  :root { --box: #d9b5a3; }
+
+  .intro { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 3; width: min(620px, 44vw); margin: 0; pointer-events: none;
+           font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }
+  .intro p { margin: 0 0 .55em; }
+  .intro a { pointer-events: auto; }
+  .intro .k { font-style: italic; text-decoration: none; position: relative; white-space: nowrap; transition: color .35s; }
+  .intro .k::after { content: ''; position: absolute; left: 3%; right: 3%; bottom: .05em; height: 1px; background: var(--line); transition: background .35s; }
+  .intro .k.on { color: var(--accent); }
+  .intro .k.on::after { background: var(--accent); }
+  .intro .me { text-decoration: none; }
+  .intro .me:hover { color: var(--accent); }
+  .roles { display: inline-grid; vertical-align: bottom; }
+  .roles span { grid-area: 1 / 1; font-style: italic; opacity: 0; transform: translateY(.3em); transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); white-space: nowrap; }
+  .roles span.on { opacity: 1; transform: none; }
+  .foot { position: fixed; left: 28px; right: 28px; bottom: 26px; z-index: 3; margin: 0; font: 400 14px/1.7 var(--ui); color: var(--muted); }
+  .foot a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .3s; }
+  .foot a:hover { border-color: var(--accent); }
+  .foot span { display: block; color: var(--text); }
+
+  #marks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+  #marks > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #marks path:not(.fill) { fill: none; stroke-linecap: round; }
+  #marks path.fill { stroke: none; }
+  .box { position: absolute; left: 0; top: 0; border: 1px solid var(--box); will-change: transform, opacity; }
+  .box b { position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; padding: 3px 5px 2px;
+           background: var(--box); color: #000; font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+  .box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .box svg line { stroke: var(--box); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+
+  /* the veil: the section over the wall, which shows through faintly (Work) or not at all (the immersive ones) */
+  .panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 8; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; }
+  .panel-bar { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px 0 10px; flex: none; border-bottom: 1px solid rgba(51, 44, 39, .7); }
+  .panel-bar button { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
+  .panel-bar .strip { width: 36px; height: 36px; font: 400 18px/1 var(--ui); }
+  .panel-bar .strip:hover, .panel-bar .x:hover { color: var(--text); }
+  .tabs { display: flex; gap: 2px; flex: 1; }
+  .tabs button { padding: 8px 10px; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: color .3s; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-current] { color: var(--accent); }
+  .panel-bar .x { width: 40px; height: 40px; color: var(--text); font: 400 26px/1 var(--ui); }
+  .panel iframe { flex: 1; width: 100%; border: 0; background: transparent; }
+  body.open .bar { opacity: 0; pointer-events: none; transition: opacity .4s; }
+
+  .versions { position: fixed; left: 50%; top: 23px; transform: translateX(-50%); z-index: 9; display: flex; gap: 14px; font: 11px/1 var(--mono); letter-spacing: .06em; }
+  .versions a { color: #5d534b; text-decoration: none; white-space: nowrap; }
+  .versions a[aria-current] { color: var(--accent); }
+  body.open .versions, body.open .proto-switch { display: none; }
+  .proto-switch { z-index: 9; }
+
+  @media (max-width: 700px) {
+    .intro { left: 16px; right: 16px; width: auto; top: 76px; transform: none; font-size: 26px; }
+    .foot { left: 16px; right: 16px; bottom: 70px; font-size: 13px; }
+    .versions { bottom: 16px; left: 16px; right: 60px; transform: none; flex-wrap: wrap; gap: 8px 12px; }
+    .tabs button { padding: 8px 6px; letter-spacing: .06em; }
+  }
+</style>
+<script src="/artwork/living-butterfly/species-data.js"></script>
+<script src="/artwork/living-butterfly/sketch.js"></script>
+</head>
+<body>
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="name" href="/">Amber Shen</a>
+  <nav aria-label="Sections"><a href="/#about" data-key="about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<section class="intro" aria-label="Introduction">
+  <p>Hi, I’m <a class="me" href="/#about" data-key="about">Amber</a>. A <span class="roles" aria-hidden="true"><span class="on">creative technologist</span><span>product builder</span><span>storyteller</span></span><span class="sr-only">creative technologist, product builder, storyteller.</span> I like making things bloom.</p>
+  <p>Somewhere between <a class="k" href="/#sketchbook" data-key="sketchbook">art</a>, <a class="k" href="/#video" data-key="video">narrative</a>, <a class="k" href="/#work" data-key="work">code</a>, and a little chaos.</p>
+  <p>I turn curious ideas into things you can play with.</p>
+</section>
+<p class="foot"><span>I build new brushes from code and everyday materials.</span>You can find me on <a href="https://x.com/whosamberella" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://instagram.com/whosamberella" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.youtube.com/@whosamberella" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://github.com/ambershen" target="_blank" rel="noopener noreferrer">GitHub</a>, or just browse some of <a href="/#work" data-key="work">my featured work</a>.</p>
+<div id="marks" aria-hidden="true"><svg></svg></div>
+<aside class="panel" aria-label="Section" aria-hidden="true">
+  <div class="panel-bar"><button class="strip" type="button"></button><div class="tabs" role="tablist"></div><button class="x" type="button" aria-label="Close">×</button></div>
+</aside>
+<nav class="versions" aria-label="Line versions"></nav>
+<nav class="proto-switch" aria-label="Directions"><a href="./e-panel.html">E</a><a href="./f-home.html">F</a><a href="./g-veil.html" aria-current="page">G</a></nav>
+<script type="module">
+  import { makeHouse, SECTIONS } from './common.js';
+  // G · Veil. F with the Veil way of opening. The section lies over the wall; beside it a strip where the
+  // three wait, which folds away (‹ ›). Sketchbook and Video are immersive: the strip starts folded, the
+  // veil goes almost black and the wall stops. ?line= picks the tie between a butterfly and its word;
+  // ?four adds a fourth butterfly, a paper kite, for About (tied to "Amber").
+  const q = new URLSearchParams(location.search);
+  const LINES = { thread: 'Thread', dots: 'Dots', elbow: 'Elbow', brush: 'Brush', dash: 'Dash' };
+  const LINE = LINES[q.get('line')] ? q.get('line') : 'thread', FOUR = q.has('four');
+  const ABOUT = { key: 'about', label: 'About', href: '/#about', n: 56 };            // paper kite
+  const SECS = [...SECTIONS, ABOUT], IMMERSIVE = new Set(['sketchbook', 'video']);
+  { // the version links keep the other choice
+    const nav = document.querySelector('.versions'), mk = (label, params, on) => { const a = document.createElement('a'); a.textContent = label; a.href = '?' + params; if (on) a.setAttribute('aria-current', 'page'); nav.append(a); };
+    for (const [k, label] of Object.entries(LINES)) mk(label, `line=${k}${FOUR ? '&four' : ''}`, k === LINE);
+    mk(FOUR ? '4 butterflies' : '3 butterflies', `line=${LINE}${FOUR ? '' : '&four'}`, true);
+  }
+  if (FOUR) { const me = document.querySelector('.intro .me'); me.className = 'k'; }
+
+  const BIG = FOUR ? 1.65 : 1.8, MUTED = { ambient: 0.5, dim: 0.9 }, GREY = { ambient: 0.15, dim: 0.75 };
+  const house = makeHouse({ count: 14, guides: FOUR ? SECS : SECTIONS, guide: { size: BIG, orbit: 14 } });
+  if (house) {
+    const NS = 'http://www.w3.org/2000/svg', el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+    const marks = document.querySelector('#marks'), svg = marks.querySelector('svg'), panel = document.querySelector('.panel');
+    const intro = document.querySelector('.intro');
+    const narrow = matchMedia('(max-width: 700px)');
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const rgb = (c, k = 1) => `rgb(${c.map(v => Math.round(Math.min(1, v * k) * 255)).join(',')})`;
+    let px = -1e4, py = -1e4, wordOn = null, held = null, open = null, frame = null, folded = false;
+
+    // ---- the guides: a box, and the pieces of every kind of tie (only the chosen kind is shown)
+    house.guides.forEach((f, gi) => {
+      const box = document.createElement('div'); box.className = 'box';
+      box.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><b></b>';
+      box.querySelector('b').textContent = f.guide.label;
+      marks.append(box); f.box = box;
+      const sat = c => Math.max(...c) - Math.min(...c);
+      const cols = f.bristles.map(b => b.c).sort((p, q) => sat(q) - sat(p));
+      f.main = sat(cols[0] || [0, 0, 0]) > 0.15 ? cols[0] : [0.85, 0.82, 0.78];   // (a pale butterfly ties with its pale)
+      const g = el('g'); svg.append(g); f.tie = g;
+      if (LINE === 'thread') f.parts = [0, 1, 2, 3].map(k => g.appendChild(el('path', { pathLength: 1, style: `stroke:${rgb(cols[Math.floor(k * cols.length / 4)] || f.main, 1.15)};stroke-width:${k ? 0.9 : 1.4};stroke-dasharray:1 1` })));
+      if (LINE === 'dots') f.parts = Array.from({ length: 22 }, () => g.appendChild(el('circle', { r: 1.6, fill: rgb(f.main, 1.15) })));
+      if (LINE === 'elbow') f.parts = [g.appendChild(el('path', { pathLength: 1, style: 'stroke:var(--box);stroke-width:1;stroke-dasharray:1 1' })), g.appendChild(el('rect', { width: 5, height: 5, fill: 'var(--box)' })), g.appendChild(el('circle', { r: 2.5, fill: 'var(--box)' }))];
+      if (LINE === 'brush') f.parts = [g.appendChild(el('path', { class: 'fill', fill: rgb(f.main, 1.1) })), g.appendChild(el('path', { class: 'fill', fill: rgb(cols[Math.floor(cols.length / 2)] || f.main, 1.1) }))];
+      if (LINE === 'dash') f.parts = [g.appendChild(el('path', { style: 'stroke:var(--box);stroke-width:1;stroke-dasharray:3 4' }))];
+      f.sec = SECS.find(s => s.key === f.guide.key);
+      f.word = document.querySelector(`.intro [data-key="${f.guide.key}"]`);
+      f.near = 0; f.bx = f.x; f.by = f.y; f.bs = 0; f.gi = gi;
+    });
+    const flyFor = key => house.guides.find(f => f.guide.key === key);
+    const secFor = key => SECS.find(s => s.key === key);
+
+    // ---- where things go
+    const introRight = () => intro.getBoundingClientRect().right, introBottom = () => intro.getBoundingClientRect().bottom;
+    const layout = () => { house.region = narrow.matches ? [0.05, 0.95, 0.42, 0.9] : [0.46, 0.97, 0.08, 0.92]; };
+    layout(); addEventListener('resize', layout);
+    house.bounds = (f, m) => open ? [m, m, house.W - m, house.H - m]
+      : narrow.matches ? [m, introBottom() + m + 20, house.W - m, house.H - m - 110]
+      : [Math.max(house.W * 0.5, introRight() + 60) + m, m + 70, house.W - m, house.H - m - 20];
+    const STRIP = () => narrow.matches ? 104 : 128;                 // the strip: a column at left, or a row on top on a phone
+    const perch = i => () => {
+      const n = house.guides.length, W = house.W, H = house.H;
+      return narrow.matches ? [W / 2 + (i - (n - 1) / 2) * Math.min(110, W / (n + 0.5)), 56] : [64, H * (0.5 + (i - (n - 1) / 2) * (n > 3 ? 0.19 : 0.21))];
+    };
+
+    // ---- the panel
+    const tabs = panel.querySelector('.tabs'), stripBtn = panel.querySelector('.strip');
+    for (const s of SECS) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.dataset.key = s.key; b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => show(s)); tabs.append(b);
+    }
+    const setFold = v => { folded = v; stripBtn.textContent = v ? '›' : '‹'; stripBtn.setAttribute('aria-label', v ? 'Show the butterflies' : 'Fold the butterflies away'); };
+    stripBtn.addEventListener('click', () => setFold(!folded));
+    const ensureFrame = href => {
+      if (frame) return;
+      frame = document.createElement('iframe'); frame.title = 'Section'; frame.src = href || '/#work'; frame.tabIndex = -1;
+      frame.addEventListener('load', () => {
+        try { const s = frame.contentDocument.createElement('style'); s.textContent = '.site-header{display:none!important}html,body{background:transparent!important}'; frame.contentDocument.head.append(s); } catch {}
+      });
+      panel.append(frame);
+    };
+    setTimeout(() => ensureFrame(), 2500);
+
+    const show = s => {
+      if (open === s) return;
+      const first = !open;
+      ensureFrame(s.href);
+      if (!frame.src.endsWith(s.href) || !first) { try { frame.contentWindow.location.hash = s.href.slice(1); } catch {} }
+      open = s; held = null;
+      setFold(IMMERSIVE.has(s.key));
+      document.body.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); frame.tabIndex = 0;
+      for (const b of tabs.children) b.toggleAttribute('aria-current', b.dataset.key === s.key);
+      house.guides.forEach((h, i) => { h.guide.rush = 4; house.setMode(h, 'perch', perch(i)); });
+      if (location.hash !== s.href.slice(1)) history[first ? 'pushState' : 'replaceState']({ panel: 1 }, '', s.href.slice(1));
+    };
+    const hide = fromHistory => {
+      if (!open) return;
+      open = null;
+      document.body.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); if (frame) frame.tabIndex = -1;
+      for (const g of house.guides) { g.guide.rush = 0; house.setMode(g, 'free'); }
+      if (!fromHistory) { if (history.state?.panel) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
+    };
+    const sync = () => { const s = SECS.find(x => x.href.slice(1) === location.hash); s ? show(s) : hide(true); };
+    addEventListener('popstate', sync);
+    panel.querySelector('.x').addEventListener('click', () => hide());
+    addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+
+    // ---- pointer
+    const inPanel = (x, y) => { const r = panel.getBoundingClientRect(); return x >= r.left && y >= r.top; };
+    addEventListener('pointermove', e => {
+      px = e.clientX; py = e.clientY;
+      const f = house.hit(px, py, { guidesOnly: true, reach: 1.3 });
+      document.body.classList.toggle('over', !!f);
+    });
+    document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; });
+    for (const f of house.guides) {
+      const w = f.word; if (!w) continue;
+      w.addEventListener('pointerenter', () => { wordOn = f; }); w.addEventListener('pointerleave', () => { if (wordOn === f) wordOn = null; });
+      w.addEventListener('focus', () => { wordOn = f; }); w.addEventListener('blur', () => { if (wordOn === f) wordOn = null; });
+    }
+    addEventListener('click', e => {
+      const a = e.target.closest('a[data-key]');
+      if (a) { e.preventDefault(); show(secFor(a.dataset.key)); return; }
+      if (e.target.closest('a, button')) return;
+      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.3 });
+      if (f) show(f.sec); else if (open && !inPanel(e.clientX, e.clientY)) hide();
+    });
+
+    const roles = [...document.querySelectorAll('.roles span')];
+    let r = 0; setInterval(() => { roles[r].classList.remove('on'); r = (r + 1) % roles.length; roles[r].classList.add('on'); }, 2800);
+
+    // ---- the tie between a butterfly and its word, in each kind
+    const bez = (P, t) => { const u = 1 - t; return [0, 1].map(k => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]); };
+    const tie = (f, T, n, drawn, fade) => {
+      const s = f.bs, x = f.bx - s / 2, y = f.by - s / 2, wr = f.word.getBoundingClientRect();
+      const E = [wr.left + wr.width / 2, wr.bottom - 2], S = narrow.matches ? [f.bx, y] : [x, f.by];
+      const dx = S[0] - E[0], dy = S[1] - E[1], sw = Math.sin(T * 0.8 + f.gi * 2.1) * (4 + 6 * (1 - n));
+      const P = narrow.matches ? [S, [S[0], S[1] - dy * 0.4], [E[0], E[1] + dy * 0.35 + sw], E]
+                               : [S, [S[0] - dx * 0.42, S[1] + sw], [E[0] + dx * 0.2 + sw, E[1] + Math.max(40, Math.abs(dy) * 0.4)], E];
+      const d = Q => Q.map((p, i) => (i ? (i === 1 ? ' C' : ' ') : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
+      f.tie.style.opacity = fade.toFixed(3);
+      if (LINE === 'thread') f.parts.forEach((p, j) => {
+        const o = (j - 1.5) * (1.5 + 5 * n), s2 = Math.sin(T * 0.8 + j * 1.7 + f.gi * 2.1) * (4 + 6 * (1 - n));
+        const Q = [S, [P[1][0] + o * 0.3, P[1][1] + o + s2 - sw], [P[2][0] + s2 - sw, P[2][1] + o], E];
+        p.setAttribute('d', d(Q));
+        p.style.strokeDashoffset = (1 - ease(clamp((drawn - j * 0.08)))).toFixed(3);
+        p.style.opacity = ((0.4 + 0.6 * n) * (j ? 0.75 : 1)).toFixed(3);
+      });
+      if (LINE === 'dots') f.parts.forEach((c, j) => {   // a flight path: dots drifting from the butterfly to its word
+        const t = ((j / f.parts.length) + T * (0.05 + 0.1 * n)) % 1, [cx, cy] = bez(P, t);
+        c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1));
+        c.setAttribute('r', (1.5 + 1.4 * n * Math.sin(Math.PI * t)).toFixed(2));
+        c.style.opacity = (Math.min(1, 0.3 + Math.sin(Math.PI * t)) * (0.6 + 0.4 * n) * (t < drawn ? 1 : 0)).toFixed(3);
+      });
+      if (LINE === 'elbow') {                            // a museum label line: straight, one corner, a square at the word
+        const [p, sq, dot] = f.parts, cx = narrow.matches ? S[0] : E[0];
+        p.setAttribute('d', narrow.matches ? `M${S[0]},${S[1]} V${E[1] + 18} H${E[0]} V${E[1]}` : `M${S[0]},${S[1]} H${cx} V${E[1]}`);
+        p.style.strokeDashoffset = (1 - ease(drawn)).toFixed(3); p.style.opacity = (0.45 + 0.55 * n).toFixed(3);
+        sq.setAttribute('x', E[0] - 2.5); sq.setAttribute('y', E[1] - 2.5); sq.style.opacity = drawn >= 1 ? 1 : 0;
+        dot.setAttribute('cx', S[0]); dot.setAttribute('cy', S[1]); dot.style.opacity = 0.4 + 0.6 * n;
+      }
+      if (LINE === 'brush') f.parts.forEach((p, j) => {   // one tapered stroke, as the butterflies paint
+        const N = 28, L = [], R = [], end = drawn;
+        for (let i = 0; i <= N; i++) {
+          const t = i / N * end, [cx, cy] = bez(P, t), [ax, ay] = bez(P, Math.min(1, t + 0.01)), [bx2, by2] = bez(P, Math.max(0, t - 0.01));
+          let nx = -(ax - bx2), ny = ax - bx2; [nx, ny] = [-(ay - by2), ax - bx2]; const len = Math.hypot(nx, ny) || 1;
+          const w = (j ? 0.6 : 1) * (0.4 + (1 - t) * (2.2 + 3 * n)) * (0.85 + 0.15 * Math.sin(t * 19 + T * 2 + j));
+          const off = j ? (Math.sin(t * 7 + f.gi) * 2.5) : 0;
+          L.push([cx + nx / len * (w + off), cy + ny / len * (w + off)]); R.unshift([cx - nx / len * (w - off), cy - ny / len * (w - off)]);
+        }
+        p.setAttribute('d', 'M' + [...L, ...R].map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' L') + 'Z');
+        p.style.opacity = ((0.35 + 0.45 * n) * (j ? 0.6 : 1)).toFixed(3);
+      });
+      if (LINE === 'dash') {                              // the box's own dashed line, carried on to the word
+        const p = f.parts[0]; p.setAttribute('d', d(P));
+        p.style.strokeDashoffset = (-T * 12 * n).toFixed(1); p.style.opacity = ((0.4 + 0.6 * n) * drawn).toFixed(3);
+      }
+    };
+
+    // ---- each frame
+    let born = 0, opT = 0, foldT = 0;
+    let clock = performance.now();
+    house.onFrame(T => {
+      const now = performance.now(), dt = Math.min(0.05, (now - clock) / 1000); clock = now;   // (its own clock: the wall may be paused)
+      born += dt;
+      const W = house.W, H = house.H, G = house.guides;
+      let nearMax = 0;
+      for (const f of G) {
+        const d = Math.hypot(px - f.x, py - f.y), want = open ? 0 : wordOn === f ? 1 : clamp(1 - (d - f.scale * 0.5) / (f.scale * 2.2));
+        f.near += (want - f.near) * Math.min(1, dt * 7);
+        nearMax = Math.max(nearMax, f.near);
+      }
+      const best = open ? null : G.reduce((a, b) => (b.near > (a ? a.near : 0.55) ? b : a), null);
+      if (best !== held) {
+        if (held && !open) house.setMode(held, 'free');
+        held = best;
+        if (held) house.setMode(held, 'hover', [held.x, held.y]);
+      }
+      opT = clamp(opT + (open ? dt : -dt) / 0.9); const op = ease(opT);
+      foldT = clamp(foldT + ((open && folded) ? dt : -dt) / 0.7); const fo = ease(foldT);
+      const grey = Math.max(ease(nearMax), op);
+      house.tone.ambient = MUTED.ambient + (GREY.ambient - MUTED.ambient) * grey;
+      house.tone.dim = MUTED.dim + (GREY.dim - MUTED.dim) * grey;
+      for (const f of G) f.big += ((open ? (narrow.matches ? 0.42 : 0.5) : BIG) - f.big) * Math.min(1, dt * 3);
+      intro.style.opacity = document.querySelector('.foot').style.opacity = 1 - op;
+
+      if (!open) for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
+        const a = G[i], b = G[j], d = Math.hypot(a.x - b.x, a.y - b.y), need = (a.scale + b.scale) * 1.2;
+        if (d > need) continue;
+        const ux = (b.x - a.x) / (d || 1), uy = (b.y - a.y) / (d || 1), push = (need - d) * 0.12;
+        if (a.mode === 'free') { a.x -= ux * push; a.y -= uy * push; a.target = [a.x - ux * 400, a.y - uy * 400]; }
+        if (b.mode === 'free') { b.x += ux * push; b.y += uy * push; b.target = [b.x + ux * 400, b.y + uy * 400]; }
+      }
+
+      const k = Math.min(1, dt * 10);
+      for (const f of G) {
+        if (!f.bs) f.bs = f.scale * 1.6;
+        f.bx += (f.x - f.bx) * k; f.by += (f.y - f.by) * k; f.bs += (f.scale * 1.6 - f.bs) * Math.min(1, dt * 6);
+        const s = f.bs, n = ease(f.near), chosen = open && open.key === f.guide.key;
+        f.box.style.transform = `translate(${(f.bx - s / 2).toFixed(1)}px, ${(f.by - s / 2).toFixed(1)}px)`;
+        f.box.style.width = f.box.style.height = s.toFixed(1) + 'px';
+        f.box.style.opacity = (open ? (chosen ? 1 : 0.4) : 0.5 + 0.5 * n) * (1 - fo);
+        f.box.querySelector('svg').style.opacity = 0.35 + 0.4 * n;
+        if (!f.word) { f.tie.style.opacity = 0; continue; }
+        f.word.classList.toggle('on', f.near > 0.5);
+        tie(f, T, n, clamp((born - 1.2 - f.gi * 0.25) / 1.6), 1 - op);
+      }
+
+      // the veil: a strip for the three, which folds away; behind an immersive section the wall goes dark and stops
+      const strip = STRIP() * (1 - fo);
+      Object.assign(panel.style, narrow.matches ? { left: '0px', top: strip + 'px' } : { left: strip + 'px', top: '0px' });
+      const dark = open ? (IMMERSIVE.has(open.key) ? 0.97 : 0.8) : 0.8;
+      panel.style.background = `rgba(0,0,0,${(dark + (0.985 - dark) * fo).toFixed(3)})`;
+      panel.style.visibility = op > 0.001 ? 'visible' : 'hidden';
+      panel.style.opacity = op;
+      panel.style.transform = `translateY(${((1 - op) * 24).toFixed(1)}px)`;
+      panel.style.pointerEvents = op > 0.6 ? 'auto' : 'none';
+      house.pause(!!open && op >= 1 && fo >= 1);   // folded away: the wall stops (and leaves the GPU to the section)
+    });
+    queueMicrotask(sync);
+  }
+</script>
+</body>
+</html>
