@@ -10,6 +10,8 @@ import hauntedPortal from '../../images/live-visuals/haunted-portal.mp4';
 import hauntedPortalPoster from '../../images/live-visuals/haunted-portal.jpg';
 import laundromatCard from '../../images/soft-matter/laundromat-card.mp4';
 import laundromatCardPoster from '../../images/soft-matter/laundromat-card.jpg';
+import bubbleDiariesCard from '../../images/bubble-diaries/card.mp4';
+import bubbleDiariesCardPoster from '../../images/bubble-diaries/card.jpg';
 import butterflyCard from '../../images/living-butterfly/card.mp4';
 import butterflyCardPoster from '../../images/living-butterfly/card.jpg';
 import butterflyFilm from '../../images/living-butterfly/house-demo.mp4';
@@ -149,6 +151,7 @@ const items=[...interactive,...selectedPaintings.map(title=>({...paintings.find(
 const projects=[
   {id:'natural-effects',title:'Natural Effects as the New Brush',tagline:'Voice becomes ripples. Sketches become a story. Touch becomes fractured objects.',page:'/work/natural-expressions/'},   // opens the full case study
   {id:'soft-matter',title:'Soft Matter',tagline:softMatterTagline,page:'/work/soft-matter/',images:softMatterMedia.map(item=>item.image)},
+  {id:'bubble-diaries',title:'Bubble Diaries',tagline:'A touch diary worn as a bag charm.',page:'/work/bubble-diaries/',video:bubbleDiariesCard,poster:bubbleDiariesCardPoster},
   // The piece itself runs in its chapters: a `live` media item is a page on this site (the hatch, the butterfly house), shown in place of a video.
   // Its files are not in this repo: the deploy copies them from ambershen/super-duper-umbrella (see deploy.yml).
   {id:'living-butterfly',title:'Living Butterfly Sketch',kind:'ARTIFICIAL EVOLUTION · INTERACTIVE ART',
@@ -214,13 +217,14 @@ export {projects, items, sketchGroups, sketchDates};
 // The Work grid, in reading order. `project` and `part` are what a card opens; `links` are the direct ways in.
 // Add a Water, Sand or Ice link here as {label:'Try',url:'…'}. `home:true` also shows the card on the home page.
 const [water,sand,ice]=naturalMedia;
-// A card's label row: `theme` (the research direction) and `form` (what kind of work it is). Cards without them still show `meta`.
+// A card's label row: `theme` is the application (what the piece is for) and `form` is its main technology theme. Cards without them still show `meta`.
 export const workCards=[
-  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Artificial Evolution',form:'Interactive installation',line:'An ongoing generation of butterflies, hatched from a study of real species: 477,693 so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Try',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html'}]},
-  {project:'natural-effects',part:'water',home:true,title:'Natural Effects: Water',meta:'2026 · '+water.kind,line:'Can water carry the emotion in a voice? Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',tile:'water',thumb:water.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=water'}]},
-  {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',meta:'2026 · '+sand.kind,line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=sand'}]},
-  {project:'natural-effects',part:'ice',home:true,title:'Natural Effects: Ice',theme:'Material Memory',form:'Physical simulation',line:'A physical simulation of ice: friction leaves faint marks, and sustained pressure grows cracks that stay.',tile:'ice',thumb:ice.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=ice'}]},
-  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Typography',form:'2D + 3D interactive design',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Try',url:'https://softmatter.vercel.app/#laundromat'}]},
+  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Interactive installation',form:'Generative evolution',line:'An ongoing generation of butterflies, hatched from a study of real species: 477,693 so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Try',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html'}]},
+  {project:'bubble-diaries',title:'Bubble Diaries',theme:'Customizable wearable',form:'Emotion interface',line:'A touch diary worn as a bag charm: pop bubbles over your own photo, and each day of popping becomes a brick in a wall.',loop:bubbleDiariesCard,thumb:bubbleDiariesCardPoster,links:[]},
+  {project:'natural-effects',part:'water',home:true,title:'Natural Effects: Water',theme:'Meditative interaction',form:'Sound & emotion',line:'Can water carry the emotion in a voice? Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',tile:'water',thumb:water.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=water'}]},
+  {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',theme:'Projected storytelling',form:'Agent-assisted drawing',line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=sand'}]},
+  {project:'natural-effects',part:'ice',home:true,title:'Natural Effects: Ice',theme:'Touch interface',form:'Physical simulation',line:'A physical simulation of ice: friction leaves faint marks, and sustained pressure grows cracks that stay.',tile:'ice',thumb:ice.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=ice'}]},
+  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Try',url:'https://softmatter.vercel.app/#laundromat'}]},
   {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},
   {project:'sound-dictionaries',home:true,title:'Sound Dictionaries',theme:'Model as Learning Partner',form:'Product',line:'Exploring new ways of learning with AI voices: hear a word, say it back, then use it in a conversation.',links:[{label:'Try',url:'https://sound-dictionaries.vercel.app'}]},

@@ -55,6 +55,18 @@ export const softMatterMedia = [
   {title:'Picot',kind:'Lace ribbon',image:img(new URL('../../images/soft-matter/card-picot.jpg',import.meta.url)),text:'Thick strokes open into lace mesh and flowers; thin strokes narrow to a thread.'},
 ];
 
+// Bubble Diaries. Text source: super-duper-umbrella/spiritual-pet/PORTFOLIO.md
+const bd = {
+  film: img(new URL('../../images/bubble-diaries/film.mp4', import.meta.url)),
+  filmPoster: img(new URL('../../images/bubble-diaries/film.jpg', import.meta.url)),
+  pop: img(new URL('../../images/bubble-diaries/pop.mp4', import.meta.url)),
+  popPoster: img(new URL('../../images/bubble-diaries/pop.jpg', import.meta.url)),
+  flow: [img(new URL('../../images/bubble-diaries/flow-1-code.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-2-scan.jpg', import.meta.url)),
+    img(new URL('../../images/bubble-diaries/flow-3-choose.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-4-charm.jpg', import.meta.url))],
+  wall: img(new URL('../../images/bubble-diaries/wall.jpg', import.meta.url)),
+};
+
+
 export const caseStudies = [
   {
     slug:'soft-matter',title:'Soft Matter',year:'2026',medium:'Type design · Creative coding · 3D printing',
@@ -250,6 +262,87 @@ export const caseStudies = [
     cover: null,
     gallery: [],
     sections: {},
+    links: [],
+  },
+  {
+    slug: 'bubble-diaries',
+    title: 'Bubble Diaries',
+    year: '2026',
+    medium: 'Tangible interface · Embedded graphics · Wearable',
+    tagline: 'A touch diary worn as a bag charm.',
+    status: 'in-progress',
+    thumb: bd.filmPoster,
+    cover: false,
+    opening: {
+      title: 'It began with wanting something to fidget with.',
+      blocks: [
+        'Popping bubble wrap is one of the few gestures that feels the same at every age. It is also something people do to settle themselves. In a small 1992 study, students reported feeling calmer and less tired after popping a sheet of it ([Dillon, 1992](https://pubmed.ncbi.nlm.nih.gov/1529063/)), though a 1994 follow-up did not find lower anxiety. Karlesky and Isbister describe this kind of fidgeting as embodied self-regulation: managing attention and emotion with the hands ([Understanding Fidget Widgets, 2016](https://doi.org/10.1145/2971485.2971557)). I wondered whether that gesture, repeated over weeks, could say something a written diary does not.',
+        {loops: [{video: bd.film, poster: bd.filmPoster}]},
+      ],
+    },
+    gallery: [],
+    sections: {},
+    chapters: [
+      {key: 'question', label: 'What if a diary could be kept by touching an object?', toc: 'The inquiry', blocks: [
+        'Most mood diaries start with a question: how do you feel? I often do not know, and answering the question itself changes the answer. Bubble Diaries removes the verbal interaction. It keeps only what the hand did: how much, how fast, at what hour.',
+        'There is a reason to leave the question out. In an fMRI study, putting a feeling into words changed the brain’s response to it: labelling an emotion lowered amygdala activity ([Lieberman et al., 2007](https://pubmed.ncbi.nlm.nih.gov/17576282/)).',
+        'So, can a record of touch be read back as a diary, without the person ever naming an emotion?',
+      ]},
+      {key: 'bubble', label: 'The bubble', toc: 'The bubble · Touch', blocks: [
+        {lead: 'A surface that gives before it breaks'},
+        'A film of soft bubbles drifts across the whole screen, over a photo you choose. Each bubble bends the picture underneath like a lens. A tap pops one, a sweep pops a row, and a held finger lets colour from the photo seep into a bubble and stay.',
+        'The bubbles are computed live on the charm itself: an ESP32-S3 microcontroller board with a 2.8-inch touch screen, running firmware written in C++. Twenty bubbles move as soft bodies that push against each other, drawn at 23 frames a second.',
+        {experience: {
+          label: 'The interaction', video: bd.pop, poster: bd.popPoster,
+          caption: 'Popping on the charm.',
+          actions: [],
+        }},
+        {interaction: {input: 'One finger on a capacitive screen', mapping: 'Tap, sweep, and dwell', output: 'Bursts, blooms, and kept colour'}},
+        {context: {
+          title: 'An interaction sized for a pocket',
+          paragraphs: [
+            'I was looking for an interaction that could live naturally on a very small device. An ESP32 has a small fraction of a phone’s computing power, so the effect had to cost almost nothing to draw and still be beautiful and inviting enough that you want to reach out and press it. Bubbles fit: a few soft shapes over one picture, and a gesture everyone already knows. The reference at the back of my mind was Radical Atoms, from Hiroshi Ishii’s Tangible Media Group ([Ishii, Lakatos, Bonanni and Labrune, 2012](https://tangible.media.mit.edu/project/radical-atoms/)): material that responds to us. A screen cannot change its shape, so the picture behind the glass has to behave like a material instead.',
+          ],
+          references: [],
+        }},
+      ]},
+      {key: 'picture', label: 'Bag charm, so make it fashion', toc: 'Make it fashion', blocks: [
+        'A bag charm is worn, so it has to look like something you chose. Two things turn the bare board into one: what is on the screen, and what is around it.',
+        'On the screen is a photo of your own, printed in a style that suits something hung on a bag.',
+        'Around it, for now, is a white scrunchie.',
+        {experience: {
+          label: 'Changing the picture', images: bd.flow,
+          caption: 'The code on the charm, scanning it, choosing a print style on the phone, and the new picture on the charm.',
+          actions: [
+            {title: 'Shows a QR code', text: 'On start-up, or after a swipe up from the bubbles.', phase: 'Charm'},
+            {title: 'Scan twice', text: 'Once to join the charm’s own Wi-Fi, once to open its page.', phase: 'Phone'},
+            {title: 'Choose and print', text: 'Pick a photo and the style it is printed in.', phase: 'Phone'},
+            {title: 'Bubbles over your photo', text: 'The printed picture arrives and the bubbles drift over it.', phase: 'Charm'},
+          ],
+        }},
+        'Swipe up on the charm at any time to start again with another photo.',
+      ]},
+      {key: 'diary', label: 'Building bricks for emotions', toc: 'The diary · Wall', blocks: [
+        'I was inspired by the GitHub contribution graph, where a year of small acts becomes a visible shape. The other half of the idea is LEGO: each day is a brick, and the bricks build something. Seven columns are the days of the week; weeks stack upward, twelve at a time.',
+        'The reading of each day is built the same way as the wall, from counts. A day keeps a small record: how many bubbles were popped, in which three-hour stretch, how many in quick succession, and for how many minutes. I defined four kinds of day by the manner of popping (quiet, steady, burst, and drizzle) and wrote plain rules to tell them apart. Then I gave the same counts to Jev, TypeSafe’s System One model, and asked it to choose among my four kinds. The model never invents a category, and it never sees a photo or a date. Where the rules and the model disagree, I read the day myself and change the rule or the definition. On 51 sample days they agreed on 44, and the seven differences showed me which rule to fix next.',
+        {experience: {
+          label: 'How a day becomes a brick', image: bd.wall,
+          caption: 'The wall on the charm. The days shown here are sample data.',
+          actions: [
+            {title: 'Height', text: 'The minutes in which any popping happened.'},
+            {title: 'Stripes', text: 'How many bubbles were popped.'},
+            {title: 'Darkness', text: 'The share popped at night, between 21:00 and 03:00.'},
+            {title: 'Studs, cap, window', text: 'Studs mark the three-hour stretches that were active, a bright cap marks many fast pops, and a window marks colour still being kept.'},
+          ],
+        }},
+        {interaction: {input: 'A day of pops', mapping: 'Minutes, count, hour, and speed', output: 'One brick in a wall'}},
+      ]},
+      {key: 'wearing', label: 'A charm has to survive a bag', toc: 'Ongoing', blocks: [
+        {lead: 'Ongoing'},
+        'The prototype runs on a bare board with a USB cable. The work now is to make it a permanent wearable: something that can hang on a bag all day.',
+        'The first part is a 3D-printed case that can be customised. I modelled a two-part case from the board’s drawing in a Blender script, in two versions: a plain one to test the fit, and a silver Y2K pebble. Neither has been printed yet. The second part is power: connecting a battery so the charm runs without a cable.',
+      ]},
+    ],
     links: [],
   },
 ];
