@@ -18,6 +18,8 @@ const img = url => url.href;
 
 const ne = {
   water: img(new URL('../../images/natural-expressions/water-demo.mp4', import.meta.url)),
+  waterRoom: img(new URL('../../images/natural-expressions/water-whisper-room.mp4', import.meta.url)),
+  waterRoomPoster: img(new URL('../../images/natural-expressions/water-whisper-room.jpg', import.meta.url)),
   waterDraft: img(new URL('../../images/natural-expressions/water.mp4', import.meta.url)),
   waterDraftPoster: img(new URL('../../images/natural-expressions/water.jpg', import.meta.url)),
   waterPoster: img(new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url)),
@@ -95,34 +97,28 @@ export const caseStudies = [
         {lead: 'Where inner emotions become visible'},
         'I use the voice of water to retell human emotions. Spoken words become ripples that gather, spread, and gradually settle. The water gives a feeling its own movement and duration, making an inner emotion visible on a surface we can respond to.',
         {experience: {
-          label: 'The interaction', video: ne.water, poster: ne.waterPoster,
-          caption: 'Water — interaction demo.',
-          actions: [
-            {title: 'Speak to the water', text: 'Voice is the input. The interaction begins with the emotional character of speech.'},
-            {title: 'Transcribe the speech', text: 'Fish Audio’s speech-to-text model turns spoken input into text for the emotion-to-water interaction.'},
-            {title: 'Watch it take shape', text: 'The reading becomes a change in ripple behavior. There is currently a slight delay between the voice and its expression in the water.'},
-          ],
+          label: 'The meditative water experience', video: ne.waterRoom, poster: ne.waterRoomPoster,
+          caption: 'Water whisper room — sample voices, the guided meditation, then speaking to the open water.',
+          text: 'We built a meditative, whispering room with water ripples. Each word falls as a ripple. The feeling in your voice decides how the ripples gather, spread, and settle. You can also interact with the water through hand movement, tracked by MediaPipe.',
+          actions: [],
           link: {label: 'Try the water prototype', url: 'https://naturaleffects.vercel.app/?mode=water'},
         }},
         {context: {
           title: 'Water as a visual echo',
           paragraphs: [
-            'An acoustic echo happens when sound reflects from a surface and returns to the listener. Here, I use echo as a visual metaphor: a voice leaves a response in water. Its spreading and settling suggest how a feeling can linger after someone has finished speaking.',
-            'Monet’s water studies and Bill Viola’s The Reflecting Pool offer points of reference for water as a surface of reflection. My exploration brings that surface into a conversation: a person speaks, and water retells the emotion through movement.',
+            'An [acoustic echo](https://ethz.ch/en/campus/getting-to-know/discover/culture/acoustic-mirrors/background-physics.html) happens when sound reflects from a surface and returns to the listener. Here, I use echo as a visual metaphor: a voice leaves a response in water. Its spreading and settling suggest how a feeling can linger after someone has finished speaking.',
+            '[Monet’s water studies](https://www.metmuseum.org/art/collection/search/437137) and Bill Viola’s [The Reflecting Pool](https://www.mcba.ch/en/collection/the-reflecting-pool-from-the-reflecting-pool-collected-work-1977-80/) offer points of reference for water as a surface of reflection. My exploration brings that surface into a conversation: a person speaks, and water retells the emotion through movement.',
           ],
-          references: [
-            {label: 'Echo · ETH Zurich', url: 'https://ethz.ch/en/campus/getting-to-know/discover/culture/acoustic-mirrors/background-physics.html'},
-            {label: 'Monet · The Met', url: 'https://www.metmuseum.org/art/collection/search/437137'},
-            {label: 'Bill Viola · MCBA', url: 'https://www.mcba.ch/en/collection/the-reflecting-pool-from-the-reflecting-pool-collected-work-1977-80/'},
-          ],
+          references: [],
         }},
         {development: {
-          title: 'Developing the water brush',
+          title: 'Developing water as an emotional translator',
           intro: 'I began with the material and its movement, then introduced spoken language. These studies move from a surface we can disturb to a surface that can retell what we feel.',
           stages: [
             {title: 'Simulate water and ripple movement', text: 'I first built a water surface and explored how ripples respond to a mouse, camera tracking, and a touchscreen. Propagation, overlapping waves, and gradual decay let a gesture continue through the material after contact ends.', media: {video: ne.waterDraft, poster: ne.waterDraftPoster, caption: 'Early water study — exploring the surface and ripple movement before the emotion mapping.'}},
-            {title: 'Connect spoken words to emotion', text: 'A speech-to-text (STT) model transcribes spoken words for emotion mapping. The current prototype uses Fish Audio. Real-time translation remains a limitation: the transcription and interpretation introduce a delay between speaking and seeing the water respond.'},
-            {title: 'Let water retell the emotion', text: 'I then map the interpreted emotion to the behavior of the ripples: how they gather, spread, overlap, and settle. The aim is to give water an expressive voice, allowing a feeling to unfold again through movement.'},
+            {title: 'Tag speech with emotion', text: 'Fish Audio’s speech-to-text model returns more than words. It tags the transcript with how each phrase was said, and gives the timing of every word. A delighted line comes back as “[excited] Wait, wait, wait! Is that a puppy?” and a quiet one as “[whisper] I love you.” These tags are what the water reads. The sample voices and the meditation guide are voiced with Fish Audio’s Drama 3 model.'},
+            {title: 'Map emotions to ripples', text: 'I translate seven major emotions (joy, calm, love, sadness, anger, fear, and surprise) into splashes, rings, drops, and trembles. Each word falls at the moment it was spoken, and the loudness of the voice sets the size of its ripple.'},
+            {title: 'Let the feeling travel through water as you speak', text: 'An in-browser emotion reading model, emotion2vec-web-distill, listens while you are still talking and reads the voice about every three quarters of a second. The feeling starts to travel through the water before the phrase ends. The fuller reading from Fish Audio arrives after the pause and refines it.'},
           ],
         }},
       ]},
@@ -197,7 +193,7 @@ export const caseStudies = [
       ]},
       {key: 'implementation', label: 'Implementation', blocks: [
         {meta: 'Material simulation & interaction: TypeScript · Vite · Canvas 2D · WebGL shaders · MediaPipe hand tracking · Pointer and touchscreen input.'},
-        {meta: 'Sound & expression: Web Audio analysis · BPM and beat detection · Frequency-band and loudness mapping · Fish Audio speech-to-text · Emotion-to-ripple mapping.'},
+        {meta: 'Sound & expression: Web Audio analysis · BPM and beat detection · Frequency-band and loudness mapping · Fish Audio speech-to-text with emotion tags · In-browser emotion reading (emotion2vec-web-distill) · Emotion-to-ripple mapping.'},
         {meta: 'Story & drawing: Claude Code · Reusable agent skills · SVG stroke and motif libraries · JSON scene composition · Node.js rendering tools and PNG previews for visual critique.'},
         {meta: 'Spatial experiments: TouchDesigner for the separate projection and reflection prototype.'},
       ]},

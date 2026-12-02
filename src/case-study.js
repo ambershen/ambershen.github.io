@@ -109,33 +109,42 @@ function block(b) {
   if (b.context) {
     const context = el('div', 'cs-context');
     context.append(el('h3', '', b.context.title));
-    for (const paragraph of b.context.paragraphs) context.append(el('p', '', paragraph));
+    for (const paragraph of b.context.paragraphs) { // [words](https://…) becomes a link inside the sentence
+      const p = el('p');
+      for (const [i, part] of paragraph.split(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/).entries()) {
+        if (i % 3 === 0) p.append(part);
+        else if (i % 3 === 1) { const a = el('a', '', part); a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a); }
+        else p.lastChild.href = part;
+      }
+      context.append(p);
+    }
     const references = el('nav', 'cs-references'); references.setAttribute('aria-label', `${b.context.title}: references`);
     references.append(el('span', '', 'References'));
-    for (const reference of b.context.references) {
+    for (const reference of b.context.references || []) {
       const link = el('a', '', reference.label);
       link.href = reference.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
       references.append(link);
     }
-    context.append(references);
+    if (references.children.length > 1) context.append(references);
     return context;
   }
   if (b.experience) {
     const experience = b.experience;
     const group = el('div', 'cs-experience');
     group.append(el('h3', 'cs-block-label', experience.label));
+    if (experience.text) group.append(el('p', 'cs-experience-text', experience.text));
     const figure = el('figure', 'cs-figure');
     const video = media(experience, experience.caption); video.preload = 'none'; fitToPoster(video);
     figure.append(video, el('figcaption', '', experience.caption));
     const actions = el('ol', 'cs-actions');
-    for (const [i, action] of experience.actions.entries()) {
+    for (const [i, action] of (experience.actions || []).entries()) {
       const item = el('li');
       item.append(el('span', 'cs-action-index', String(i + 1).padStart(2, '0')));
       if (action.phase) item.append(el('span', 'cs-action-phase', action.phase));
       item.append(el('h4', '', action.title), el('p', '', action.text));
       actions.append(item);
     }
-    group.append(figure, actions);
+    group.append(figure); if (actions.children.length) group.append(actions);
     if (experience.link) {
       const link = el('a', 'cs-try', experience.link.label);
       link.href = experience.link.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
@@ -146,7 +155,7 @@ function block(b) {
   if (b.development) {
     const development = b.development;
     const group = el('div', 'cs-development');
-    group.append(el('p', 'cs-block-label', 'The process'), el('h3', 'cs-development-title', development.title), el('p', 'cs-development-intro', development.intro));
+    group.append(el('h3', 'cs-development-title', development.title), el('p', 'cs-development-intro', development.intro));
     const stages = el('ol', 'cs-development-stages');
     for (const stage of development.stages) {
       const item = el('li');

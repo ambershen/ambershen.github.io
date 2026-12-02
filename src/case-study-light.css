@@ -347,6 +347,13 @@
 :root[data-theme=light] .cs-context h3 {
     color: var(--ink)
 }
+:root[data-theme=light] .cs-context p a {
+    color: var(--accent);
+    text-decoration: underline
+}
+:root[data-theme=light] .cs-context p a:hover {
+    color: var(--ink)
+}
 :root[data-theme=light] .cs-references>span {
     color: var(--muted)
 }
@@ -406,4 +413,7 @@
 }
 :root[data-theme=light] {
     scrollbar-color: #cfc7be #f7f2ec
+}
+:root[data-theme=light] .cs-opening .cs-links a {
+    text-decoration: underline
 }

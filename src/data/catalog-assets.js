@@ -38,6 +38,8 @@ export const localAssets = new Map([
   ["/images/natural-expressions/sand-projection.mp4", new URL("../../images/natural-expressions/sand-projection.mp4", import.meta.url).href],
   ["/images/natural-expressions/water-demo.jpg", new URL("../../images/natural-expressions/water-demo.jpg", import.meta.url).href],
   ["/images/natural-expressions/water-demo.mp4", new URL("../../images/natural-expressions/water-demo.mp4", import.meta.url).href],
+  ["/images/natural-expressions/water-whisper-room.jpg", new URL("../../images/natural-expressions/water-whisper-room.jpg", import.meta.url).href],
+  ["/images/natural-expressions/water-whisper-room.mp4", new URL("../../images/natural-expressions/water-whisper-room.mp4", import.meta.url).href],
   ["/images/natural-expressions/window-3686.jpg", new URL("../../images/natural-expressions/window-3686.jpg", import.meta.url).href],
   ["/images/natural-expressions/window-3686.mp4", new URL("../../images/natural-expressions/window-3686.mp4", import.meta.url).href],
   ["/images/posters/0d9a2a5f36c0.jpg", new URL("../../images/posters/0d9a2a5f36c0.jpg", import.meta.url).href],
