@@ -86,7 +86,7 @@
   <div class="panel-bar"><button class="strip" type="button"></button><div class="tabs" role="tablist"></div><button class="x" type="button" aria-label="Close">×</button></div>
 </aside>
 <nav class="versions" aria-label="Line versions"></nav>
-<nav class="proto-switch" aria-label="Directions"><a href="./e-panel.html">E</a><a href="./f-home.html">F</a><a href="./g-veil.html" aria-current="page">G</a></nav>
+<nav class="proto-switch" aria-label="Directions"><a href="./e-panel.html">E</a><a href="./f-home.html">F</a><a href="./g-veil.html" aria-current="page">G</a><a href="./h-quiet.html?v=only">H</a></nav>
 <script type="module">
   import { makeHouse, SECTIONS } from './common.js';
   // G · Veil. F with the Veil way of opening. The section lies over the wall; beside it a strip where the
@@ -115,7 +115,7 @@
     const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const rgb = (c, k = 1) => `rgb(${c.map(v => Math.round(Math.min(1, v * k) * 255)).join(',')})`;
-    let px = -1e4, py = -1e4, wordOn = null, held = null, open = null, frame = null, folded = false;
+    let px = -1e4, py = -1e4, moved = 0, wordOn = null, held = null, open = null, frame = null, folded = false;
 
     // ---- the guides: a box, and the pieces of every kind of tie (only the chosen kind is shown)
     house.guides.forEach((f, gi) => {
@@ -134,7 +134,7 @@
       if (LINE === 'dash') f.parts = [g.appendChild(el('path', { style: 'stroke:var(--box);stroke-width:1;stroke-dasharray:3 4' }))];
       f.sec = SECS.find(s => s.key === f.guide.key);
       f.word = document.querySelector(`.intro [data-key="${f.guide.key}"]`);
-      f.near = 0; f.bx = f.x; f.by = f.y; f.bs = 0; f.gi = gi;
+      f.nr = 0; f.demo = 0; f.bx = f.x; f.by = f.y; f.bs = 0; f.gi = gi;
     });
     const flyFor = key => house.guides.find(f => f.guide.key === key);
     const secFor = key => SECS.find(s => s.key === key);
@@ -195,11 +195,13 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 
     // ---- pointer
+    // which guide is at a point: the butterfly itself, or anywhere in its box (a bigger thing to hit)
+    const at = (x, y) => house.hit(x, y, { guidesOnly: true, reach: 1.3 })
+      || house.guides.find(g => g.bs && Math.abs(x - g.bx) < g.bs * 0.56 && Math.abs(y - g.by) < g.bs * 0.56) || null;
     const inPanel = (x, y) => { const r = panel.getBoundingClientRect(); return x >= r.left && y >= r.top; };
     addEventListener('pointermove', e => {
-      px = e.clientX; py = e.clientY;
-      const f = house.hit(px, py, { guidesOnly: true, reach: 1.3 });
-      document.body.classList.toggle('over', !!f);
+      px = e.clientX; py = e.clientY; moved = performance.now();
+      document.body.classList.toggle('over', !e.target.closest?.('.panel') && !!at(px, py));
     });
     document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; });
     for (const f of house.guides) {
@@ -211,7 +213,7 @@
       const a = e.target.closest('a[data-key]');
       if (a) { e.preventDefault(); show(secFor(a.dataset.key)); return; }
       if (e.target.closest('a, button')) return;
-      const f = house.hit(e.clientX, e.clientY, { guidesOnly: true, reach: 1.3 });
+      const f = at(e.clientX, e.clientY);
       if (f) show(f.sec); else if (open && !inPanel(e.clientX, e.clientY)) hide();
     });
 
@@ -267,7 +269,7 @@
     };
 
     // ---- each frame
-    let born = 0, opT = 0, foldT = 0;
+    let born = 0, opT = 0, foldT = 0, idleT = 0;
     let clock = performance.now();
     house.onFrame(T => {
       const now = performance.now(), dt = Math.min(0.05, (now - clock) / 1000); clock = now;   // (its own clock: the wall may be paused)
@@ -276,15 +278,23 @@
       let nearMax = 0;
       for (const f of G) {
         const d = Math.hypot(px - f.x, py - f.y), want = open ? 0 : wordOn === f ? 1 : clamp(1 - (d - f.scale * 0.5) / (f.scale * 2.2));
-        f.near += (want - f.near) * Math.min(1, dt * 7);
-        nearMax = Math.max(nearMax, f.near);
+        f.nr += (want - f.nr) * Math.min(1, dt * 7);
+        nearMax = Math.max(nearMax, f.nr);
       }
-      const best = open ? null : G.reduce((a, b) => (b.near > (a ? a.near : 0.55) ? b : a), null);
+      // the nearest one is held: it stops wandering and comes over to the pointer (and stays held until you are well away)
+      let best = open ? null : G.reduce((a, b) => (b.nr > (a ? a.nr : 0.45) ? b : a), null);
+      if (held && !open && held.nr > 0.22 && (!best || best.nr < held.nr + 0.15)) best = held;
       if (best !== held) {
         if (held && !open) house.setMode(held, 'free');
         held = best;
         if (held) house.setMode(held, 'hover', [held.x, held.y]);
       }
+      if (held && wordOn !== held && px > -1e3) { const a = held.anchor, c = Math.min(1, dt * 2.4); a[0] += (px - a[0]) * c; a[1] += (py - a[1]) * c; }
+      for (const f of G) if (f.mode === 'free') f.speedMul = 1 - 0.55 * ease(f.nr);   // slower as you come near
+      // nobody pointing: each in turn shows the tie to its word
+      idleT = (!open && !wordOn && nearMax < 0.08 && now - moved > 3000 && born > 5) ? idleT + dt : 0;
+      const turnOf = idleT % 4.6 > 2.2 ? G[Math.floor(idleT / 4.6) % G.length] : null;
+      for (const f of G) f.demo += ((f === turnOf ? 1 : 0) - f.demo) * Math.min(1, dt * 2.5);
       opT = clamp(opT + (open ? dt : -dt) / 0.9); const op = ease(opT);
       foldT = clamp(foldT + ((open && folded) ? dt : -dt) / 0.7); const fo = ease(foldT);
       const grey = Math.max(ease(nearMax), op);
@@ -305,13 +315,13 @@
       for (const f of G) {
         if (!f.bs) f.bs = f.scale * 1.6;
         f.bx += (f.x - f.bx) * k; f.by += (f.y - f.by) * k; f.bs += (f.scale * 1.6 - f.bs) * Math.min(1, dt * 6);
-        const s = f.bs, n = ease(f.near), chosen = open && open.key === f.guide.key;
+        const s = f.bs, n = ease(Math.max(f.nr, f.demo)), chosen = open && open.key === f.guide.key;
         f.box.style.transform = `translate(${(f.bx - s / 2).toFixed(1)}px, ${(f.by - s / 2).toFixed(1)}px)`;
         f.box.style.width = f.box.style.height = s.toFixed(1) + 'px';
         f.box.style.opacity = (open ? (chosen ? 1 : 0.4) : 0.5 + 0.5 * n) * (1 - fo);
         f.box.querySelector('svg').style.opacity = 0.35 + 0.4 * n;
         if (!f.word) { f.tie.style.opacity = 0; continue; }
-        f.word.classList.toggle('on', f.near > 0.5);
+        f.word.classList.toggle('on', Math.max(f.nr, f.demo) > 0.5);
         tie(f, T, n, clamp((born - 1.2 - f.gi * 0.25) / 1.6), 1 - op);
       }
 
