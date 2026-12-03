@@ -57,7 +57,42 @@ function tileMeta(card){
   else meta.textContent=card.meta||'';
   return meta;
 }
-// The Work grid. The home page shows the cards marked `home` the same way, as title and meta only.
+// The Work index: one piece a row, the words on the left and the piece itself on the right. Under the words are the
+// ways into it, as plain words: Read (its case study or note), Watch, Access (the live thing), Code. A card lists
+// only the ways it has; Read is left out when Watch already opens the same place.
+function ways(card){
+  const box=node('p','work-ways'),own=cardHash(card);
+  const add=(label,url)=>{
+    const inside=url.startsWith('#'),a=node('a','',label);a.href=url;
+    if(inside)a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;caseOpener=a;caseOpenedHere=true;});
+    else{a.target='_blank';a.rel='noopener noreferrer';a.classList.add('out');}
+    box.append(a);
+  };
+  if(!(card.links||[]).some(l=>l.url===own))add('Read',own);
+  for(const l of card.links||[])add(l.label,l.url);
+  return box;
+}
+function workIndex(target=content,cards=workCards){
+  const list=node('div','work-index');let n=0;
+  for(const card of cards){
+    const project=projects.find(p=>p.id===card.project);if(!project)continue;
+    const entry=node('article','work-entry'),words=node('div','work-entry-words'),piece=node('div','work-entry-piece');
+    const open=node('a','work-entry-open'),frame=node('a','work-tile-media work-entry-media');
+    for(const a of [open,frame]){a.href=cardHash(card);a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;caseOpener=open;caseOpenedHere=true;});}
+    frame.tabIndex=-1;frame.setAttribute('aria-label',card.title);
+    if(card.tile)frame.append(naturalTile(card.tile,card.title));
+    else if(card.loop)frame.append(loopCover(card.loop,card.thumb,card.title));
+    else if(card.image)frame.append(media({title:card.title,image:card.image}));
+    else{frame.append(media(project));hoverClip(entry,frame,project.video);}
+    open.append(node('h3','',card.title));
+    words.append(node('span','work-entry-no',String(++n).padStart(2,'0')),open,node('p','work-tile-line',card.line),ways(card));
+    const caption=node('p','work-entry-caption');
+    if(card.theme)caption.append(node('span','',card.theme),node('i','',card.form||''));else caption.append(node('span','',card.meta||''));
+    piece.append(caption,frame);entry.append(words,piece);list.append(entry);
+  }
+  target.append(list);return list;
+}
+// The flower home page shows the cards marked `home` as a grid of tiles, title and meta only.
 function workGrid(target=content,cards=workCards,brief=false){
   const grid=node('div','work-tiles');
   for(const card of cards){
@@ -181,7 +216,7 @@ function render(next){
   title.textContent={selected:'Selected work',products:'Selected work',art:'Sketchbook',video:'Tutorials',writing:'Writing',about:'About'}[category];
   description.textContent={selected:'A few things from my world.',products:'',art:'An ongoing collection of visual experiments, typography, and ways of seeing.',video:'Making technical ideas easier to understand, explore, and build with.',writing:newsletter.blurb,about:''}[category];
   if(category==='about'){document.title='About — Amber Shen';content.append(aboutPage());return;}
-  if(category==='products'){workGrid();modal.scrollTop=0;return;}
+  if(category==='products'){workIndex();modal.scrollTop=0;return;}
   if(category==='video'){document.title='Video — Amber Shen';videoPage();modal.scrollTop=0;return;}
   if(category==='writing'){
     if(reading){
