@@ -1,5 +1,10 @@
 /* The home page: prototype H, "One line". shared.css holds the tokens, the wall and the top bar. */
-:root { --box: #d9b5a3; }
+:root { --box: #d9b5a3; --veil: 0, 0, 0; }
+/* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
+:root[data-theme=light] { --bg: #f7f2ec; --text: #2a211c; --muted: #7b6b5f; --accent: #a2654c; --line: #e0d5ca; --box: #a2654c; --veil: 247, 242, 236; }
+/* ?accent=klein: a trial of Klein blue as the accent (a paler blue on black, where the pigment itself cannot be read). Remove once decided. */
+:root[data-accent=klein] { --accent: #7d95ff; --box: #7d95ff; }
+:root[data-accent=klein][data-theme=light] { --accent: #002fa7; --box: #002fa7; }
 
 .intro { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
          font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }
@@ -15,13 +20,13 @@
 #marks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
 .box { position: absolute; left: 0; top: 0; border: 1px solid var(--box); will-change: transform, opacity; }
 .box b { position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; padding: 3px 5px 2px;
-         background: var(--box); color: #000; font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+         background: var(--box); color: var(--bg); font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .box svg line { stroke: var(--box); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
 
 /* the veil: the section over the wall, which shows through faintly (Work) or not at all (the immersive ones) */
 .panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 8; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; }
-.panel-bar { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px 0 10px; flex: none; border-bottom: 1px solid rgba(51, 44, 39, .7); }
+.panel-bar { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px 0 10px; flex: none; border-bottom: 1px solid var(--line); }
 .panel-bar button { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
 .panel-bar .strip { width: 36px; height: 36px; font: 400 18px/1 var(--ui); }
 .panel-bar .strip:hover, .panel-bar .x:hover { color: var(--text); }
@@ -29,6 +34,9 @@
 .tabs button { padding: 8px 10px; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: color .3s; }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-current] { color: var(--accent); }
+.theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color .3s, transform .3s; }
+.theme-toggle:hover { color: var(--text); transform: rotate(20deg); }
+.bar nav { align-items: center; }
 .panel-bar .x { width: 40px; height: 40px; color: var(--text); font: 400 26px/1 var(--ui); }
 .panel iframe { flex: 1; width: 100%; border: 0; background: transparent; }
 body.open .bar { opacity: 0; pointer-events: none; transition: opacity .4s; }

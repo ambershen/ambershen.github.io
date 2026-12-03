@@ -4,6 +4,7 @@
 // and Video are immersive: the strip starts folded, the veil goes almost black and the wall stops.
 // The sections themselves are the flower page (/flower/#work …), shown in a frame.
 import { makeHouse, SECTIONS } from './common.js';
+import { themeToggle, isLight, onThemeChange } from '../../src/theme.js';
 
 const FLOWER = '/flower/';
 const ABOUT = { key: 'about', label: 'About', href: '/#about', n: 56 };            // paper kite
@@ -16,16 +17,23 @@ const isSection = hash => hash.length > 1 && hash !== '#home' && hash !== '#cont
 
 const PHONE = matchMedia('(max-width: 700px)');
 const big = () => PHONE.matches ? 0.9 : 1.5, BIG = big();
-const MUTED = { ambient: 0.5, dim: 0.9 }, GREY = { ambient: 0.15, dim: 0.75 };
+// how much colour and light the other butterflies keep: at rest, and when a guide is pointed at or a section is open.
+// On paper they are not dimmed (a darker butterfly would stand out more, not less), only greyed.
+const MUTED = () => isLight() ? { ambient: 0.5, dim: 1 } : { ambient: 0.5, dim: 0.9 }, GREY = () => isLight() ? { ambient: 0.15, dim: 1 } : { ambient: 0.15, dim: 0.75 };
 
 // No WebGL2, or the butterfly files did not load: the flower page is the whole site without the wall.
 let house = null;
-try { house = makeHouse({ count: 14, fade: 0.0035, guides: SECS, guide: { size: BIG, orbit: 14 } }); } catch {}
+try { house = makeHouse({ light: isLight(), count: 14, fade: 0.0035, guides: SECS, guide: { size: BIG, orbit: 14 } }); } catch {}
 if (!house) location.replace(FLOWER + location.hash);
 else {
   const marks = document.querySelector('#marks'), panel = document.querySelector('.panel');
   const intro = document.querySelector('.intro'), foot = document.querySelector('.foot');
   const narrow = PHONE;
+  // light and dark: a toggle in the top bar and one in the panel's bar; the wall eases from black to paper
+  document.querySelector('.bar nav').append(themeToggle());
+  panel.querySelector('.x').before(themeToggle());
+  house.tone.light = isLight() ? 1 : 0;
+  onThemeChange(() => { house.tone.light = isLight() ? 1 : 0; });
   const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   let px = -1e4, py = -1e4, moved = 0, held = null, open = null, frame = null, folded = false;   // open: { key, hash } while the veil is up
@@ -156,8 +164,9 @@ else {
     opT = clamp(opT + (open ? dt : -dt) / 0.9); const op = ease(opT);
     foldT = clamp(foldT + ((open && folded) ? dt : -dt) / 0.7); const fo = ease(foldT);
     const grey = Math.max(ease(nearMax), op);
-    house.tone.ambient = MUTED.ambient + (GREY.ambient - MUTED.ambient) * grey;
-    house.tone.dim = MUTED.dim + (GREY.dim - MUTED.dim) * grey;
+    const muted = MUTED(), greyed = GREY();
+    house.tone.ambient = muted.ambient + (greyed.ambient - muted.ambient) * grey;
+    house.tone.dim = muted.dim + (greyed.dim - muted.dim) * grey;
     for (const f of G) f.big += ((open ? (narrow.matches ? 0.42 : 0.5) : big()) - f.big) * Math.min(1, dt * 3);
     intro.style.opacity = foot.style.opacity = 1 - op;
 
@@ -184,7 +193,7 @@ else {
     const strip = STRIP() * (1 - fo);
     Object.assign(panel.style, narrow.matches ? { left: '0px', top: '0px', bottom: strip + 'px' } : { left: strip + 'px', top: '0px', bottom: '0px' });
     const dark = open ? (IMMERSIVE.has(open.key) ? 0.97 : 0.8) : 0.8;
-    panel.style.background = `rgba(0,0,0,${(dark + (0.985 - dark) * fo).toFixed(3)})`;
+    panel.style.background = `rgba(var(--veil), ${(dark + (0.985 - dark) * fo).toFixed(3)})`;
     panel.style.visibility = op > 0.001 ? 'visible' : 'hidden';
     panel.style.opacity = op;
     panel.style.transform = `translateY(${((1 - op) * 24).toFixed(1)}px)`;
