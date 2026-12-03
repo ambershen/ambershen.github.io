@@ -39,7 +39,7 @@ const apps = [
     external: 'https://naturaleffects.vercel.app/', more: '/#work/natural-effects', blurb: 'Water, ice, fog, sand and snow you can touch.'},
   {id: 'sound-dictionaries', title: 'Sound Dictionaries', icon: 'book', type: 'iframe', src: 'https://sound-dictionaries.vercel.app/', at: [2.5, 42], w: 1100, h: 700,
     external: 'https://sound-dictionaries.vercel.app/', more: '/#work/sound-dictionaries', blurb: 'Hover a book to hear it. Click one to open it.'},
-  {id: 'bloom', title: 'Bloom', icon: 'flower', type: 'iframe', src: '/?embed#home', at: [2.5, 61], w: 940, h: 620,
+  {id: 'bloom', title: 'Bloom', icon: 'flower', type: 'iframe', src: '/flower/?embed#home', at: [2.5, 61], w: 940, h: 620,
     blurb: 'Brush the petals. Try the words: bloom, art, narrative, code, chaos.'},
 
   // NFC charm experiences: standalone pages also open inside Amber OS.

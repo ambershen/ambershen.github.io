@@ -14,8 +14,11 @@ npm run build    # production build to dist/
 ## Structure
 
 ```
-index.html                       # Home (flower) + hash-routed sections: #work #sketchbook (#gallery alias) #video (Tutorials, then Commercial; #tutorials and #teaching open it, #film opens it at Commercial) #writing
-experiments/petal-study/         # Home page logic: study.js (flower), collections.js (sections), style.css
+index.html                       # Home: a wall of butterflies and one line. Four butterflies are guides (Work, Sketchbook, Video, About); a section opens over the wall in a panel
+experiments/butterfly-home/      # Home page logic: home.js, home.css, shared.css, house.js (the wall), common.js. The other .html files are the prototypes A–H it came from
+flower/index.html                # The sections, shown in the home page's panel (a frame): #work #sketchbook (#gallery alias) #video (Tutorials, then Commercial; #tutorials and #teaching open it, #film opens it at Commercial) #writing #about. On its own at /flower/ it is the earlier flower home page
+experiments/petal-study/         # Flower page logic: study.js (flower), collections.js (sections), style.css
+notes/                           # Copy kept for later (the flower home page's introduction)
 src/data/site.js                 # Socials, newsletter (Buttondown) config, films  ← edit content here
 src/data/case-studies.js         # Case-study entries + the section template
 src/data/essays.js               # Essays / newsletter issues (bodies are .txt in experiments/petal-study/)
@@ -33,9 +36,15 @@ product/*                        # Older standalone product pages
 - New case study: add an entry to `src/data/case-studies.js`, then copy any `work/<slug>/` folder and change its title, description and `data-slug`. Empty sections render as dashed placeholder prompts in `npm run dev` only; the live site skips them, and `status: 'draft'` pages redirect to Work.
 - Newsletter: the signup form is hidden while `newsletter.show` is false. Set `newsletter.buttondown` in `src/data/site.js` to the Buttondown username. Until then the form shows "launching soon".
 - Films: add to `films` in `src/data/site.js`; set `youtube` to a video id to embed from YouTube instead of shipping the mp4.
-- OS apps: the `apps` array at the top of `src/os/os.js`. `at: [x%, y%]` places an icon on the desktop, `dock: true` puts it in the dock, neither means it is only reachable from a folder. The windows open at boot are listed at the bottom of the file. `/?embed` renders the home flower without the nav (used by the Bloom window).
+- OS apps: the `apps` array at the top of `src/os/os.js`. `at: [x%, y%]` places an icon on the desktop, `dock: true` puts it in the dock, neither means it is only reachable from a folder. The windows open at boot are listed at the bottom of the file. `/flower/?embed` renders the flower without the nav (used by the Bloom window).
 
 ## Gotchas
+
+- Links to sections stay `/#work`, `/#work/<id>`, `/#video` and so on. The home page opens its panel on any hash the flower page routes, passes the hash to the frame, and follows the frame's hash back into the address bar. `KEYS` in `home.js` says which guide a hash belongs to.
+- The home page loaded inside a frame redirects to `/flower/` with the same query and hash, so a `/` link inside the panel or Amber OS never opens a second wall.
+- The home page needs WebGL2 and the butterfly files in `/artwork/living-butterfly/`. Without either it redirects to `/flower/`, so in local dev run `npm run butterfly` once to see it.
+- The home page is dark only. Pages inside its panel are forced dark (`inHomePanel` in `src/theme.js`, the `in-panel` class in `flower/index.html`) even when light mode is saved.
+- `/butterfly-home/` still serves prototype H with its version switches (the `butterflyHome` plugin in `vite.config.ts`).
 
 - Asset URLs must be static: `new URL('../../images/x.png', import.meta.url)`. A template string inside `new URL()` makes Vite bundle every file under that folder (it once shipped package-lock.json).
 

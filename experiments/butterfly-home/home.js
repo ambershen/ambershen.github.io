@@ -1,0 +1,195 @@
+// The home page: prototype H, "One line" (h-quiet.html?v=short), without the prototype's switches.
+// A wall of butterflies; four of them are guides, one for each section. Click one and its section lies
+// over the wall as a veil, with a strip beside it where the guides wait (it folds away: ‹ ›). Sketchbook
+// and Video are immersive: the strip starts folded, the veil goes almost black and the wall stops.
+// The sections themselves are the flower page (/flower/#work …), shown in a frame.
+import { makeHouse, SECTIONS } from './common.js';
+
+const FLOWER = '/flower/';
+const ABOUT = { key: 'about', label: 'About', href: '/#about', n: 56 };            // paper kite
+const SECS = [...SECTIONS.map(s => s.key === 'video' ? { ...s, n: 118 } : s), ABOUT],   // (Video: a green birdwing here)
+      IMMERSIVE = new Set(['sketchbook', 'video']);
+// Every hash the flower page routes opens the veil. These say which guide a hash belongs to (#work/soft-matter → work).
+const KEYS = { work: 'work', sketchbook: 'sketchbook', gallery: 'sketchbook', video: 'video', film: 'video', tutorials: 'video', teaching: 'video', about: 'about' };
+const keyOf = hash => KEYS[hash.slice(1).split('/')[0]] || null;
+const isSection = hash => hash.length > 1 && hash !== '#home' && hash !== '#contact';
+
+const PHONE = matchMedia('(max-width: 700px)');
+const big = () => PHONE.matches ? 0.9 : 1.5, BIG = big();
+const MUTED = { ambient: 0.5, dim: 0.9 }, GREY = { ambient: 0.15, dim: 0.75 };
+
+// No WebGL2, or the butterfly files did not load: the flower page is the whole site without the wall.
+let house = null;
+try { house = makeHouse({ count: 14, fade: 0.0035, guides: SECS, guide: { size: BIG, orbit: 14 } }); } catch {}
+if (!house) location.replace(FLOWER + location.hash);
+else {
+  const marks = document.querySelector('#marks'), panel = document.querySelector('.panel');
+  const intro = document.querySelector('.intro'), foot = document.querySelector('.foot');
+  const narrow = PHONE;
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  let px = -1e4, py = -1e4, moved = 0, held = null, open = null, frame = null, folded = false;   // open: { key, hash } while the veil is up
+
+  // ---- the guides: a box around each
+  house.guides.forEach((f, gi) => {
+    const box = document.createElement('div'); box.className = 'box';
+    box.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/></svg><b></b>';
+    box.querySelector('b').textContent = f.guide.label;
+    marks.append(box); f.box = box;
+    f.nr = 0; f.demo = 0; f.bx = f.x; f.by = f.y; f.bs = 0; f.gi = gi;
+  });
+
+  // ---- where things go
+  const introRight = () => intro.getBoundingClientRect().right, introBottom = () => intro.getBoundingClientRect().bottom;
+  const layout = () => { house.region = narrow.matches ? [0.05, 0.95, 0.42, 0.9] : [0.46, 0.97, 0.08, 0.92]; };
+  layout(); addEventListener('resize', layout);
+  house.bounds = (f, m) => open ? [m, m, house.W - m, house.H - m]
+    : narrow.matches ? [m, introBottom() + m + 20, house.W - m, house.H - m - 110]
+    : [Math.max(house.W * 0.5, introRight() + 60) + m, m + 70, house.W - m, house.H - m - 20];
+  const rest = f => { f.guide.rush = 0; house.setMode(f, 'free'); };
+  const STRIP = () => narrow.matches ? 100 : 128;                 // the strip: a column at left, or a row along the bottom on a phone (where the thumb is)
+  const perch = i => () => {
+    const n = house.guides.length, W = house.W, H = house.H;
+    return narrow.matches ? [W / 2 + (i - (n - 1) / 2) * Math.min(110, W / (n + 0.5)), H - 62] : [64, H * (0.5 + (i - (n - 1) / 2) * (n > 3 ? 0.19 : 0.21))];
+  };
+
+  // ---- the panel
+  const tabs = panel.querySelector('.tabs'), stripBtn = panel.querySelector('.strip');
+  for (const s of SECS) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.dataset.key = s.key; b.setAttribute('role', 'tab');
+    b.addEventListener('click', () => show('#' + s.key)); tabs.append(b);
+  }
+  const mark = () => { for (const b of tabs.children) b.toggleAttribute('aria-current', !!open && b.dataset.key === open.key); };
+  const setFold = v => { folded = v; stripBtn.textContent = narrow.matches ? (v ? '⌃' : '⌄') : (v ? '›' : '‹'); stripBtn.setAttribute('aria-label', v ? 'Show the butterflies' : 'Fold the butterflies away'); };
+  stripBtn.addEventListener('click', () => setFold(!folded));
+  // Moving about inside the section (a project opens, Back) is followed here, so the address bar can be shared.
+  const follow = () => {
+    if (!open) return;
+    let h; try { h = frame.contentWindow.location.hash; } catch { return; }
+    if (!isSection(h)) { hide(); return; }
+    if (h === open.hash) return;
+    const key = keyOf(h);
+    if (key !== open.key) setFold(IMMERSIVE.has(key));
+    open = { key, hash: h }; mark();
+    history.replaceState(null, '', h);
+  };
+  const ensureFrame = hash => {
+    if (frame) return false;
+    frame = document.createElement('iframe'); frame.title = 'Section'; frame.src = FLOWER + (hash || '#work'); frame.tabIndex = -1;
+    frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('hashchange', follow); } catch {} });
+    panel.append(frame);
+    return true;
+  };
+  setTimeout(() => ensureFrame(), 2500);   // (fetched ahead, so the first section opens at once)
+
+  const show = hash => {
+    if (open && open.hash === hash) return;
+    const first = !open, key = keyOf(hash), fresh = ensureFrame(hash);
+    if (first || key !== open.key) setFold(IMMERSIVE.has(key));
+    open = { key, hash }; held = null;
+    // replace, not src or hash: the frame must not add a history entry of its own for a move made out here
+    if (!fresh) { try { if (frame.contentWindow.location.hash !== hash) frame.contentWindow.location.replace(FLOWER + hash); } catch {} }
+    document.body.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); frame.tabIndex = 0;
+    mark();
+    house.guides.forEach((h, i) => { h.guide.rush = 4; house.setMode(h, 'perch', perch(i)); });
+    if (location.hash !== hash) history[first ? 'pushState' : 'replaceState'](null, '', hash);
+  };
+  const hide = fromHistory => {
+    if (!open) return;
+    open = null;
+    document.body.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); if (frame) frame.tabIndex = -1;
+    mark();
+    for (const g of house.guides) rest(g);
+    if (!fromHistory) history.pushState(null, '', location.pathname + location.search);   // (Back opens the section again)
+  };
+  const sync = () => { isSection(location.hash) ? show(location.hash) : hide(true); };
+  addEventListener('popstate', sync);
+  panel.querySelector('.x').addEventListener('click', () => hide());
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) hide(); });
+
+  // ---- pointer
+  // which guide is at a point: the butterfly itself, or anywhere in its box (a bigger thing to hit)
+  const at = (x, y) => house.hit(x, y, { guidesOnly: true, reach: 1.3 })
+    || house.guides.find(g => g.bs && Math.abs(x - g.bx) < g.bs * 0.56 && Math.abs(y - g.by) < g.bs * 0.56) || null;
+  const inPanel = (x, y) => { const r = panel.getBoundingClientRect(); return x >= r.left && y >= r.top; };
+  addEventListener('pointermove', e => {
+    px = e.clientX; py = e.clientY; moved = performance.now();
+    document.body.classList.toggle('over', !e.target.closest?.('.panel, dialog') && !!at(px, py));
+  });
+  document.documentElement.addEventListener('pointerleave', () => { px = py = -1e4; });
+  addEventListener('click', e => {
+    if (e.target.closest('dialog')) return;
+    const a = e.target.closest('a[data-key]');
+    if (a) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); show('#' + a.dataset.key); return; }
+    if (e.target.closest('a, button')) return;
+    const f = at(e.clientX, e.clientY);
+    if (f) show('#' + f.guide.key); else if (open && !inPanel(e.clientX, e.clientY)) hide();
+  });
+
+  // ---- each frame
+  let born = 0, opT = 0, foldT = 0, idleT = 0;
+  let clock = performance.now();
+  house.onFrame(() => {
+    const now = performance.now(), dt = Math.min(0.05, (now - clock) / 1000); clock = now;   // (its own clock: the wall may be paused)
+    born += dt;
+    const G = house.guides;
+    let nearMax = 0;
+    for (const f of G) {
+      const d = Math.hypot(px - f.x, py - f.y), want = open ? 0 : clamp(1 - (d - f.scale * 0.5) / (f.scale * 2.2));
+      f.nr += (want - f.nr) * Math.min(1, dt * 7);
+      nearMax = Math.max(nearMax, f.nr);
+    }
+    // the nearest one is held: it stops wandering and comes over to the pointer (and stays held until you are well away)
+    let best = open ? null : G.reduce((a, b) => (b.nr > (a ? a.nr : 0.45) ? b : a), null);
+    if (held && !open && held.nr > 0.22 && (!best || best.nr < held.nr + 0.15)) best = held;
+    if (best !== held) {
+      if (held && !open) rest(held);
+      held = best;
+      if (held) house.setMode(held, 'hover', [held.x, held.y]);
+    }
+    if (held && px > -1e3) { const a = held.anchor, c = Math.min(1, dt * 2.4); a[0] += (px - a[0]) * c; a[1] += (py - a[1]) * c; }
+    for (const f of G) if (f.mode === 'free') f.speedMul = 1 - 0.55 * ease(f.nr);   // slower as you come near
+    // nobody pointing: each box in turn lights up
+    idleT = (!open && nearMax < 0.08 && now - moved > 3000 && born > 5) ? idleT + dt : 0;
+    const turnOf = idleT % 4.6 > 2.2 ? G[Math.floor(idleT / 4.6) % G.length] : null;
+    for (const f of G) f.demo += ((f === turnOf ? 1 : 0) - f.demo) * Math.min(1, dt * 2.5);
+    opT = clamp(opT + (open ? dt : -dt) / 0.9); const op = ease(opT);
+    foldT = clamp(foldT + ((open && folded) ? dt : -dt) / 0.7); const fo = ease(foldT);
+    const grey = Math.max(ease(nearMax), op);
+    house.tone.ambient = MUTED.ambient + (GREY.ambient - MUTED.ambient) * grey;
+    house.tone.dim = MUTED.dim + (GREY.dim - MUTED.dim) * grey;
+    for (const f of G) f.big += ((open ? (narrow.matches ? 0.42 : 0.5) : big()) - f.big) * Math.min(1, dt * 3);
+    intro.style.opacity = foot.style.opacity = 1 - op;
+
+    if (!open) for (let i = 0; i < G.length; i++) for (let j = i + 1; j < G.length; j++) {
+      const a = G[i], b = G[j], d = Math.hypot(a.x - b.x, a.y - b.y), need = (a.scale + b.scale) * 1.2;
+      if (d > need) continue;
+      const ux = (b.x - a.x) / (d || 1), uy = (b.y - a.y) / (d || 1), push = (need - d) * 0.12;
+      if (a.mode === 'free') { a.x -= ux * push; a.y -= uy * push; a.target = [a.x - ux * 400, a.y - uy * 400]; }
+      if (b.mode === 'free') { b.x += ux * push; b.y += uy * push; b.target = [b.x + ux * 400, b.y + uy * 400]; }
+    }
+
+    const k = Math.min(1, dt * 10);
+    for (const f of G) {
+      if (!f.bs) f.bs = f.scale * 1.6;
+      f.bx += (f.x - f.bx) * k; f.by += (f.y - f.by) * k; f.bs += (f.scale * 1.6 - f.bs) * Math.min(1, dt * 6);
+      const s = f.bs, n = ease(Math.max(f.nr, f.demo)), chosen = !!open && open.key === f.guide.key;
+      f.box.style.transform = `translate(${(f.bx - s / 2).toFixed(1)}px, ${(f.by - s / 2).toFixed(1)}px)`;
+      f.box.style.width = f.box.style.height = s.toFixed(1) + 'px';
+      f.box.style.opacity = (open ? (chosen ? 1 : 0.4) : 0.5 + 0.5 * n) * (1 - fo);
+      f.box.querySelector('svg').style.opacity = 0.35 + 0.4 * n;
+    }
+
+    // the veil: a strip for the guides, which folds away; behind an immersive section the wall goes dark and stops
+    const strip = STRIP() * (1 - fo);
+    Object.assign(panel.style, narrow.matches ? { left: '0px', top: '0px', bottom: strip + 'px' } : { left: strip + 'px', top: '0px', bottom: '0px' });
+    const dark = open ? (IMMERSIVE.has(open.key) ? 0.97 : 0.8) : 0.8;
+    panel.style.background = `rgba(0,0,0,${(dark + (0.985 - dark) * fo).toFixed(3)})`;
+    panel.style.visibility = op > 0.001 ? 'visible' : 'hidden';
+    panel.style.opacity = op;
+    panel.style.transform = `translateY(${((1 - op) * 24).toFixed(1)}px)`;
+    panel.style.pointerEvents = op > 0.6 ? 'auto' : 'none';
+    house.pause(!!open && op >= 1 && fo >= 1);   // folded away: the wall stops (and leaves the GPU to the section)
+  });
+  queueMicrotask(sync);
+}
