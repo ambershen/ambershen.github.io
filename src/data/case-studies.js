@@ -64,6 +64,8 @@ const bd = {
   flow: [img(new URL('../../images/bubble-diaries/flow-1-code.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-2-scan.jpg', import.meta.url)),
     img(new URL('../../images/bubble-diaries/flow-3-choose.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-4-charm.jpg', import.meta.url))],
   wall: img(new URL('../../images/bubble-diaries/wall.jpg', import.meta.url)),
+  caseHanging: img(new URL('../../images/bubble-diaries/case-hanging.jpg', import.meta.url)),
+  caseAnatomy: img(new URL('../../images/bubble-diaries/case-anatomy.gif', import.meta.url)),
 };
 
 
@@ -337,10 +339,13 @@ export const caseStudies = [
         }},
         {interaction: {input: 'A day of pops', mapping: 'Minutes, count, hour, and speed', output: 'One brick in a wall'}},
       ]},
-      {key: 'wearing', label: 'A charm has to survive a bag', toc: 'Ongoing', blocks: [
+      {key: 'wearing', label: 'From prototype to something you can wear', toc: 'Ongoing', blocks: [
         {lead: 'Ongoing'},
         'The prototype runs on a bare board with a USB cable. The work now is to make it a permanent wearable: something that can hang on a bag all day.',
-        'The first part is a 3D-printed case that can be customised. I modelled a two-part case from the board’s drawing in a Blender script, in two versions: a plain one to test the fit, and a silver Y2K pebble. Neither has been printed yet. The second part is power: connecting a battery so the charm runs without a cable.',
+        'The first part is the case: I 3D printed one for it. It is two white halves that screw together around the board, shaped like a cluster of bubbles. The smallest bubble is the loop that makes it a bag charm: a ring or a clasp goes through it and onto the bag.',
+        {image: bd.caseHanging, caption: 'A sketch of the case, front and back.'},
+        'The second part is power: connecting a battery so the charm runs without a cable. The case already leaves room for one behind the board, a flat lithium cell up to 6 mm thick.',
+        {image: bd.caseAnatomy, narrow: true, caption: 'Inside, from the bottom: four screws, back half, battery cell, board and screen, front frame.'},
       ]},
     ],
     links: [],

@@ -58,6 +58,7 @@ html{scroll-behavior:smooth}
 .cs-study h3{font-size:21px;font-weight:500;letter-spacing:-.4px;margin:0}
 .cs-study span{font-size:13px;color:var(--muted)}
 .cs-figure{margin:24px 0 32px}
+.cs-figure-narrow .cs-media{max-width:min(100%,520px)}
 .cs-figure .cs-media-placeholder{aspect-ratio:16/9;padding:24px;text-align:center;line-height:1.6}
 .cs-figure figcaption{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.2px}
 .cs-note{border-left:1px solid var(--accent);padding:4px 0 4px 22px;margin:44px 0 0}

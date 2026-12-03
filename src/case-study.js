@@ -203,6 +203,7 @@ function block(b) {
     return n;
   }
   const fig = el('figure', 'cs-figure');
+  if (b.narrow) fig.classList.add('cs-figure-narrow'); // an upright picture, kept from filling the column
   if (b.diagram === 'process') fig.append(processFlow());
   else if (b.loops) { // muted ambient clips that play like moving photographs
     const grid = el('div', 'cs-loops');
