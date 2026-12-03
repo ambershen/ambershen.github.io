@@ -169,7 +169,13 @@ else {
     if (!open) scrolledIn = false;
     const want = !open && pull > 0.02, pe = open && scrolledIn ? 1 : ease(clamp(pull / 0.85));
     if (want !== arranged) { arranged = want; if (want) arrange(); else if (!open) for (const g of G) rest(g); }
-    if (arranged) for (const g of G) { const [ax, ay] = g.anchor(), c = Math.min(1, dt * 5); g.x += (ax - g.x) * c; g.y += (ay - g.y) * c; }   // they follow the scroll closely, not at their own pace
+    if (arranged) for (const g of G) {   // they follow the scroll closely, not at their own pace
+      const [ax, ay] = g.anchor(), c = Math.min(1, dt * 5), dx = ax - g.x, dy = ay - g.y, far = clamp((Math.hypot(dx, dy) - 10) / 60);
+      g.x += dx * c; g.y += dy * c;
+      // and face the way they are going, head first; upright again as they arrive (left to itself the heading lags, and they fly on their backs)
+      const turn = a => ((a + 9.4248) % 6.2832) - 3.1416, up = -Math.PI / 2, want = up + turn(Math.atan2(dy, dx) - up) * far;
+      g.heading += turn(want - g.heading) * Math.min(1, dt * 9);
+    }
     let nearMax = 0;
     for (const f of G) {
       const d = Math.hypot(px - f.x, py - f.y), want = open ? 0 : clamp(1 - (d - f.scale * 0.5) / (f.scale * 2.2));
