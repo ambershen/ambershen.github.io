@@ -171,6 +171,25 @@ const projects=[
         text:'I then bring these butterflies together and let them paint the traces of their wings as they move. Each kind carries its own brush, so a glider leaves long sweeps and a flutterer short dabs, forming a unique painting every second. The piece can be projected as an artwork, and together with hatching their own butterflies, the audience can interact with the butterflies and the ephemeral painting.',
         media:[{live:'/artwork/living-butterfly/flight.html',alt:'The butterfly house'}]}
     ]},
+  // Macroscope: no case study, a deck of pictures. `flash` is the Work tile (the pictures in quick cuts), `deck` is what opens.
+  {id:'macroscope',title:'Macroscope',kind:'BRAND DESIGN',tagline:'Landing page design, and brand design as a reusable system: launch motion graphics, blog visuals, events and campaigns.',
+    hideHero:true,image:new URL('../../images/macroscope/cover/landing.jpg',import.meta.url).href,
+    flash:[new URL('../../images/macroscope/cover/landing.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/blog-introducing-macroscope-api-thumbnail.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/event-2.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/murmur-fleet.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/blog-changelog-october-2026.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/event-1.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/blog-introducing-murmur-thumbnail.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/murmur-vms.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/event-3.jpg',import.meta.url).href,
+      new URL('../../images/macroscope/cover/blog-seats-are-dead.jpg',import.meta.url).href],
+    deck:[
+      {title:'Landing page',link:'https://macroscope.com/',media:[{image:new URL('../../images/macroscope/landing.jpg',import.meta.url).href}]},
+      {title:'Motion graphics, Murmur launch',link:'https://macroscope.com/blog/introducing-murmur',media:[{video:new URL('../../images/macroscope/murmur-fleet.mp4',import.meta.url).href,poster:new URL('../../images/macroscope/murmur-fleet.jpg',import.meta.url).href},{video:new URL('../../images/macroscope/murmur-director.mp4',import.meta.url).href,poster:new URL('../../images/macroscope/murmur-director.jpg',import.meta.url).href},{video:new URL('../../images/macroscope/murmur-vms.mp4',import.meta.url).href,poster:new URL('../../images/macroscope/murmur-vms.jpg',import.meta.url).href}]},
+      {title:'Blog visuals',link:'https://macroscope.com/blog',across:2,media:[{image:new URL('../../images/macroscope/blog-introducing-macroscope-api-thumbnail.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/blog-changelog-october-2026.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/blog-introducing-murmur-thumbnail.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/blog-macroscope-cli-thumbnail.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/blog-case-study-cars24.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/blog-seats-are-dead.jpg',import.meta.url).href}]},
+      {title:'Events and campaigns',across:3,media:[{image:new URL('../../images/macroscope/event-1.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/event-2.jpg',import.meta.url).href},{image:new URL('../../images/macroscope/event-3.jpg',import.meta.url).href}]},
+    ]},
   {id:'haunted-portal',title:'Looping Chapel',kind:'SOUND VISUALIZATION',tagline:'A sound visualization of a medieval chapel on a loop.',
     tech:['Blender','WebGL','Web Audio'],video:hauntedPortal,poster:hauntedPortalPoster,
     made:'The chapel, its doors and fog are a 3D scene in Blender, rendered as a 24-second loop. A WebGL and Web Audio layer then lights that video live: low frequencies drive the stained-glass glow, and sharp sounds flash along the architecture.'},
@@ -228,6 +247,7 @@ export const workCards=[
   {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},
   {project:'sound-dictionaries',home:true,title:'Sound Dictionaries',theme:'Model as Learning Partner',form:'Product',line:'Exploring new ways of learning with AI voices: hear a word, say it back, then use it in a conversation.',links:[{label:'Access',url:'https://sound-dictionaries.vercel.app'},{label:'Code',url:'https://github.com/ambershen/sound-dictionaries'}]},
+  {project:'macroscope',title:'Macroscope',meta:'2026 · Brand design',line:'Landing page design, and brand design as a reusable system.',flash:true,links:[{label:'View',url:'#work/macroscope'},{label:'Access',url:'https://macroscope.com/'}]},
   {project:'deskmate',title:'DeskMate',meta:'2026 · Product design',line:'A map of places to work and people to work beside.',links:[{label:'Access',url:'https://desk-mate.ai'}]},
   {project:'printed-earrings',title:'3D-Printed Earrings',meta:'Arts & crafts',line:'A photograph of leaves, turned into a 3D model and printed as a pair of earrings.',image:new URL('../../images/printed-earrings/pair.jpg',import.meta.url).href,links:[]},
 ];

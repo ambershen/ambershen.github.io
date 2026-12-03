@@ -71,6 +71,18 @@ function ways(card){
   for(const l of card.links||[])add(l.label,l.url);
   return box;
 }
+// A tile whose cover is a run of pictures in quick hard cuts, like flicking through slides. It holds still under the pointer, off screen, and for reduced motion.
+function flashCover(sources){
+  const box=node('div','flash-cover');let at=0,held=false,seen=false;
+  const frames=sources.map((src,i)=>{const image=node('img',i?'':'on');image.src=src;image.alt='';image.decoding='async';box.append(image);return image;});
+  box.addEventListener('pointerenter',()=>held=true);box.addEventListener('pointerleave',()=>held=false);
+  new IntersectionObserver(entries=>seen=entries[0].isIntersecting).observe(box);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
+    if(held||!seen||document.hidden)return;
+    frames[at].classList.remove('on');at=(at+1)%frames.length;frames[at].classList.add('on');
+  },620);
+  return box;
+}
 // The Work grid. The flower home page shows the cards marked `home` the same way, as title and meta only.
 function workGrid(target=content,cards=workCards,brief=false){
   const grid=node('div','work-tiles');
@@ -80,6 +92,7 @@ function workGrid(target=content,cards=workCards,brief=false){
     open.href=cardHash(card);
     if(!brief)open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;caseOpener=open;caseOpenedHere=true;});
     if(card.tile)frame.append(naturalTile(card.tile,card.title));
+    else if(card.flash&&project.flash)frame.append(flashCover(project.flash));
     else if(card.loop)frame.append(loopCover(card.loop,card.thumb,card.title));
     else if(card.image)frame.append(media({title:card.title,image:card.image}));
     else{frame.append(media(project));hoverClip(open,frame,project.video);}
@@ -116,6 +129,22 @@ function projectArticle(project){
     const live=node('iframe','archive-demo project-live');live.src=project.liveFrame;live.title=project.title;live.allow='fullscreen';article.append(live);
   }else if(!project.studies&&!project.hideHero){
     const demo=media(project,true);if(project.poster)demo.poster=project.poster;demo.classList.add('archive-demo');if(project.portrait){demo.style.aspectRatio='9 / 16';demo.style.width='min(100%, 420px)';demo.style.margin='24px auto 0';}article.append(demo);
+  }
+  if(project.deck){   // groups of pictures and silent loops, with a label each and no other words
+    const deck=node('div','project-deck');
+    for(const group of project.deck){
+      const part=node('section','deck-group'),label=node('p','selection-label'),grid=node('div','deck-grid');
+      if(group.link){const a=node('a','',group.title);a.href=group.link;a.target='_blank';a.rel='noopener noreferrer';label.append(a);}else label.textContent=group.title;
+      grid.style.setProperty('--n',group.across||1);
+      for(const m of group.media){
+        let el;
+        if(m.video){el=node('video');el.src=m.video;el.poster=m.poster;el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',group.title);}
+        else{el=node('img');el.src=m.image;el.alt=group.title;el.loading='lazy';el.decoding='async';}
+        grid.append(el);
+      }
+      part.append(label,grid);deck.append(part);
+    }
+    article.append(deck);
   }
   if(project.motionCaption)article.append(node('p','visual-study-description',project.motionCaption));
   if(project.sections){
