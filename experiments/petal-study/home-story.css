@@ -57,8 +57,8 @@ body.home-d{overflow:visible!important;overflow-x:clip!important}
 }
 @media(prefers-reduced-motion:reduce){.home-d .d-stage #flower,.d-word:before{transition:none}}
 
-/* Light: paper #f7f2ec, ink #2a211c, muted #7b6b5f, accent #a2654c, lines #e0d5ca. */
-:root[data-theme=light] .home-d .site-header{background:#f7f2ec}
+/* Light: paper #f4f0e5, ink #2a211c, muted #7b6b5f, accent #a2654c, lines #e0d5ca. */
+:root[data-theme=light] .home-d .site-header{background:#f4f0e5}
 /* The generic light button rule (pill border and fill) must not reach the story words. */
 :root[data-theme=light] .d-word{background:none;border:0}
 :root[data-theme=light] .d-social a,:root[data-theme=light] .d-word{color:#a2654c}
@@ -72,7 +72,7 @@ body.home-d{overflow:visible!important;overflow-x:clip!important}
     radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.6),transparent 60%),
     radial-gradient(90% 80% at 85% 90%,rgba(120,100,80,.1),transparent 70%),
     #fffcf7}
-@media(max-width:600px){:root[data-theme=light] .d-hint{color:#7b6b5f}:root[data-theme=light] .d-stage{background:linear-gradient(#f7f2ec calc(100% - 40px),transparent)}}
+@media(max-width:600px){:root[data-theme=light] .d-hint{color:#7b6b5f}:root[data-theme=light] .d-stage{background:linear-gradient(#f4f0e5 calc(100% - 40px),transparent)}}
 /* The greeting is one line: "Hi, I'm Amber. A" and then a role that rolls like a small typeset window. The roles
    share one grid cell, so the window is as wide as the longest. The negative delays start the second and third
    mid-cycle, so each one rolls in as the last rolls out from the first pass on. */

@@ -40,9 +40,9 @@
 #art-viewer:focus{outline:none}
 #art-viewer .gallery-meta{margin:0 0 10px;font:11px/1.5 'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#a99b8f}
 @media(prefers-reduced-motion:reduce){.sb-field-hint,.sb-field-label{transition:none}}
-:root[data-theme=light] .sb-field{--sb-bg:#f7f2ec}
+:root[data-theme=light] .sb-field{--sb-bg:#f4f0e5}
 :root[data-theme=light] .sb-field-hint{color:#7b6b5f}
-:root[data-theme=light] .sb-field-label{background:rgba(247,242,236,.86);color:#2a211c;box-shadow:0 2px 10px rgba(80,55,35,.12)}
+:root[data-theme=light] .sb-field-label{background:rgba(244,240,229,.86);color:#2a211c;box-shadow:0 2px 10px rgba(80,55,35,.12)}
 :root[data-theme=light] .sb-field-label span,:root[data-theme=light] #art-viewer .gallery-meta{color:#7b6b5f}
 :root[data-theme=light] .sb-field-list:focus-within{background:#fffcf7;border-color:#e0d5ca}
 :root[data-theme=light] .sb-field-list button{color:#2a211c}

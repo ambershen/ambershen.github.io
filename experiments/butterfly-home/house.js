@@ -469,7 +469,7 @@ export function createHouse(opts = {}) {
   const UA = new Float32Array(SLOTS * 4), UB = new Float32Array(SLOTS * 4), UC = new Float32Array(SLOTS * 4);
   // the colour of the wall and of the butterflies that are not guides: set tone, and it eases there
   const tone = { wall: 1, ambient: 1, dim: 1, light: opts.light ? 1 : 0 }, toneNow = { ...tone };   // light: 0 a black wall .. 1 a wall of paper (house.paper)
-  const paper = opts.paper || [0.969, 0.949, 0.925];   // (not A: geneColor reports alpha in A)
+  const paper = opts.paper || [0.957, 0.941, 0.898];   // (not A: geneColor reports alpha in A)
   let last = performance.now(), T = 0, frameNo = 0, paused = false, stopped = false, raf = 0;
   const frameCbs = [];
 

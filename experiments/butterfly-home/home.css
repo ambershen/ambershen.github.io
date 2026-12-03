@@ -1,10 +1,7 @@
 /* The home page: prototype H, "One line". shared.css holds the tokens, the wall and the top bar. */
-:root { --box: #d9b5a3; --veil: 0, 0, 0; }
+:root { --accent: #4d7cff; --box: #4d7cff; --veil: 0, 0, 0; }   /* electric blue: a brighter one on black, a deeper one on paper */
 /* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
-:root[data-theme=light] { --bg: #f7f2ec; --text: #2a211c; --muted: #7b6b5f; --accent: #a2654c; --line: #e0d5ca; --box: #a2654c; --veil: 247, 242, 236; }
-/* ?accent=klein: a trial of Klein blue as the accent (a paler blue on black, where the pigment itself cannot be read). Remove once decided. */
-:root[data-accent=klein] { --accent: #7d95ff; --box: #7d95ff; }
-:root[data-accent=klein][data-theme=light] { --accent: #002fa7; --box: #002fa7; }
+:root[data-theme=light] { --bg: #f4f0e5; --text: #2a211c; --muted: #7b6b5f; --accent: #1f4bff; --line: #e0d5ca; --box: #1f4bff; --veil: 244, 240, 229; }
 
 .intro { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
          font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }
