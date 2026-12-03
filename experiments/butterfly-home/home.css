@@ -5,7 +5,7 @@
 /* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
 :root[data-theme=light] { --bg: #f4f0e5; --text: #2a211c; --muted: #7b6b5f; --accent: #1f4bff; --line: #e0d5ca; --box: #1f4bff; --veil: 244, 240, 229; }
 
-.intro { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
+.intro { position: fixed; left: clamp(28px, 7.5vw, 132px); top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
          font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }
 .intro h1 { margin: 0 0 .55em; font: inherit; letter-spacing: inherit; }
 .foot { position: fixed; left: 28px; right: 28px; bottom: 26px; z-index: 3; margin: 0; font: 400 14px/1.7 var(--ui); color: var(--muted); }
@@ -45,7 +45,7 @@ body.open .bar { opacity: 0; pointer-events: none; transition: opacity .4s; }
 body.open .foot { pointer-events: none; }
 
 @media (max-width: 700px) {
-  .intro { left: 16px; right: 16px; width: auto; top: 76px; transform: none; font-size: 26px; }
+  .intro { left: 24px; right: 24px; width: auto; top: 17svh; transform: none; font-size: 31px; }
   .foot { left: 16px; right: 16px; bottom: 70px; font-size: 13px; }
   .tabs button { display: none; }   /* on a phone the butterflies along the bottom are the tabs */
   .panel-bar { height: 44px; }
