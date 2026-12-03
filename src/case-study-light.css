@@ -4,7 +4,7 @@
     --ink: #2a211c;
     --muted: #7b6b5f;
     --soft: #4a3d34;
-    --accent: #a2654c;
+    --accent: #1f4bff;
     --line: #e0d5ca;
     --panel: #e3e0d8
 }
@@ -16,7 +16,7 @@
     color: inherit
 }
 :root[data-theme=light] a:focus-visible {
-    outline: 2px solid #4a2e0f
+    outline: 2px solid #254ba4
 }
 :root[data-theme=light] .header-nav .collection {
     color: #58554d;
@@ -143,7 +143,7 @@
     color: #969081
 }
 :root[data-theme=light] .pf-steps button:focus-visible {
-    outline: 2px solid #4a2e0f
+    outline: 2px solid #254ba4
 }
 :root[data-theme=light] .pf-steps button:hover, :root[data-theme=light] .pf-steps button[aria-pressed=true], :root[data-theme=light] .pf-steps button.is-done {
     color: var(--soft)

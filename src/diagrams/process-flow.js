@@ -10,7 +10,7 @@ const STAGES = [
   {label: 'Recipes', title: 'Material recipes', text: 'Composing modules into adjustable surfaces: how much effort leaves a mark, when sound responds, what continues after contact.', status: 'Next step'},
 ];
 const MODULES = ['ripple', 'fracture', 'condensation', 'grain', 'snowfall', 'sound'];
-const COLORS = ['#d9b5a3', '#d9b5a3', '#d9b5a3', '#eee8e4', '#eee8e4', '#a58f7e'];
+const COLORS = ['#4c8dff', '#4c8dff', '#4c8dff', '#eee8e4', '#eee8e4', '#a58f7e'];
 const STEP_MS = 7500;
 const TAU = Math.PI * 2;
 

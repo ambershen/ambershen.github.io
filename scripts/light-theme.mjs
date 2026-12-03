@@ -12,11 +12,11 @@ const targets = [
   ['experiments/petal-study/style.css', 'experiments/petal-study/light.css', `
 /* Hand-tuned: inverting would turn these dark-on-light pairs light-on-light. */
 ${SCOPE} .soft-feature{background:#e8dfd3}
-${SCOPE} .word:hover,${SCOPE} .word.selected{background:#efd8ca;color:#2a211c;border-color:#efd8ca}
+${SCOPE} .word:hover,${SCOPE} .word.selected{background:#d6e0ff;color:#2a211c;border-color:#d6e0ff}
 ${SCOPE} .work-filters button[aria-pressed=true]{background:#2a211c;color:#f4f0e5;border-color:#2a211c}
-${SCOPE} .film-play:hover .film-play-icon{background:#a2654c;color:#f4f0e5}
-${SCOPE} #work-window .film-reel-nav:hover,${SCOPE} #work-window .newsletter-submit{background:#a2654c;color:#f4f0e5;border-color:#a2654c}
-${SCOPE} #work-window .newsletter-submit:hover{background:#86503b;border-color:#86503b}
+${SCOPE} .film-play:hover .film-play-icon{background:#1f4bff;color:#f4f0e5}
+${SCOPE} #work-window .film-reel-nav:hover,${SCOPE} #work-window .newsletter-submit{background:#1f4bff;color:#f4f0e5;border-color:#1f4bff}
+${SCOPE} #work-window .newsletter-submit:hover{background:#1639cc;border-color:#1639cc}
 `],
   ['src/case-study.css', 'src/case-study-light.css', ''],
 ];
@@ -26,7 +26,7 @@ const PINNED = {
   '#000000': '#f4f0e5', // background: warm paper
   '#eee8e4': '#2a211c', // text: brown-black ink
   '#a99b8f': '#7b6b5f', // muted
-  '#d9b5a3': '#a2654c', // accent: deeper terracotta for contrast on paper
+  '#4c8dff': '#1f4bff', // accent: a deeper electric blue for contrast on paper
   '#332c27': '#e0d5ca', // lines
   '#d4c9bf': '#4a3d34', // soft text
 };

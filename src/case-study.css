@@ -1,8 +1,8 @@
-:root{--bg:#000;--ink:#eee8e4;--muted:#a99b8f;--soft:#d4c9bf;--accent:#d9b5a3;--line:#332c27;--panel:#12100e}
+:root{--bg:#000;--ink:#eee8e4;--muted:#a99b8f;--soft:#d4c9bf;--accent:#4c8dff;--line:#332c27;--panel:#12100e}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-a:focus-visible{outline:2px solid #ead0b7;outline-offset:4px}
+a:focus-visible{outline:2px solid #8fb4ff;outline-offset:4px}
 /* Header mirrors the home page. */
 .site-header{height:88px;padding:0 clamp(24px,5vw,76px);display:flex;align-items:center}
 .header-nav{display:flex;align-items:center;gap:24px}
@@ -76,7 +76,7 @@ html{scroll-behavior:smooth}
 .pf-hint{position:absolute;top:14px;right:16px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#6f625a;pointer-events:none}
 .pf-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0}
 .pf-steps button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;width:100%;min-height:44px;padding:4px 0;cursor:pointer;color:#7d6f66}
-.pf-steps button:focus-visible{outline:2px solid #ead0b7;outline-offset:4px;border-radius:2px}
+.pf-steps button:focus-visible{outline:2px solid #8fb4ff;outline-offset:4px;border-radius:2px}
 .pf-num{font-size:11px;letter-spacing:1.4px}
 .pf-label{font-size:14px;font-weight:500;letter-spacing:-.2px;transition:color .3s}
 .pf-steps button:hover,.pf-steps button[aria-pressed=true],.pf-steps button.is-done{color:var(--soft)}

@@ -1,5 +1,5 @@
 /* The home page: prototype H, "One line". shared.css holds the tokens, the wall and the top bar. */
-:root { --accent: #4d7cff; --box: #4d7cff; --veil: 0, 0, 0; }   /* electric blue: a brighter one on black, a deeper one on paper */
+:root { --accent: #4c8dff; --box: #4c8dff; --veil: 0, 0, 0; }   /* electric blue: a brighter one on black, a deeper one on paper */
 /* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
 :root[data-theme=light] { --bg: #f4f0e5; --text: #2a211c; --muted: #7b6b5f; --accent: #1f4bff; --line: #e0d5ca; --box: #1f4bff; --veil: 244, 240, 229; }
 

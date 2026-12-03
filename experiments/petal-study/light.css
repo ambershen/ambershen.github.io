@@ -20,8 +20,8 @@
     color: #5b5851
 }
 :root[data-theme=light] .live i {
-    background: #7a4c3e;
-    box-shadow: 0 0 10px rgba(122,76,62,0.533)
+    background: #1f4bff;
+    box-shadow: 0 0 10px rgba(31,75,255,0.533)
 }
 :root[data-theme=light] .eyebrow {
     color: #8a6557
@@ -63,7 +63,7 @@
     background: #dbd6ca
 }
 :root[data-theme=light] button:focus-visible, :root[data-theme=light] a:focus-visible {
-    outline: 2px solid #4a2e0f
+    outline: 2px solid #254ba4
 }
 :root[data-theme=light] .controls button:last-child {
     background: transparent;
@@ -75,14 +75,14 @@
 }
 :root[data-theme=light] .word {
     border: 0;
-    border-bottom: 1px solid #a57d6e;
+    border-bottom: 1px solid #6294f7;
     background: transparent;
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] .word:hover, :root[data-theme=light] .word.selected {
-    background: #70432b;
+    background: #1f4bff;
     color: #e2dfd6;
-    border-color: #70432b
+    border-color: #1f4bff
 }
 :root[data-theme=light] .intro .reading-hint {
     color: #7a7567
@@ -103,7 +103,7 @@
     text-decoration: none
 }
 :root[data-theme=light] #project-drawer a:hover {
-    color: #713601
+    color: #1b59c8
 }
 :root[data-theme=light] #project-drawer a span {
     color: #9f755a
@@ -112,7 +112,7 @@
     color: #826b5a
 }
 :root[data-theme=light] .portrait-label {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] #portrait-file {
     color: #71594a
@@ -219,7 +219,7 @@
 }
 :root[data-theme=light] #work-window .work-card:hover {
     background: none;
-    color: #633202
+    color: #1b59c8
 }
 :root[data-theme=light] .work-media-frame {
     background: #e7e4db;
@@ -302,7 +302,7 @@
     color: #4e493d
 }
 :root[data-theme=light] .project-actions a {
-    color: #673911;
+    color: #1b59c8;
     text-decoration: none;
     border-bottom: 1px solid #c49e82
 }
@@ -405,10 +405,10 @@
     color: #664938
 }
 :root[data-theme=light] .home-flower:hover .home-mark {
-    color: #382415
+    color: #233f81
 }
 :root[data-theme=light] .home-flower[aria-current=page] .home-mark {
-    color: #382415
+    color: #233f81
 }
 :root[data-theme=light] #work-window.gallery-mode .work-card h3 {
     color: #696559
@@ -421,15 +421,15 @@
 }
 @media (hover:hover) {
     :root[data-theme=light] #home-page button.word:not(.selected):not(:disabled):hover {
-        background: rgba(112,67,43,0.102);
-        color: #472612;
-        border-bottom-color: #4b2a14
+        background: rgba(31,75,255,0.102);
+        color: #233f81;
+        border-bottom-color: #254ba4
     }
 }
 :root[data-theme=light] #home-page button.word:focus-visible {
-    outline: 2px solid #4a2e0f;
-    background: rgba(112,67,43,0.102);
-    color: #472612
+    outline: 2px solid #254ba4;
+    background: rgba(31,75,255,0.102);
+    color: #233f81
 }
 :root[data-theme=light] .writing-empty {
     color: #696559
@@ -447,7 +447,7 @@
     color: #75573f
 }
 :root[data-theme=light] .writing-entry:hover .writing-title {
-    color: #653716
+    color: #1b59c8
 }
 :root[data-theme=light] .essay-body {
     color: #4a3d34
@@ -488,11 +488,11 @@
 }
 :root[data-theme=light] .film-play-icon {
     background: rgba(244,240,229,0.667);
-    border: 1px solid #a2654c;
-    color: #382415
+    border: 1px solid #1f4bff;
+    color: #233f81
 }
 :root[data-theme=light] .film-play:hover .film-play-icon {
-    background: #70432b;
+    background: #1f4bff;
     color: #e2dfd6
 }
 :root[data-theme=light] .film-caption .film-kind {
@@ -523,7 +523,7 @@
     border: 1px solid #d3cfc5
 }
 :root[data-theme=light] .film-thumb.is-active .film-thumb-shot {
-    border-color: #a2654c
+    border-color: #1f4bff
 }
 :root[data-theme=light] .film-thumb-title {
     color: #7b6b5f
@@ -532,7 +532,7 @@
     color: #2e2b22
 }
 :root[data-theme=light] .film-thumb.is-active .film-thumb-title {
-    color: #653716
+    color: #1b59c8
 }
 :root[data-theme=light] .film-thumb-kind {
     color: #a39d8d
@@ -543,9 +543,9 @@
     color: #2e2b22
 }
 :root[data-theme=light] #work-window .film-reel-nav:hover {
-    background: #70432b;
+    background: #1f4bff;
     color: #e2dfd6;
-    border-color: #70432b
+    border-color: #1f4bff
 }
 :root[data-theme=light] .film-socials {
     border-top: 1px solid #e0d5ca
@@ -559,7 +559,7 @@
     color: #7b6b5f
 }
 :root[data-theme=light] .film-socials a:hover strong {
-    color: #653716
+    color: #1b59c8
 }
 :root[data-theme=light] .newsletter {
     border: 1px solid #ccc7ba;
@@ -575,16 +575,16 @@
 }
 :root[data-theme=light] .newsletter-form input:focus {
     outline: none;
-    border-color: #a2654c
+    border-color: #1f4bff
 }
 :root[data-theme=light] #work-window .newsletter-submit {
-    background: #70432b;
+    background: #1f4bff;
     color: #e2dfd6;
-    border-color: #70432b
+    border-color: #1f4bff
 }
 :root[data-theme=light] #work-window .newsletter-submit:hover {
-    background: #382415;
-    border-color: #382415
+    background: #233f81;
+    border-color: #233f81
 }
 :root[data-theme=light] .newsletter-status {
     color: #7b6b5f
@@ -610,7 +610,7 @@
     border-bottom: 1px solid #e0d5ca
 }
 :root[data-theme=light] .case-slide-close, :root[data-theme=light] .case-slide-full {
-    color: #a2654c;
+    color: #1f4bff;
     background: none;
     border: 0;
     text-decoration: none
@@ -635,7 +635,7 @@
     background: none
 }
 :root[data-theme=light] #home-page button.word:not(:disabled):not(.selected):not(.tried):not([data-open-work])::after {
-    background-image: linear-gradient(90deg,transparent,#472612,transparent)
+    background-image: linear-gradient(90deg,transparent,#233f81,transparent)
 }
 :root[data-theme=light] [tabindex="-1"]:focus {
     outline: none
@@ -647,11 +647,11 @@
     border-bottom-color: transparent
 }
 :root[data-theme=light] #home-page button.word[data-mode=bloom].dropping::before {
-    border-bottom: 1px solid #a57d6e
+    border-bottom: 1px solid #6294f7
 }
 @media (prefers-reduced-motion:reduce) {
     :root[data-theme=light] #home-page button.word[data-mode=bloom].dropping {
-        border-bottom-color: #a57d6e
+        border-bottom-color: #6294f7
     }
 }
 :root[data-theme=light] .selection-label {
@@ -683,7 +683,7 @@
     color: #7b6b5f
 }
 :root[data-theme=light] .selected-link {
-    color: #a2654c;
+    color: #1f4bff;
     text-decoration: none
 }
 :root[data-theme=light] .selected-projects {
@@ -710,7 +710,7 @@
     color: #7b6b5f
 }
 :root[data-theme=light] .selected-project:hover h3, :root[data-theme=light] .selected-more a:hover h3, :root[data-theme=light] .selected-link:hover {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] .project-all {
     color: inherit;
@@ -745,7 +745,7 @@
     border-color: #2a211c
 }
 :root[data-theme=light] .sketch-filters button:focus-visible {
-    outline: 2px solid #a2654c
+    outline: 2px solid #1f4bff
 }
 :root[data-theme=light] .sketch-heading {
     border-top: 1px solid #e0d5ca
@@ -785,7 +785,7 @@
     border-top: 1px solid #e0d5ca
 }
 :root[data-theme=light] .home-contact a {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] .teaching-category {
     border-top: 1px solid #e0d5ca
@@ -825,7 +825,7 @@
     background: transparent
 }
 :root[data-theme=light] .teaching-source-link {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] .home-feature-media {
     background: #e7e4db
@@ -845,14 +845,14 @@
     color: #2a211c
 }
 :root[data-theme=light] .work-next:hover strong, :root[data-theme=light] .work-next:focus-visible strong {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] .selected-feature-title a {
     color: inherit;
     text-decoration: none
 }
 :root[data-theme=light] .selected-feature-title a:hover, :root[data-theme=light] .selected-feature-title a:focus-visible {
-    color: #a2654c
+    color: #1f4bff
 }
 :root[data-theme=light] {
     scrollbar-color: #cac6bb #f4f0e5
@@ -863,8 +863,8 @@
 
 /* Hand-tuned: inverting would turn these dark-on-light pairs light-on-light. */
 :root[data-theme=light] .soft-feature{background:#e8dfd3}
-:root[data-theme=light] .word:hover,:root[data-theme=light] .word.selected{background:#efd8ca;color:#2a211c;border-color:#efd8ca}
+:root[data-theme=light] .word:hover,:root[data-theme=light] .word.selected{background:#d6e0ff;color:#2a211c;border-color:#d6e0ff}
 :root[data-theme=light] .work-filters button[aria-pressed=true]{background:#2a211c;color:#f4f0e5;border-color:#2a211c}
-:root[data-theme=light] .film-play:hover .film-play-icon{background:#a2654c;color:#f4f0e5}
-:root[data-theme=light] #work-window .film-reel-nav:hover,:root[data-theme=light] #work-window .newsletter-submit{background:#a2654c;color:#f4f0e5;border-color:#a2654c}
-:root[data-theme=light] #work-window .newsletter-submit:hover{background:#86503b;border-color:#86503b}
+:root[data-theme=light] .film-play:hover .film-play-icon{background:#1f4bff;color:#f4f0e5}
+:root[data-theme=light] #work-window .film-reel-nav:hover,:root[data-theme=light] #work-window .newsletter-submit{background:#1f4bff;color:#f4f0e5;border-color:#1f4bff}
+:root[data-theme=light] #work-window .newsletter-submit:hover{background:#1639cc;border-color:#1639cc}
