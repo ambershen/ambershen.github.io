@@ -18,6 +18,8 @@ const img = url => url.href;
 
 const ne = {
   water: img(new URL('../../images/natural-expressions/water-demo.mp4', import.meta.url)),
+  waterRoom: img(new URL('../../images/natural-expressions/water-whisper-room.mp4', import.meta.url)),
+  waterRoomPoster: img(new URL('../../images/natural-expressions/water-whisper-room.jpg', import.meta.url)),
   waterDraft: img(new URL('../../images/natural-expressions/water.mp4', import.meta.url)),
   waterDraftPoster: img(new URL('../../images/natural-expressions/water.jpg', import.meta.url)),
   waterPoster: img(new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url)),
@@ -52,6 +54,20 @@ export const softMatterMedia = [
   {title:'Nacre',kind:'Strung pearls',image:img(new URL('../../images/soft-matter/card-nacre.jpg',import.meta.url)),text:'A joined script of pearls knotted on silk: large pearls for downstrokes, seed pearls for hairlines.'},
   {title:'Picot',kind:'Lace ribbon',image:img(new URL('../../images/soft-matter/card-picot.jpg',import.meta.url)),text:'Thick strokes open into lace mesh and flowers; thin strokes narrow to a thread.'},
 ];
+
+// Bubble Diaries. Text source: super-duper-umbrella/spiritual-pet/PORTFOLIO.md
+const bd = {
+  film: img(new URL('../../images/bubble-diaries/film.mp4', import.meta.url)),
+  filmPoster: img(new URL('../../images/bubble-diaries/film.jpg', import.meta.url)),
+  pop: img(new URL('../../images/bubble-diaries/pop.mp4', import.meta.url)),
+  popPoster: img(new URL('../../images/bubble-diaries/pop.jpg', import.meta.url)),
+  flow: [img(new URL('../../images/bubble-diaries/flow-1-code.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-2-scan.jpg', import.meta.url)),
+    img(new URL('../../images/bubble-diaries/flow-3-choose.jpg', import.meta.url)), img(new URL('../../images/bubble-diaries/flow-4-charm.jpg', import.meta.url))],
+  wall: img(new URL('../../images/bubble-diaries/wall.jpg', import.meta.url)),
+  caseHanging: img(new URL('../../images/bubble-diaries/case-hanging.jpg', import.meta.url)),
+  caseAnatomy: img(new URL('../../images/bubble-diaries/case-anatomy.gif', import.meta.url)),
+};
+
 
 export const caseStudies = [
   {
@@ -95,34 +111,28 @@ export const caseStudies = [
         {lead: 'Where inner emotions become visible'},
         'I use the voice of water to retell human emotions. Spoken words become ripples that gather, spread, and gradually settle. The water gives a feeling its own movement and duration, making an inner emotion visible on a surface we can respond to.',
         {experience: {
-          label: 'The interaction', video: ne.water, poster: ne.waterPoster,
-          caption: 'Water — interaction demo.',
-          actions: [
-            {title: 'Speak to the water', text: 'Voice is the input. The interaction begins with the emotional character of speech.'},
-            {title: 'Transcribe the speech', text: 'Fish Audio’s speech-to-text model turns spoken input into text for the emotion-to-water interaction.'},
-            {title: 'Watch it take shape', text: 'The reading becomes a change in ripple behavior. There is currently a slight delay between the voice and its expression in the water.'},
-          ],
+          label: 'The meditative water experience', video: ne.waterRoom, poster: ne.waterRoomPoster,
+          caption: 'Water whisper room — sample voices, the guided meditation, then speaking to the open water.',
+          text: 'We built a meditative, whispering room with water ripples. Each word falls as a ripple. The feeling in your voice decides how the ripples gather, spread, and settle. You can also interact with the water through hand movement, tracked by MediaPipe.',
+          actions: [],
           link: {label: 'Try the water prototype', url: 'https://naturaleffects.vercel.app/?mode=water'},
         }},
         {context: {
           title: 'Water as a visual echo',
           paragraphs: [
-            'An acoustic echo happens when sound reflects from a surface and returns to the listener. Here, I use echo as a visual metaphor: a voice leaves a response in water. Its spreading and settling suggest how a feeling can linger after someone has finished speaking.',
-            'Monet’s water studies and Bill Viola’s The Reflecting Pool offer points of reference for water as a surface of reflection. My exploration brings that surface into a conversation: a person speaks, and water retells the emotion through movement.',
+            'An [acoustic echo](https://ethz.ch/en/campus/getting-to-know/discover/culture/acoustic-mirrors/background-physics.html) happens when sound reflects from a surface and returns to the listener. Here, I use echo as a visual metaphor: a voice leaves a response in water. Its spreading and settling suggest how a feeling can linger after someone has finished speaking.',
+            '[Monet’s water studies](https://www.metmuseum.org/art/collection/search/437137) and Bill Viola’s [The Reflecting Pool](https://www.mcba.ch/en/collection/the-reflecting-pool-from-the-reflecting-pool-collected-work-1977-80/) offer points of reference for water as a surface of reflection. My exploration brings that surface into a conversation: a person speaks, and water retells the emotion through movement.',
           ],
-          references: [
-            {label: 'Echo · ETH Zurich', url: 'https://ethz.ch/en/campus/getting-to-know/discover/culture/acoustic-mirrors/background-physics.html'},
-            {label: 'Monet · The Met', url: 'https://www.metmuseum.org/art/collection/search/437137'},
-            {label: 'Bill Viola · MCBA', url: 'https://www.mcba.ch/en/collection/the-reflecting-pool-from-the-reflecting-pool-collected-work-1977-80/'},
-          ],
+          references: [],
         }},
         {development: {
-          title: 'Developing the water brush',
+          title: 'Developing water as an emotional translator',
           intro: 'I began with the material and its movement, then introduced spoken language. These studies move from a surface we can disturb to a surface that can retell what we feel.',
           stages: [
             {title: 'Simulate water and ripple movement', text: 'I first built a water surface and explored how ripples respond to a mouse, camera tracking, and a touchscreen. Propagation, overlapping waves, and gradual decay let a gesture continue through the material after contact ends.', media: {video: ne.waterDraft, poster: ne.waterDraftPoster, caption: 'Early water study — exploring the surface and ripple movement before the emotion mapping.'}},
-            {title: 'Connect spoken words to emotion', text: 'A speech-to-text (STT) model transcribes spoken words for emotion mapping. The current prototype uses Fish Audio. Real-time translation remains a limitation: the transcription and interpretation introduce a delay between speaking and seeing the water respond.'},
-            {title: 'Let water retell the emotion', text: 'I then map the interpreted emotion to the behavior of the ripples: how they gather, spread, overlap, and settle. The aim is to give water an expressive voice, allowing a feeling to unfold again through movement.'},
+            {title: 'Tag speech with emotion', text: 'Fish Audio’s speech-to-text model returns more than words. It tags the transcript with how each phrase was said, and gives the timing of every word. A delighted line comes back as “[excited] Wait, wait, wait! Is that a puppy?” and a quiet one as “[whisper] I love you.” These tags are what the water reads. The sample voices and the meditation guide are voiced with Fish Audio’s Drama 3 model.'},
+            {title: 'Map emotions to ripples', text: 'I translate seven major emotions (joy, calm, love, sadness, anger, fear, and surprise) into splashes, rings, drops, and trembles. Each word falls at the moment it was spoken, and the loudness of the voice sets the size of its ripple.'},
+            {title: 'Let the feeling travel through water as you speak', text: 'An in-browser emotion reading model, emotion2vec-web-distill, listens while you are still talking and reads the voice about every three quarters of a second. The feeling starts to travel through the water before the phrase ends. The fuller reading from Fish Audio arrives after the pause and refines it.'},
           ],
         }},
       ]},
@@ -197,7 +207,7 @@ export const caseStudies = [
       ]},
       {key: 'implementation', label: 'Implementation', blocks: [
         {meta: 'Material simulation & interaction: TypeScript · Vite · Canvas 2D · WebGL shaders · MediaPipe hand tracking · Pointer and touchscreen input.'},
-        {meta: 'Sound & expression: Web Audio analysis · BPM and beat detection · Frequency-band and loudness mapping · Fish Audio speech-to-text · Emotion-to-ripple mapping.'},
+        {meta: 'Sound & expression: Web Audio analysis · BPM and beat detection · Frequency-band and loudness mapping · Fish Audio speech-to-text with emotion tags · In-browser emotion reading (emotion2vec-web-distill) · Emotion-to-ripple mapping.'},
         {meta: 'Story & drawing: Claude Code · Reusable agent skills · SVG stroke and motif libraries · JSON scene composition · Node.js rendering tools and PNG previews for visual critique.'},
         {meta: 'Spatial experiments: TouchDesigner for the separate projection and reflection prototype.'},
       ]},
@@ -254,6 +264,83 @@ export const caseStudies = [
     cover: null,
     gallery: [],
     sections: {},
+    links: [],
+  },
+  {
+    slug: 'bubble-diaries',
+    title: 'Bubble Diaries',
+    year: '2026',
+    medium: 'Tangible interface · Embedded graphics · Wearable',
+    tagline: 'A touch diary worn as a bag charm.',
+    status: 'in-progress',
+    thumb: bd.filmPoster,
+    cover: false,
+    opening: {
+      title: 'It began with wanting something to fidget with.',
+      blocks: [
+        'Popping bubble wrap is one of the few gestures that feels the same at every age. It is also something people do to settle themselves. In a small 1992 study, students reported feeling calmer and less tired after popping a sheet of it ([Dillon, 1992](https://pubmed.ncbi.nlm.nih.gov/1529063/)), though a 1994 follow-up did not find lower anxiety. Karlesky and Isbister describe this kind of fidgeting as embodied self-regulation: managing attention and emotion with the hands ([Understanding Fidget Widgets, 2016](https://doi.org/10.1145/2971485.2971557)). I wondered whether that gesture, repeated over weeks, could say something a written diary does not.',
+        {loops: [{video: bd.film, poster: bd.filmPoster}]},
+      ],
+    },
+    gallery: [],
+    sections: {},
+    chapters: [
+      {key: 'question', label: 'What if a diary could be kept by touching an object?', toc: 'The inquiry', blocks: [
+        'Most mood diaries start with a question: how do you feel? I often do not know, and answering the question itself changes the answer. Bubble Diaries removes the verbal interaction. It keeps only what the hand did: how much, how fast, at what hour.',
+        'There is a reason to leave the question out. In an fMRI study, putting a feeling into words changed the brain’s response to it: labelling an emotion lowered amygdala activity ([Lieberman et al., 2007](https://pubmed.ncbi.nlm.nih.gov/17576282/)).',
+        'So, can a record of touch be read back as a diary, without the person ever naming an emotion?',
+      ]},
+      {key: 'bubble', label: 'The bubble', toc: 'The bubble · Touch', blocks: [
+        {lead: 'A surface that gives before it breaks'},
+        'A film of soft bubbles drifts across the whole screen, over a photo you choose. Each bubble bends the picture underneath like a lens. A tap pops one, a sweep pops a row, and a held finger lets colour from the photo seep into a bubble and stay.',
+        'The bubbles are computed live on the charm itself: an ESP32-S3 microcontroller board with a 2.8-inch touch screen, running firmware written in C++. Twenty bubbles move as soft bodies that push against each other, drawn at 23 frames a second.',
+        {experience: {
+          label: 'The interaction', video: bd.pop, poster: bd.popPoster,
+          caption: 'Popping on the charm.',
+          actions: [],
+        }},
+        {context: {
+          title: 'An interaction sized for a pocket',
+          paragraphs: [
+            'I was looking for an interaction that could live naturally on a very small device. An ESP32 has a small fraction of a phone’s computing power, so the effect had to cost almost nothing to draw and still be beautiful and inviting enough that you want to reach out and press it. Bubbles fit: a few soft shapes over one picture, and a gesture everyone already knows. The reference at the back of my mind was Radical Atoms, from Hiroshi Ishii’s Tangible Media Group ([Ishii, Lakatos, Bonanni and Labrune, 2012](https://tangible.media.mit.edu/project/radical-atoms/)): material that responds to us. A screen cannot change its shape, so the picture behind the glass has to behave like a material instead.',
+          ],
+          references: [],
+        }},
+      ]},
+      {key: 'picture', label: 'Bag charm, so make it fashion', toc: 'Make it fashion', blocks: [
+        'A bag charm is worn, so it has to look like something you chose. Two things turn the bare board into one: what is on the screen, and what is around it.',
+        'On the screen is a photo of your own, printed in a style that suits something hung on a bag.',
+        'Around it, for now, is a white scrunchie.',
+        {experience: {
+          label: 'Changing the picture', images: bd.flow,
+          caption: 'The code on the charm, scanning it, choosing a print style on the phone, and the new picture on the charm.',
+          actions: [],
+        }},
+        'Swipe up on the charm at any time to start again with another photo.',
+      ]},
+      {key: 'diary', label: 'Each day becomes a brick', toc: 'The diary · Wall', blocks: [
+        'I was inspired by the GitHub contribution graph, where a year of small acts becomes a visible shape. The other half of the idea is LEGO: each day is a brick, and the bricks build something. Seven columns are the days of the week; weeks stack upward, twelve at a time.',
+        'The reading of each day is built the same way as the wall, from counts. A day keeps a small record: how many bubbles were popped, in which three-hour stretch, how many in quick succession, and for how many minutes. I defined four kinds of day by the manner of popping (quiet, steady, burst, and drizzle) and wrote plain rules to tell them apart. Then I gave the same counts to Jev, TypeSafe’s System One model, and asked it to choose among my four kinds. The model never invents a category, and it never sees a photo or a date. Where the rules and the model disagree, I read the day myself and change the rule or the definition. On 51 sample days they agreed on 44, and the seven differences showed me which rule to fix next.',
+        {experience: {
+          label: 'How a day becomes a brick', image: bd.wall,
+          caption: 'The wall on the charm. The days shown here are sample data.',
+          actions: [
+            {title: 'Height', text: 'The minutes in which any popping happened.'},
+            {title: 'Stripes', text: 'How many bubbles were popped.'},
+            {title: 'Darkness', text: 'The share popped at night, between 21:00 and 03:00.'},
+            {title: 'Studs, cap, window', text: 'Studs mark the three-hour stretches that were active, a bright cap marks many fast pops, and a window marks colour still being kept.'},
+          ],
+        }},
+      ]},
+      {key: 'wearing', label: 'From prototype to something you can wear', toc: 'Ongoing', blocks: [
+        {lead: 'Ongoing'},
+        'The prototype runs on a bare board with a USB cable. The work now is to make it a permanent wearable: something that can hang on a bag all day.',
+        'The first part is the case: I 3D printed one for it. It is two white halves that screw together around the board, shaped like a cluster of bubbles. The smallest bubble is the loop that makes it a bag charm: a ring or a clasp goes through it and onto the bag.',
+        {image: bd.caseHanging, caption: 'A render of the case, front and back.'},
+        'The second part is power: connecting a battery so the charm runs without a cable. The case already leaves room for one behind the board, a flat lithium cell up to 6 mm thick.',
+        {image: bd.caseAnatomy, narrow: true, caption: 'Inside, from the bottom: four screws, back half, battery cell, board and screen, front frame.'},
+      ]},
+    ],
     links: [],
   },
 ];

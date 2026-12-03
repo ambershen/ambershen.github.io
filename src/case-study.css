@@ -58,6 +58,7 @@ html{scroll-behavior:smooth}
 .cs-study h3{font-size:21px;font-weight:500;letter-spacing:-.4px;margin:0}
 .cs-study span{font-size:13px;color:var(--muted)}
 .cs-figure{margin:24px 0 32px}
+.cs-figure-narrow .cs-media{max-width:min(100%,520px)}
 .cs-figure .cs-media-placeholder{aspect-ratio:16/9;padding:24px;text-align:center;line-height:1.6}
 .cs-figure figcaption{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.2px}
 .cs-note{border-left:1px solid var(--accent);padding:4px 0 4px 22px;margin:44px 0 0}
@@ -198,6 +199,7 @@ html{scroll-behavior:smooth}
 .cs-block-label,.cs-editorial .cs-section p.cs-block-label{font:10px/1.6 var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin:0 0 18px}
 .cs-editorial .cs-experience .cs-figure{margin:0 0 30px}
 .cs-experience video.cs-media{aspect-ratio:16/9}
+.cs-editorial .cs-experience .cs-experience-text{margin:0 0 26px}
 .cs-actions{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0;margin:0}
 .cs-actions li{min-width:0;border-top:1px solid var(--line);padding-top:16px}
 .cs-action-index{display:block;font:11px/1.5 var(--mono);color:var(--accent);margin:0 0 16px}
@@ -244,6 +246,8 @@ html{scroll-behavior:smooth}
 
 .cs-context{margin:48px 0 56px;padding-top:28px;border-top:1px solid var(--line)}
 .cs-context h3{font:clamp(30px,3vw,38px)/1.15 var(--display);font-weight:400;margin:0 0 24px;color:var(--ink)}
+.cs-context p a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.cs-context p a:hover{color:var(--ink)}
 .cs-references{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:8px}
 .cs-references>span{flex-basis:100%;font:10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
 .cs-references a{display:inline-flex;align-items:center;min-height:36px;font:12px/1.6 'Manrope',sans-serif;text-underline-offset:4px;color:var(--accent)}
