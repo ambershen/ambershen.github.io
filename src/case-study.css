@@ -331,16 +331,17 @@ html{scrollbar-color:#3a322c #000000}
 
 /* Reading column. A case study reads like an essay: one centered column for the title, the text, the pictures and the
    films, so a film sits in the text where it is spoken of. Only a grid of several pictures or a live piece runs wider.
-   No numbers on chapters, steps or stages, and no contents list beside the text. */
+   No numbers on chapters, steps or stages, The contents list sits in the left margin when there is room. Lines run the full column: no balanced wrapping, which broke headings early. */
 main{container-type:inline-size}
-.cs-editorial{--col:700px;--wide:min(1000px,100cqi)}
+.cs-editorial{--col:800px;--wide:min(var(--col),100cqi)}
 .cs-editorial .cs-hero,.cs-editorial .cs-cover,.cs-editorial~.cs-footer,.cs-editorial .cs-footer{max-width:var(--col);margin-left:auto;margin-right:auto}
 .cs-editorial .cs-hero{padding-top:clamp(28px,5cqi,64px)}
 .cs-editorial .cs-title{font-size:clamp(40px,6cqi,68px);line-height:1.02;letter-spacing:-.02em;margin-bottom:20px}
 .cs-editorial .cs-opening{margin-bottom:72px}
 .cs-editorial .cs-opening>*{max-width:none}
 .cs-editorial .cs-body{grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:0}
-.cs-editorial .cs-toc{display:none}
+.cs-editorial .cs-toc{grid-column:1;justify-self:end;width:144px;margin-right:clamp(20px,2.5cqi,44px)}
+@container (max-width:1060px){.cs-editorial .cs-toc{display:none}}
 .cs-editorial .cs-sections{grid-column:2;max-width:none;min-width:0}
 .cs-editorial .cs-section{padding-bottom:clamp(72px,9cqi,104px)}
 .cs-editorial .cs-section>*,.cs-editorial .cs-section>h2,.cs-editorial .cs-development-intro,.cs-editorial .cs-development-stages p,.cs-editorial .cs-decision p:last-child{max-width:none}
@@ -363,3 +364,5 @@ main{container-type:inline-size}
 .cs-editorial .cs-actions{gap:20px}
 .cs-editorial .cs-actions h4{font-size:21px;line-height:1.2}
 .cs-editorial .cs-section .cs-actions p{font-size:15px;line-height:1.6}
+.cs-editorial :is(.cs-title,.cs-section h2,.cs-section h2.cs-h2-question,.cs-section p.cs-lead,.cs-opening h2){text-wrap:wrap;max-width:none}
+.cs-editorial .cs-tagline{max-width:none}
