@@ -130,23 +130,34 @@ function projectArticle(project){
   }else if(!project.studies&&!project.hideHero){
     const demo=media(project,true);if(project.poster)demo.poster=project.poster;demo.classList.add('archive-demo');if(project.portrait){demo.style.aspectRatio='9 / 16';demo.style.width='min(100%, 420px)';demo.style.margin='24px auto 0';}article.append(demo);
   }
-  if(project.deck){   // groups of pictures and silent loops, with a label each and no other words
-    const deck=node('div','project-deck');
-    for(const group of project.deck){
-      const part=node('section','deck-group'),label=node('p','selection-label'),grid=node('div','deck-grid');
-      if(group.square)grid.classList.add('square');if(group.tall)grid.classList.add('tall');if(group.narrow)grid.classList.add('narrow');
-      if(group.link){const a=node('a','',group.title);a.href=group.link;a.target='_blank';a.rel='noopener noreferrer';label.append(a);}else label.textContent=group.title;
-      grid.style.setProperty('--n',group.across||1);
-      for(const m of group.media){
-        let el;
-        if(m.video){el=node('video');el.src=m.video;el.poster=m.poster;el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',group.title);}
-        else{el=node('img');el.src=m.image;el.alt=group.title;el.loading='lazy';el.decoding='async';}
-        if(m.at)el.style.objectPosition=m.at;
-        grid.append(el);
-      }
-      if(group.title)part.append(label);else part.classList.add('more');
-      part.append(grid);deck.append(part);
-    }
+  if(project.deck){   // a portfolio deck: slides in a row, one in focus at a time. Films are silent loops and play only in focus.
+    const deck=node('div','project-deck'),strip=node('div','deck-strip'),bar=node('p','deck-bar'),prev=node('button','','←'),next=node('button','','→'),count=node('span','deck-count');
+    strip.tabIndex=0;strip.setAttribute('aria-label',project.title+' slides');prev.type=next.type='button';prev.setAttribute('aria-label','Previous');next.setAttribute('aria-label','Next');
+    const slides=project.deck.map(m=>{
+      const slide=node('figure','deck-slide');slide.style.setProperty('--r',m.r);
+      let el;
+      if(m.video){el=node('video');el.src=m.video;el.poster=m.poster;el.muted=true;el.loop=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',m.label);}
+      else{el=node('img');el.src=m.image;el.alt=m.label;el.decoding='async';}
+      if(m.at)el.style.objectPosition=m.at;
+      slide.append(el);strip.append(slide);return slide;
+    });
+    let at=-1;
+    const two=n=>String(n).padStart(2,'0');
+    const focus=()=>{
+      const left=strip.getBoundingClientRect().left;let best=0,gap=Infinity;
+      slides.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().left-left);if(d<gap){gap=d;best=i;}});
+      if(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2&&best<slides.length-1&&at>best)best=at;   // the last slides cannot reach the left edge
+      if(best===at)return;at=best;
+      slides.forEach((s,i)=>{s.classList.toggle('on',i===at);const v=s.querySelector('video');if(v){if(i===at)v.play().catch(()=>{});else v.pause();}});
+      count.textContent=two(at+1)+' / '+two(slides.length)+'  ·  '+project.deck[at].label;prev.disabled=at===0;next.disabled=at===slides.length-1;
+    };
+    const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));strip.scrollTo({left:slides[i].offsetLeft-strip.offsetLeft,behavior:'smooth'});
+      if(strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2||slides[i].offsetLeft-strip.offsetLeft>strip.scrollWidth-strip.clientWidth){at=-1;const k=i;slides.forEach((s,j)=>{s.classList.toggle('on',j===k);const v=s.querySelector('video');if(v){if(j===k)v.play().catch(()=>{});else v.pause();}});at=k;count.textContent=two(k+1)+' / '+two(slides.length)+'  ·  '+project.deck[k].label;prev.disabled=k===0;next.disabled=k===slides.length-1;}};
+    let tick=0;strip.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(focus);},{passive:true});
+    slides.forEach((s,i)=>s.addEventListener('click',()=>go(i)));
+    prev.addEventListener('click',()=>go(at-1));next.addEventListener('click',()=>go(at+1));
+    strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(at-1);}});
+    bar.append(prev,count,next);deck.append(strip,bar);requestAnimationFrame(focus);
     article.append(deck);
   }
   if(project.motionCaption)article.append(node('p','visual-study-description',project.motionCaption));
