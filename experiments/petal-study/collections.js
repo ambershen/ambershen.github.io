@@ -134,6 +134,7 @@ function projectArticle(project){
     const deck=node('div','project-deck');
     for(const group of project.deck){
       const part=node('section','deck-group'),label=node('p','selection-label'),grid=node('div','deck-grid');
+      if(group.square)grid.classList.add('square');
       if(group.link){const a=node('a','',group.title);a.href=group.link;a.target='_blank';a.rel='noopener noreferrer';label.append(a);}else label.textContent=group.title;
       grid.style.setProperty('--n',group.across||1);
       for(const m of group.media){
@@ -142,7 +143,8 @@ function projectArticle(project){
         else{el=node('img');el.src=m.image;el.alt=group.title;el.loading='lazy';el.decoding='async';}
         grid.append(el);
       }
-      part.append(label,grid);deck.append(part);
+      if(group.title)part.append(label);else part.classList.add('more');
+      part.append(grid);deck.append(part);
     }
     article.append(deck);
   }
