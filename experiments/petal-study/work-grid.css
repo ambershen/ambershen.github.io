@@ -1,6 +1,6 @@
 /* Work: a grid of equal tiles, and the panel that slides in from the right as the grid folds into a rail on the left. */
-:root{--rail:176px;--wk-ink:#eee8e4;--wk-muted:#a99b8f;--wk-accent:#4c8dff;--wk-line:#332c27;--wk-ground:#000}
-:root[data-theme=light]{--wk-ink:#2a211c;--wk-muted:#7b6b5f;--wk-accent:#1f4bff;--wk-line:#e0d5ca;--wk-ground:#f4f0e5}
+:root{--rail:176px;--wk-ink:#eee8e4;--wk-muted:#a99b8f;--wk-accent:#eee8e4;--wk-line:#332c27;--wk-ground:#000}
+:root[data-theme=light]{--wk-ink:#2a211c;--wk-muted:#7b6b5f;--wk-accent:#2a211c;--wk-line:#e0d5ca;--wk-ground:#f4f0e5}
 
 .work-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;padding-bottom:clamp(72px,10vh,120px)}
 .work-tile{min-width:0;display:flex;flex-direction:column}

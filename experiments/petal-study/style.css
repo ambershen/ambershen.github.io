@@ -324,7 +324,7 @@ header.site-header{height:88px;margin:0;padding:0 clamp(24px,5vw,76px);border:0;
 .case-slide.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.22,.8,.2,1)}
 .case-slide[hidden]{display:none}
 .case-slide-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 clamp(16px,4vw,40px);border-bottom:1px solid #332c27}
-.case-slide-close,.case-slide-full{font:500 14px/1 'Manrope',sans-serif;color:#4c8dff;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:none}
+.case-slide-close,.case-slide-full{font:500 14px/1 'Manrope',sans-serif;color:#eee8e4;background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:none}
 .case-slide-full{color:#a99b8f;font-size:13px}
 .case-slide-close:hover,.case-slide-full:hover{color:#eee8e4}
 .case-slide-frame{flex:1 1 auto;width:100%;border:0;background:#000}

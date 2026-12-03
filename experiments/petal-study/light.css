@@ -610,7 +610,7 @@
     border-bottom: 1px solid #e0d5ca
 }
 :root[data-theme=light] .case-slide-close, :root[data-theme=light] .case-slide-full {
-    color: #1f4bff;
+    color: #2a211c;
     background: none;
     border: 0;
     text-decoration: none
