@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="./shared.css">
+<style>.l{position:fixed;left:0;top:0;font:12px/1 monospace;color:#eee8e4;transform:translate(-50%,0);white-space:nowrap}</style>
+<script src="/artwork/living-butterfly/species-data.js"></script><script src="/artwork/living-butterfly/sketch.js"></script></head>
+<body><canvas id="wall"></canvas>
+<script type="module">
+import { makeHouse } from './common.js';
+const C = [['purple emperor',79],['julia',87],['tiger swallowtail',102],['emerald swallowtail (now)',114],['ulysses',115],['green birdwing',118],['queen alexandra birdwing',121],['rajah brooke',126],['golden birdwing',130],['flame',142],['peacock pansy',169],['blue moon',171]];
+const house = makeHouse({ count: 0, guides: C.map(([label, n]) => ({ key: label, label, n })), guide: { size: 1.1 } });
+house.guides.forEach((f, i) => {
+  const at = () => [house.W * (0.1 + 0.16 * (i % 6)), house.H * (0.27 + 0.45 * Math.floor(i / 6))];
+  const [x, y] = at(); f.x = x; f.y = y - 30; f.guide.rush = 4; house.setMode(f, 'perch', at);
+  const l = document.createElement('div'); l.className = 'l'; l.textContent = f.guide.label; document.body.append(l);
+  l.style.left = x + 'px'; l.style.top = (y + 95) + 'px';
+});
+</script></body></html>

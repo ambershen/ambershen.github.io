@@ -20,6 +20,8 @@
 .box { position: absolute; left: 0; top: 0; border: 1px solid var(--box); will-change: transform, opacity; }
 .box b { position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; padding: 3px 5px 2px;
          background: var(--box); color: var(--bg); font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+/* how far the scroll has pulled Work open: a line filling under its box */
+.box i { position: absolute; left: -1px; top: 100%; margin-top: 5px; height: 2px; width: calc(var(--pull, 0) * (100% + 2px)); background: var(--box); }
 .box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .box svg line { stroke: var(--box); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
 
