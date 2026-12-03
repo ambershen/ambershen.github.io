@@ -366,3 +366,5 @@ main{container-type:inline-size}
 .cs-editorial .cs-section .cs-actions p{font-size:15px;line-height:1.6}
 .cs-editorial :is(.cs-title,.cs-section h2,.cs-section h2.cs-h2-question,.cs-section p.cs-lead,.cs-opening h2){text-wrap:wrap;max-width:none}
 .cs-editorial .cs-tagline{max-width:none}
+/* headings one step heavier (500 is the heaviest Cormorant the pages load) */
+.cs-editorial :is(.cs-title,.cs-section h2,.cs-section h2.cs-h2-question,.cs-opening h2,.cs-study h3,.cs-specimen h3,.cs-actions h4,.cs-development-stages h3,.cs-material h2){font-weight:500}
