@@ -316,7 +316,7 @@ export const caseStudies = [
           label: 'Changing the picture', images: bd.flow,
           caption: 'The code on the charm, scanning it, choosing a print style on the phone, and the new picture on the charm.',
           actions: [
-            {title: 'Shows a QR code', text: 'On start-up, or after a swipe up from the bubbles.', phase: 'Charm'},
+            {title: 'Show a QR code', text: 'On start-up, or after a swipe up from the bubbles.', phase: 'Charm'},
             {title: 'Scan twice', text: 'Once to join the charm’s own Wi-Fi, once to open its page.', phase: 'Phone'},
             {title: 'Choose and print', text: 'Pick a photo and the style it is printed in.', phase: 'Phone'},
             {title: 'Bubbles over your photo', text: 'The printed picture arrives and the bubbles drift over it.', phase: 'Charm'},
@@ -324,7 +324,7 @@ export const caseStudies = [
         }},
         'Swipe up on the charm at any time to start again with another photo.',
       ]},
-      {key: 'diary', label: 'Building bricks for emotions', toc: 'The diary · Wall', blocks: [
+      {key: 'diary', label: 'Each day becomes a brick', toc: 'The diary · Wall', blocks: [
         'I was inspired by the GitHub contribution graph, where a year of small acts becomes a visible shape. The other half of the idea is LEGO: each day is a brick, and the bricks build something. Seven columns are the days of the week; weeks stack upward, twelve at a time.',
         'The reading of each day is built the same way as the wall, from counts. A day keeps a small record: how many bubbles were popped, in which three-hour stretch, how many in quick succession, and for how many minutes. I defined four kinds of day by the manner of popping (quiet, steady, burst, and drizzle) and wrote plain rules to tell them apart. Then I gave the same counts to Jev, TypeSafe’s System One model, and asked it to choose among my four kinds. The model never invents a category, and it never sees a photo or a date. Where the rules and the model disagree, I read the day myself and change the rule or the definition. On 51 sample days they agreed on 44, and the seven differences showed me which rule to fix next.',
         {experience: {
@@ -343,7 +343,7 @@ export const caseStudies = [
         {lead: 'Ongoing'},
         'The prototype runs on a bare board with a USB cable. The work now is to make it a permanent wearable: something that can hang on a bag all day.',
         'The first part is the case: I 3D printed one for it. It is two white halves that screw together around the board, shaped like a cluster of bubbles. The smallest bubble is the loop that makes it a bag charm: a ring or a clasp goes through it and onto the bag.',
-        {image: bd.caseHanging, caption: 'A sketch of the case, front and back.'},
+        {image: bd.caseHanging, caption: 'A render of the case, front and back.'},
         'The second part is power: connecting a battery so the charm runs without a cable. The case already leaves room for one behind the board, a flat lithium cell up to 6 mm thick.',
         {image: bd.caseAnatomy, narrow: true, caption: 'Inside, from the bottom: four screws, back half, battery cell, board and screen, front frame.'},
       ]},
