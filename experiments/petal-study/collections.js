@@ -134,13 +134,14 @@ function projectArticle(project){
     const deck=node('div','project-deck');
     for(const group of project.deck){
       const part=node('section','deck-group'),label=node('p','selection-label'),grid=node('div','deck-grid');
-      if(group.square)grid.classList.add('square');
+      if(group.square)grid.classList.add('square');if(group.tall)grid.classList.add('tall');if(group.narrow)grid.classList.add('narrow');
       if(group.link){const a=node('a','',group.title);a.href=group.link;a.target='_blank';a.rel='noopener noreferrer';label.append(a);}else label.textContent=group.title;
       grid.style.setProperty('--n',group.across||1);
       for(const m of group.media){
         let el;
         if(m.video){el=node('video');el.src=m.video;el.poster=m.poster;el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.preload='metadata';el.setAttribute('aria-label',group.title);}
         else{el=node('img');el.src=m.image;el.alt=group.title;el.loading='lazy';el.decoding='async';}
+        if(m.at)el.style.objectPosition=m.at;
         grid.append(el);
       }
       if(group.title)part.append(label);else part.classList.add('more');

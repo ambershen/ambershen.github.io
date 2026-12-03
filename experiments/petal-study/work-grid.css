@@ -76,3 +76,6 @@ body.case-open .work-rail{opacity:1;visibility:visible;transform:none;transition
 @media(max-width:700px){.deck-grid{grid-template-columns:1fr}}
 .deck-group.more{margin-top:-48px}.deck-grid.square img,.deck-grid.square video{aspect-ratio:1;height:100%;object-fit:cover}
 .deck-grid{align-items:start}
+.deck-grid.tall img,.deck-grid.tall video{aspect-ratio:3/4;height:100%;object-fit:cover}
+@media(max-width:700px){.deck-grid.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.deck-grid.narrow{max-width:560px}
