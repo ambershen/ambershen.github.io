@@ -417,3 +417,6 @@
 :root[data-theme=light] .cs-opening .cs-links a {
     text-decoration: underline
 }
+:root[data-theme=light] .cs-editorial .cs-section p.cs-part-label {
+    color: var(--muted)
+}

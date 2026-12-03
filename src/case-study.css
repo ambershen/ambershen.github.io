@@ -317,7 +317,6 @@ html{scroll-behavior:smooth}
 .cs-material .np-tile{aspect-ratio:4/3}
 @media(max-width:440px){.cs-material .np-tile{grid-row:1/4;aspect-ratio:1}}
 .cs-demo{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:20px;font:16px/1.4 'Manrope',sans-serif;color:var(--accent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.cs-demo:after{content:'↗';font-size:14px}
 .cs-demo:hover,.cs-demo:focus-visible{color:var(--ink)}
 
 /* Page scrollbar: flat and in the page colors, instead of the browser default with its bordered light track. */
@@ -329,3 +328,38 @@ html{scrollbar-color:#3a322c #000000}
 .cs-opening .cs-links{flex-wrap:wrap;row-gap:10px}
 .cs-opening .cs-links a{text-decoration:underline;text-underline-offset:.25em}
 .cs-opening .cs-specimens.is-compact .cs-specimen>img{aspect-ratio:1;object-fit:cover}
+
+/* Reading column. A case study reads like an essay: one centered column for the title, the text, the pictures and the
+   films, so a film sits in the text where it is spoken of. Only a grid of several pictures or a live piece runs wider.
+   No numbers on chapters, steps or stages, and no contents list beside the text. */
+main{container-type:inline-size}
+.cs-editorial{--col:700px;--wide:min(1000px,100cqi)}
+.cs-editorial .cs-hero,.cs-editorial .cs-cover,.cs-editorial~.cs-footer,.cs-editorial .cs-footer{max-width:var(--col);margin-left:auto;margin-right:auto}
+.cs-editorial .cs-hero{padding-top:clamp(28px,5cqi,64px)}
+.cs-editorial .cs-title{font-size:clamp(40px,6cqi,68px);line-height:1.02;letter-spacing:-.02em;margin-bottom:20px}
+.cs-editorial .cs-opening{margin-bottom:72px}
+.cs-editorial .cs-opening>*{max-width:none}
+.cs-editorial .cs-body{grid-template-columns:minmax(0,1fr) minmax(0,var(--col)) minmax(0,1fr);gap:0}
+.cs-editorial .cs-toc{display:none}
+.cs-editorial .cs-sections{grid-column:2;max-width:none;min-width:0}
+.cs-editorial .cs-section{padding-bottom:clamp(72px,9cqi,104px)}
+.cs-editorial .cs-section>*,.cs-editorial .cs-section>h2,.cs-editorial .cs-development-intro,.cs-editorial .cs-development-stages p,.cs-editorial .cs-decision p:last-child{max-width:none}
+.cs-editorial .cs-section h2,.cs-editorial .cs-section h2.cs-h2-question,.cs-editorial .cs-opening h2{font-size:clamp(28px,3.6cqi,38px);line-height:1.15;margin-bottom:22px}
+.cs-editorial .cs-section h2.cs-part-title,.cs-editorial .cs-section h2.cs-part-title.is-long{font-size:clamp(36px,5cqi,54px);line-height:1.02;margin-bottom:24px}
+.cs-editorial .cs-part{padding-top:clamp(40px,5cqi,64px);padding-bottom:clamp(72px,9cqi,104px)}
+.cs-editorial .cs-section p.cs-part-label{color:var(--muted);margin-bottom:18px}
+.cs-editorial .cs-figure{margin:32px 0 40px}
+.cs-editorial .cs-study{margin-top:64px}
+.cs-editorial .cs-note{margin-top:64px}
+.cs-editorial video.cs-media{max-height:82svh}
+/* steps and stages without their numbers; a stage's film goes under its words */
+.cs-editorial .cs-step{display:block}
+.cs-editorial .cs-step:before,.cs-development-stages li:before,.cs-toc a.is-part:before{content:none}
+.cs-development-stages li{padding-left:0}
+.cs-editorial .cs-development-stages li.has-media{grid-template-columns:minmax(0,1fr);gap:18px}
+/* the few things wider than the column, centered on it */
+.cs-editorial :is(.cs-specimens,.cs-materials,.cs-applications,.cs-embed){width:var(--wide);max-width:none;margin-left:calc(50% - var(--wide) / 2);margin-right:0}
+.cs-editorial .cs-materials{margin-bottom:clamp(64px,8cqi,96px)}
+.cs-editorial .cs-actions{gap:20px}
+.cs-editorial .cs-actions h4{font-size:21px;line-height:1.2}
+.cs-editorial .cs-section .cs-actions p{font-size:15px;line-height:1.6}

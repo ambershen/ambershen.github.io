@@ -23,7 +23,6 @@ if (study?.status === 'draft' && !editing) location.replace('/#work');
 if (embedded) document.documentElement.classList.add('cs-embedded'); else document.body.prepend(renderNav('products'));
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-const statusLabel = {draft: 'Draft', 'in-progress': 'In development', published: ''};
 
 function media(item, alt) {
   if (item?.video) {
@@ -141,9 +140,8 @@ function block(b) {
     const video = media(experience, experience.caption); video.preload = 'none'; fitToPoster(video);
     figure.append(video, el('figcaption', '', experience.caption));
     const actions = el('ol', 'cs-actions');
-    for (const [i, action] of (experience.actions || []).entries()) {
+    for (const action of experience.actions || []) {
       const item = el('li');
-      item.append(el('span', 'cs-action-index', String(i + 1).padStart(2, '0')));
       if (action.phase) item.append(el('span', 'cs-action-phase', action.phase));
       item.append(el('h4', '', action.title), el('p', '', action.text));
       actions.append(item);
@@ -223,18 +221,8 @@ if (!study) {
 } else {
   document.title = `${study.title} — Amber Shen`;
   const hero = el('section', 'cs-hero');
-  if (study.chapters) { // editorial layout: title, standfirst, then a credits strip
+  if (study.chapters) { // editorial layout: title, standfirst, then the chapters. No strip of year, medium and status, and no numbers.
     main.classList.add('cs-editorial');
-    const credits = el('dl', 'cs-credits');
-    const credit = (term, value) => { const d = el('div'); d.append(el('dt', '', term)); const dd = el('dd'); dd.append(value); d.append(dd); credits.append(d); };
-    credit('Year', study.year);
-    credit('Medium', study.medium);
-    if (statusLabel[study.status]) credit('Status', statusLabel[study.status]);
-    if (study.links.length) {
-      const f = document.createDocumentFragment();
-      study.links.forEach(l => { const a = el('a', '', `${l.label}`); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; f.append(a); });
-      credit('Links', f);
-    }
     hero.append(el('h1', 'cs-title', study.title));
     if (study.tagline) hero.append(el('p', 'cs-tagline', study.tagline));
     if (study.links[0]) { // the live demo, where a reader looks first
@@ -252,19 +240,15 @@ if (!study) {
     if (study.materials) {
       const materials = el('nav', 'cs-materials');
       materials.setAttribute('aria-label', 'Explore the three materials');
-      for (const [i, material] of study.materials.entries()) {
+      for (const material of study.materials) {
         const link = el('a', 'cs-material'); link.href = `#s-${material.id}`;
-        link.append(naturalTile(material.id, material.title), el('span', 'cs-material-kind', `${String(i + 1).padStart(2, '0')} / ${material.kind}`), el('h2', '', material.title), el('p', '', `${material.interaction}`));
+        link.append(naturalTile(material.id, material.title), el('span', 'cs-material-kind', material.kind), el('h2', '', material.title), el('p', '', `${material.interaction}`));
         materials.append(link);
       }
       hero.append(materials);
     }
-    if (study.showCredits !== false) hero.append(credits);
   } else {
-    const eyebrow = el('p', 'cs-eyebrow');
-    eyebrow.append(el('span', '', `Case study · ${study.year}`));
-    if (statusLabel[study.status]) eyebrow.append(el('span', 'cs-status', statusLabel[study.status]));
-    hero.append(eyebrow, el('h1', 'cs-title', study.title), el('p', 'cs-tagline', study.tagline), el('p', 'cs-medium', study.medium));
+    hero.append(el('h1', 'cs-title', study.title), el('p', 'cs-tagline', study.tagline));
   }
   const cover = el('figure', 'cs-cover');
   if (study.cover === false || (!editing && !(study.cover?.video || study.cover?.image || study.cover?.images))) cover.hidden = true; else cover.append(media(study.cover, study.title));
@@ -294,12 +278,9 @@ if (!study) {
     if (part) {
       partCount += 1;
       const kind = study.materials?.find(m => m.id === ch.key)?.kind || ch.toc;
-      const label = el('p', 'cs-part-label');
-      label.append(el('span', '', `Part ${String(partCount).padStart(2, '0')}`));
-      if (kind) label.append(el('span', '', kind));
-      sec.append(label, el('h2', ch.label.length > 24 ? 'cs-part-title is-long' : 'cs-part-title', ch.label));
+      if (kind) sec.append(el('p', 'cs-part-label', kind));
+      sec.append(el('h2', ch.label.length > 24 ? 'cs-part-title is-long' : 'cs-part-title', ch.label));
     } else {
-      if (!hasParts) sec.append(el('p', 'cs-num', String(i + 1).padStart(2, '0')));
       sec.append(el('h2', ch.label.length > 60 ? 'cs-h2-question' : '', ch.label));
     }
     for (const b of ch.blocks) { const n = block(b); if (n) sec.append(n); }
@@ -311,7 +292,7 @@ if (!study) {
     const id = `s-${s.key}`;
     const a = el('a', '', s.label); a.href = `#${id}`; toc.append(a);
     const sec = el('section', 'cs-section'); sec.id = id;
-    sec.append(el('p', 'cs-num', String(i + 1).padStart(2, '0')), el('h2', '', s.label));
+    sec.append(el('h2', '', s.label));
     const text = study.sections[s.key];
     if (text) {
       for (const para of [].concat(text)) sec.append(el('p', '', para));
