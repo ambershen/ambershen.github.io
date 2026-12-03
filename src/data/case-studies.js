@@ -331,7 +331,6 @@ export const caseStudies = [
             {title: 'Studs, cap, window', text: 'Studs mark the three-hour stretches that were active, a bright cap marks many fast pops, and a window marks colour still being kept.'},
           ],
         }},
-        {interaction: {input: 'A day of pops', mapping: 'Minutes, count, hour, and speed', output: 'One brick in a wall'}},
       ]},
       {key: 'wearing', label: 'From prototype to something you can wear', toc: 'Ongoing', blocks: [
         {lead: 'Ongoing'},
