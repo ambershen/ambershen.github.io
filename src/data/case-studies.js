@@ -299,7 +299,6 @@ export const caseStudies = [
           caption: 'Popping on the charm.',
           actions: [],
         }},
-        {interaction: {input: 'One finger on a capacitive screen', mapping: 'Tap, sweep, and dwell', output: 'Bursts, blooms, and kept colour'}},
         {context: {
           title: 'An interaction sized for a pocket',
           paragraphs: [
