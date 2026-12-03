@@ -14,6 +14,11 @@ export const about = {
       ['2020 — 2023', 'Meta Reality Labs', 'Product-TPM', 'Led a cross-functional software, hardware, design, and data team to bring Portal+ to market, reaching 6K+ active users in ten months.'],
       ['2018 — 2020', 'Amazon', 'Software Development Engineer', 'Built automated device onboarding for 30+ Amazon Go store launches and a distributed device management system for 1K+ retail locations. Reduced operational overhead by 80% and monitoring costs by 75%.'],
     ]},
+    // Research: [date, group, project, '', link]. The project is the link.
+    {title: 'Research', entries: [
+      ['2026', 'Contra Labs (individual design contributor)', 'Human Creativity Benchmark', '', 'https://contralabs.com/research/human-creativity-benchmark'],
+      ['2016 — 2017', 'Data-Driven Design Group, UIUC', 'Designing the Future of Personal Fashion', '', 'https://ranjithakumar.net/resources/personal_fashion.pdf'],
+    ]},
     {title: 'Open source & benchmarks', hidden: true, entries: [
       ['2026 — Ongoing', 'Taste Bench', 'Main contributor', 'An LLM taste and aesthetics benchmark by Benchflow and Contra Labs.'],
       ['2025 — Present', 'Agent Skills', 'Contributor', 'An open standard for how AI agents discover and invoke skills.'],

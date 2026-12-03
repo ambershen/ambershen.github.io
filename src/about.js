@@ -19,13 +19,15 @@ export function aboutPage() {
     block.setAttribute('aria-labelledby', heading.id);
     block.append(heading);
     const list = el('ul', 'about-list');
-    for (const [date, organization, role] of section.entries) {
+    for (const [date, organization, role, , url] of section.entries) {
       const row = el('li', 'about-entry');
       if (section.title === 'Education') {
         row.append(el('span', 'about-date', date + ' '), el('strong', 'about-organization', organization + ', ' + role));
       } else {
         if (date) row.append(el('span', 'about-date', date + ', '));
-        row.append(el('span', 'about-role', role + ', '), el('span', 'about-organization', organization));
+        const what = el('span', 'about-role');
+        if (url) { const a = el('a', '', role); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; what.append(a, ', '); } else what.textContent = role + ', ';
+        row.append(what, el('span', 'about-organization', organization));
       }
       list.append(row);
     }
