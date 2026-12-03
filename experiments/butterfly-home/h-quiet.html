@@ -27,7 +27,7 @@
   .foot { position: fixed; left: 28px; right: 28px; bottom: 26px; z-index: 3; margin: 0; font: 400 14px/1.7 var(--ui); color: var(--muted); }
   .foot a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .3s; }
   .foot a:hover { border-color: var(--accent); }
-  .foot span { display: block; color: var(--text); }
+  .foot span { display: block; color: var(--text); font-size: 1.2em; }
 
   #marks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
   #marks > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -88,7 +88,7 @@
   <p>Somewhere between <a class="k" href="/#sketchbook" data-key="sketchbook">art</a>, <a class="k" href="/#video" data-key="video">narrative</a>, <a class="k" href="/#work" data-key="work">code</a>, and a little chaos.</p>
   <p>I turn curious ideas into things you can play with.</p>
 </section>
-<p class="foot"><span>I build new brushes from code and everyday materials.</span>You can find me on <a href="https://x.com/whosamberella" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://instagram.com/whosamberella" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.youtube.com/@whosamberella" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://github.com/ambershen" target="_blank" rel="noopener noreferrer">GitHub</a>, or just browse some of <a href="/#work" data-key="work">my featured work</a>.</p>
+<p class="foot"><span>I create things to feel alive.</span>You can find me on <a href="https://x.com/whosamberella" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://instagram.com/whosamberella" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.youtube.com/@whosamberella" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://github.com/ambershen" target="_blank" rel="noopener noreferrer">GitHub</a>, or just browse some of <a href="/#work" data-key="work">my featured work</a>.</p>
 <div id="marks" aria-hidden="true"><svg></svg></div>
 <aside class="panel" aria-label="Section" aria-hidden="true">
   <div class="panel-bar"><button class="strip" type="button"></button><div class="tabs" role="tablist"></div><button class="x" type="button" aria-label="Close">×</button></div>
@@ -111,7 +111,7 @@
   const ONLY = V === 'only';
   if (ONLY) document.querySelector('.intro').innerHTML = '';
   if (V === 'short') {
-    document.querySelector('.intro').innerHTML = '<p>I build new brushes from code and everyday materials.</p>';
+    document.querySelector('.intro').innerHTML = '<p>I create things to feel alive.</p>';
     document.querySelector('.foot span').remove();
   }
   const LINES = { thread: 'Thread', dots: 'Dots', elbow: 'Elbow', brush: 'Brush', dash: 'Dash' };
