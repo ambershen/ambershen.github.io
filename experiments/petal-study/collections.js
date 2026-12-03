@@ -301,7 +301,7 @@ function openCase(project,part){
     slideLinks=node('div','case-slide-links');
     slideFrame=node('iframe','case-slide-frame');
     slideArticle=node('div','case-slide-article');
-    slideFrame.addEventListener('load',()=>{try{slideFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')leaveCase();});}catch{}});
+    slideFrame.addEventListener('load',()=>{slideFrame.classList.remove('loading');try{slideFrame.contentWindow.addEventListener('keydown',e=>{if(e.key==='Escape')leaveCase();});}catch{}});
     side.append(slideLinks);bar.append(slideClose,side);slide.append(bar,slideFrame,slideArticle);
     rail=node('nav','work-rail');rail.setAttribute('aria-label','Work');rail.append(...workCards.map(railLink));
     document.body.append(slide,rail);
@@ -318,7 +318,7 @@ function openCase(project,part){
     slideFrame.title=project.title;
     const anchor=part?`#s-${part}`:'';
     // replace, not src or hash: the frame must not add history entries, or Back and Esc stop leaving the panel in one step
-    if(slideFrame.dataset.page!==project.page){slideFrame.dataset.page=project.page;slideFrame.contentWindow.location.replace(project.page+'?embed'+anchor);}
+    if(slideFrame.dataset.page!==project.page){slideFrame.dataset.page=project.page;slideFrame.classList.add('loading');setTimeout(()=>slideFrame.classList.remove('loading'),3000);slideFrame.contentWindow.location.replace(project.page+'?embed'+anchor);}   // (the page fades in when it has loaded, not the last project and then a jump)
     else{try{if(anchor)slideFrame.contentWindow.location.replace(project.page+'?embed'+anchor);else slideFrame.contentWindow.scrollTo(0,0);}catch{}}
   }else{slideArticle.replaceChildren(projectArticle(project));slideArticle.scrollTop=0;}
   slide.hidden=false;slide.offsetWidth;slide.classList.add('open');document.body.classList.add('case-open');

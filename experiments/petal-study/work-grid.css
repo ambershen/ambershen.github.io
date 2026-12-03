@@ -32,6 +32,7 @@ body.case-open .site-header{z-index:101}
 .case-slide-links a{font:500 14px/1 'Manrope',sans-serif;color:var(--wk-accent);text-decoration:none;padding:10px 0}
 .case-slide-links a:hover{color:var(--wk-ink)}
 .case-slide-frame[hidden],.case-slide-article[hidden]{display:none}
+.case-slide-frame{transition:opacity .45s ease}.case-slide-frame.loading{opacity:0;transition:none}
 .case-slide-article{flex:1 1 auto;overflow:auto;padding:clamp(28px,5vw,64px) clamp(20px,6vw,88px) 96px}
 .case-slide-article .project-article{max-width:1000px;margin:0 auto}
 .case-slide-article .project-number{font:400 11px/1.4 'DM Mono',monospace;letter-spacing:.12em;color:var(--wk-muted)}

@@ -37,7 +37,10 @@
 .theme-toggle:hover { color: var(--text); transform: rotate(20deg); }
 .bar nav { align-items: center; }
 .panel-bar .x { width: 40px; height: 40px; color: var(--text); font: 400 26px/1 var(--ui); }
-.panel iframe { flex: 1; width: 100%; border: 0; background: transparent; }
+.panel iframe { flex: 1; width: 100%; border: 0; background: transparent; opacity: 0; transition: opacity .5s ease; }
+.panel iframe.ready { opacity: 1; }
+.panel-bar .home { margin: 0 14px 0 4px; font: 500 13px/1 var(--ui); letter-spacing: .02em; color: var(--text); text-decoration: none; white-space: nowrap; transition: color .3s; }
+.panel-bar .home:hover { color: var(--accent); }
 body.open .bar { opacity: 0; pointer-events: none; transition: opacity .4s; }
 body.open .foot { pointer-events: none; }
 

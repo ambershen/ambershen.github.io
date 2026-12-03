@@ -84,11 +84,13 @@ else {
   const ensureFrame = hash => {
     if (frame) return false;
     frame = document.createElement('iframe'); frame.title = 'Section'; frame.src = FLOWER + (hash || '#work'); frame.tabIndex = -1;
-    frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('hashchange', follow); } catch {} });
+    // the section fades in once its page is there, not as it is put together
+    frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('hashchange', follow); } catch {} requestAnimationFrame(() => requestAnimationFrame(() => frame.classList.add('ready'))); });
+    setTimeout(() => frame.classList.add('ready'), 4000);
     panel.append(frame);
     return true;
   };
-  setTimeout(() => ensureFrame(), 2500);   // (fetched ahead, so the first section opens at once)
+  (window.requestIdleCallback || (f => setTimeout(f, 900)))(() => ensureFrame(), { timeout: 1500 });   // (fetched ahead, as soon as the wall is up, so the first section opens at once)
 
   const show = hash => {
     if (open && open.hash === hash) return;
@@ -113,6 +115,7 @@ else {
   const sync = () => { isSection(location.hash) ? show(location.hash) : hide(true); };
   addEventListener('popstate', sync);
   panel.querySelector('.x').addEventListener('click', () => hide());
+  panel.querySelector('.home').addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); hide(); });   // the name is always there, and leads home
   addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) hide(); });
 
   // ---- pointer
@@ -146,7 +149,7 @@ else {
   addEventListener('touchstart', e => { ty = e.target.closest?.('.panel, dialog, a, button') ? null : e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', e => { if (ty === null) return; const y = e.touches[0].clientY; tug((ty - y) / 460); ty = y; }, { passive: true });
   const arrange = () => {
-    held = null;
+    held = null; ensureFrame('#work');
     house.guides.forEach((g, i) => {
       const x0 = g.x, y0 = g.y, to = perch(i); g.guide.rush = 4;
       house.setMode(g, 'perch', () => { const [x, y] = to(), e = ease(clamp(pull / 0.85)); return [lerp(x0, x, e), lerp(y0, y, e)]; });
