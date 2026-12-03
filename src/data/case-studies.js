@@ -115,7 +115,7 @@ export const caseStudies = [
           caption: 'Water whisper room — sample voices, the guided meditation, then speaking to the open water.',
           text: 'We built a meditative, whispering room with water ripples. Each word falls as a ripple. The feeling in your voice decides how the ripples gather, spread, and settle. You can also interact with the water through hand movement, tracked by MediaPipe.',
           actions: [],
-          link: {label: 'Try the water prototype', url: 'https://naturaleffects.vercel.app/?mode=water'},
+          link: {label: 'Try the water prototype', url: 'https://water-whisper-room.vercel.app/'},
         }},
         {context: {
           title: 'Water as a visual echo',
