@@ -314,12 +314,7 @@ export const caseStudies = [
         {experience: {
           label: 'Changing the picture', images: bd.flow,
           caption: 'The code on the charm, scanning it, choosing a print style on the phone, and the new picture on the charm.',
-          actions: [
-            {title: 'Show a QR code', text: 'On start-up, or after a swipe up from the bubbles.', phase: 'Charm'},
-            {title: 'Scan twice', text: 'Once to join the charm’s own Wi-Fi, once to open its page.', phase: 'Phone'},
-            {title: 'Choose and print', text: 'Pick a photo and the style it is printed in.', phase: 'Phone'},
-            {title: 'Bubbles over your photo', text: 'The printed picture arrives and the bubbles drift over it.', phase: 'Charm'},
-          ],
+          actions: [],
         }},
         'Swipe up on the charm at any time to start again with another photo.',
       ]},
