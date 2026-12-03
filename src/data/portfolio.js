@@ -155,8 +155,8 @@ const projects=[
   // The piece itself runs in its chapters: a `live` media item is a page on this site (the hatch, the butterfly house), shown in place of a video.
   // Its files are not in this repo: the deploy copies them from ambershen/super-duper-umbrella (see deploy.yml).
   {id:'living-butterfly',title:'Living Butterfly Sketch',kind:'ARTIFICIAL EVOLUTION · INTERACTIVE ART',
-    tagline:'An ongoing generation of butterflies, hatched from a study of real species: 477,693 so far. Draw a sketch to hatch your own.',
-    summary:['Living Butterfly Sketch is an ongoing generation of butterflies, hatched from a study of real species, their patterns and how they evolve. So far there are almost 500,000 butterflies, created from 71 species and the crosses of 235 related pairs. My goal is to create 100 million butterflies for this project.'],
+    tagline:'An ongoing generation of butterflies, hatched from a study of real species: over a million so far. Draw a sketch to hatch your own.',
+    summary:['Living Butterfly Sketch is an ongoing generation of butterflies, hatched from a study of real species, their patterns and how they evolve. So far there are over 1,000,000 butterflies, created from 73 species and the crosses of 308 related pairs. My goal is to create 100 million butterflies for this project.'],
     film:{video:butterflyFilm,poster:butterflyFilmPoster},
     hideHero:true,video:butterflyCard,poster:butterflyCardPoster,
     sections:[
@@ -219,7 +219,7 @@ export {projects, items, sketchGroups, sketchDates};
 const [water,sand,ice]=naturalMedia;
 // A card's label row: `theme` is the application (what the piece is for) and `form` is its main technology theme. Cards without them still show `meta`.
 export const workCards=[
-  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Interactive installation',form:'Generative evolution',line:'An ongoing generation of butterflies, hatched from a study of real species: 477,693 so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Try',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html'}]},
+  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Interactive installation',form:'Generative evolution',line:'An ongoing generation of butterflies, hatched from a study of real species: over a million so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Try',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html'}]},
   {project:'bubble-diaries',title:'Bubble Diaries',theme:'Customizable wearable',form:'Tangible journaling',line:'A touch diary worn as a bag charm: pop bubbles over your own photo, and each day of popping becomes a brick in a wall.',loop:bubbleDiariesCard,thumb:bubbleDiariesCardPoster,links:[]},
   {project:'natural-effects',part:'water',home:true,title:'Natural Effects: Water',theme:'Meditative interaction',form:'Sound & emotion',line:'Can water carry the emotion in a voice? Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',tile:'water',thumb:water.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=water'}]},
   {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',theme:'Projected storytelling',form:'Agent-assisted drawing',line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Try',url:'https://naturaleffects.vercel.app/?mode=sand'}]},
