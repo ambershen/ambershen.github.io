@@ -1,11 +1,11 @@
 /* Sketchbook: group names as highlighter filters above an endless field of pieces (sketchbook-field.js). */
 .sb-filters{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 20px;font:400 20px/1.3 'Cormorant Garamond',serif}
 .sb-filter{position:relative;z-index:0;font:inherit;font-style:italic;color:#a99b8f;background:none;border:0;border-radius:0;padding:0 .08em;min-height:44px;cursor:pointer;transition:color .3s}
-.sb-filter:before{content:'';position:absolute;z-index:-1;left:-.12em;right:-.16em;top:50%;height:.62em;margin-top:-.05em;background:rgba(232,140,122,.78);border-radius:.3em .12em .35em .1em;transform:rotate(-1.2deg) scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+.sb-filter:before{content:'';position:absolute;z-index:-1;left:-.12em;right:-.16em;top:50%;height:.62em;margin-top:-.05em;background:rgba(60,110,255,.7);border-radius:.3em .12em .35em .1em;transform:rotate(-1.2deg) scaleX(0);transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.2,1);pointer-events:none}
 .sb-filter:hover{color:#eee8e4}
-.sb-filter.is-on{color:#fbe7dc}
+.sb-filter.is-on{color:#cfe0ff}
 .sb-filter.is-on:before{transform:rotate(-1.2deg) scaleX(1)}
-.sb-filter:focus-visible{outline:2px solid #ead0b7;outline-offset:2px}
+.sb-filter:focus-visible{outline:2px solid #8fb4ff;outline-offset:2px}
 .sb-dot{color:#4a3e36}
 @media(max-width:600px){.sb-filters{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.sb-filter:before{transition:none}}
@@ -14,7 +14,7 @@
 :root[data-theme=light] #work-window .sb-filter{background:none;border:0;border-radius:0;padding:0 .08em;box-shadow:none}
 :root[data-theme=light] .sb-filter:hover{color:#2a211c}
 :root[data-theme=light] .sb-filter.is-on{color:#2a211c}
-:root[data-theme=light] .sb-filter:before{background:rgba(236,150,128,.42)}
+:root[data-theme=light] .sb-filter:before{background:rgba(31,75,255,.22)}
 :root[data-theme=light] .sb-dot{color:#d6c8bb}
 /* The field runs edge to edge under the filters and down to the bottom of the screen; collections.js sizes it. */
 #work-window.gallery-mode.collection-page{padding-bottom:0}
@@ -24,7 +24,7 @@
 .sb-field.is-dragging{cursor:grabbing}
 .sb-field.is-pointing{cursor:pointer}
 .sb-field-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
-.sb-field-canvas:focus-visible{box-shadow:inset 0 0 0 1px #d9b5a3}
+.sb-field-canvas:focus-visible{box-shadow:inset 0 0 0 1px #4c8dff}
 .sb-field:before,.sb-field:after{content:'';position:absolute;z-index:1;left:0;right:0;pointer-events:none}
 .sb-field:before{top:0;height:48px;background:linear-gradient(var(--sb-bg),transparent)}
 .sb-field:after{bottom:0;height:110px;background:linear-gradient(transparent,var(--sb-bg) 80%)}
@@ -40,9 +40,9 @@
 #art-viewer:focus{outline:none}
 #art-viewer .gallery-meta{margin:0 0 10px;font:11px/1.5 'DM Mono',monospace;letter-spacing:1px;text-transform:uppercase;color:#a99b8f}
 @media(prefers-reduced-motion:reduce){.sb-field-hint,.sb-field-label{transition:none}}
-:root[data-theme=light] .sb-field{--sb-bg:#f7f2ec}
+:root[data-theme=light] .sb-field{--sb-bg:#f4f0e5}
 :root[data-theme=light] .sb-field-hint{color:#7b6b5f}
-:root[data-theme=light] .sb-field-label{background:rgba(247,242,236,.86);color:#2a211c;box-shadow:0 2px 10px rgba(80,55,35,.12)}
+:root[data-theme=light] .sb-field-label{background:rgba(244,240,229,.86);color:#2a211c;box-shadow:0 2px 10px rgba(80,55,35,.12)}
 :root[data-theme=light] .sb-field-label span,:root[data-theme=light] #art-viewer .gallery-meta{color:#7b6b5f}
 :root[data-theme=light] .sb-field-list:focus-within{background:#fffcf7;border-color:#e0d5ca}
 :root[data-theme=light] .sb-field-list button{color:#2a211c}

@@ -1,0 +1,49 @@
+/* The home page: prototype H, "One line". shared.css holds the tokens, the wall and the top bar. */
+:root { --accent: #4c8dff; --box: #4c8dff; --veil: 0, 0, 0; --muted: #eee8e4; }   /* electric blue: a brighter one on black, a deeper one on paper */
+/* On black the quiet text (the line at the foot, About, Contact, the tabs) is white too: the warm grey read as pink. Hover is the accent. */
+.bar nav a:hover, .bar nav a.lit, .tabs button:hover, .panel-bar .strip:hover, .theme-toggle:hover { color: var(--accent); }
+/* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
+:root[data-theme=light] { --bg: #f4f0e5; --text: #2a211c; --muted: #7b6b5f; --accent: #1f4bff; --line: #e0d5ca; --box: #1f4bff; --veil: 244, 240, 229; }
+
+.intro { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
+         font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }
+.intro h1 { margin: 0 0 .55em; font: inherit; letter-spacing: inherit; }
+.foot { position: fixed; left: 28px; right: 28px; bottom: 26px; z-index: 3; margin: 0; font: 400 14px/1.7 var(--ui); color: var(--muted); }
+.foot a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color .3s; }
+.foot a:hover { border-color: var(--accent); }
+
+/* Work, Sketchbook and Video are butterflies. Their links are in the bar for the keyboard, and show when focused. */
+.bar nav a.kbd { position: absolute; opacity: 0; pointer-events: none; }
+.bar nav a.kbd:focus-visible { position: static; opacity: 1; pointer-events: auto; }
+
+#marks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.box { position: absolute; left: 0; top: 0; border: 1px solid var(--box); will-change: transform, opacity; }
+.box b { position: absolute; left: -1px; bottom: 100%; margin-bottom: 4px; white-space: nowrap; padding: 3px 5px 2px;
+         background: var(--box); color: var(--bg); font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.box svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.box svg line { stroke: var(--box); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+
+/* the veil: the section over the wall, which shows through faintly (Work) or not at all (the immersive ones) */
+.panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 8; overflow: hidden; visibility: hidden; display: flex; flex-direction: column; }
+.panel-bar { display: flex; align-items: center; gap: 6px; height: 52px; padding: 0 12px 0 10px; flex: none; border-bottom: 1px solid var(--line); }
+.panel-bar button { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
+.panel-bar .strip { width: 36px; height: 36px; font: 400 18px/1 var(--ui); }
+.panel-bar .strip:hover, .panel-bar .x:hover { color: var(--text); }
+.tabs { display: flex; gap: 2px; flex: 1; }
+.tabs button { padding: 8px 10px; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transition: color .3s; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-current] { color: var(--accent); }
+.theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; transition: color .3s, transform .3s; }
+.theme-toggle:hover { color: var(--text); transform: rotate(20deg); }
+.bar nav { align-items: center; }
+.panel-bar .x { width: 40px; height: 40px; color: var(--text); font: 400 26px/1 var(--ui); }
+.panel iframe { flex: 1; width: 100%; border: 0; background: transparent; }
+body.open .bar { opacity: 0; pointer-events: none; transition: opacity .4s; }
+body.open .foot { pointer-events: none; }
+
+@media (max-width: 700px) {
+  .intro { left: 16px; right: 16px; width: auto; top: 76px; transform: none; font-size: 26px; }
+  .foot { left: 16px; right: 16px; bottom: 70px; font-size: 13px; }
+  .tabs button { display: none; }   /* on a phone the butterflies along the bottom are the tabs */
+  .panel-bar { height: 44px; }
+}

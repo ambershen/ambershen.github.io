@@ -1,6 +1,6 @@
 /* Film screening room. Colours are tokens so light mode needs no generated copy. */
-.screening,.theatre{--sr-ink:#eee8e4;--sr-muted:#a99b8f;--sr-faint:#6f6157;--sr-accent:#d9b5a3;--sr-line:#332c27;--sr-frame:#0c0b0a}
-:root[data-theme=light] .screening,:root[data-theme=light] .theatre{--sr-ink:#2a211c;--sr-muted:#7b6b5f;--sr-faint:#a3948a;--sr-accent:#a2654c;--sr-line:#e0d5ca;--sr-frame:#ebe3da}
+.screening,.theatre{--sr-ink:#eee8e4;--sr-muted:#a99b8f;--sr-faint:#6f6157;--sr-accent:#4c8dff;--sr-line:#332c27;--sr-frame:#0c0b0a}
+:root[data-theme=light] .screening,:root[data-theme=light] .theatre{--sr-ink:#2a211c;--sr-muted:#7b6b5f;--sr-faint:#a3948a;--sr-accent:#1f4bff;--sr-line:#e0d5ca;--sr-frame:#ebe3da}
 .screening{display:flex;flex-direction:column;gap:88px}
 .screening-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
 .screening-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--sr-line);counter-reset:none}
@@ -27,7 +27,7 @@
 .theatre-stage{min-height:0;display:flex;align-items:center;justify-content:center}
 .theatre-stage video{max-width:100%;max-height:100%;display:block}
 .theatre-stage iframe{width:min(100%,calc((100dvh - 220px) * 16 / 9));aspect-ratio:16/9;border:0}
-.theatre-external{color:#d9b5a3;font:15px/1.6 'Manrope',sans-serif}
+.theatre-external{color:#4c8dff;font:15px/1.6 'Manrope',sans-serif}
 .theatre-caption{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
 .theatre-kind{font:11px/1 'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:#a99b8f}
 .theatre-caption h3{margin:0;font:400 32px/1.1 'Cormorant Garamond',serif;color:#eee8e4}

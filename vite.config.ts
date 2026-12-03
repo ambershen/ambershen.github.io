@@ -39,6 +39,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        flower: resolve(__dirname, 'flower/index.html'),
         os: resolve(__dirname, 'os/index.html'),
         ...caseStudies,
         'petal-study': resolve(__dirname, 'experiments/petal-study/index.html'),

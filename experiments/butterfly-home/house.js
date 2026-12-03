@@ -176,12 +176,14 @@ void main() {
   o = vec4(col * a, a);
 }`;
 
-// the wall: the paint, a little soft focus and glow, on black
+// the wall: the paint, a little soft focus and glow, on black. Or on paper (uLight): there the paint is
+// pigment, not light, so it covers the paper by its strength, and pale paint goes down a little grey.
 const SHOW_F = `#version 300 es
 precision highp float;
 uniform sampler2D uPaint, uWings;
 uniform vec2 uRes;
-uniform float uPd, uSat;
+uniform float uPd, uSat, uLight;
+uniform vec3 uPaper;
 out vec4 o;
 void main() {
   vec2 uv = gl_FragCoord.xy / (uRes * uPd);
@@ -189,7 +191,11 @@ void main() {
   vec3 wglow = textureLod(uWings, uv, 2.5).rgb * 0.3 + textureLod(uWings, uv, 4.5).rgb * 0.55;   // each butterfly glows, as the piece does
   vec3 lit = c * 0.95 + soft * 0.1 + glow * 0.07 + wglow;
   lit = mix(vec3(dot(lit, vec3(0.2126, 0.7152, 0.0722))), lit, uSat);
-  o = vec4(1.0 - exp(-lit * 1.25), 1.0);
+  vec3 t = 1.0 - exp(-lit * 1.25);
+  float hi = max(t.r, max(t.g, t.b)), lo = min(t.r, min(t.g, t.b));
+  float cover = 1.0 - exp(-hi * 2.2), ink = mix(0.55, 1.0, hi > 0.0 ? (hi - lo) / hi : 0.0);
+  vec3 paper = mix(uPaper, t / max(hi, 1e-4) * ink, cover);
+  o = vec4(mix(t, paper, uLight), 1.0);
 }`;
 
 // The picture on the wall: corner-pinned. uH takes a point of the wall (CSS px) to a point of the
@@ -242,7 +248,7 @@ export function createHouse(opts = {}) {
   const step = program(TRI_V, STEP_F, ['uS0', 'uS1', 'uS2', 'uT', 'uU', 'uMouse']);
   const stroke = program(STROKE_V, STROKE_F, ['uS0', 'uS1', 'uS2', 'uRes', 'uPd']);
   const wing = program(WING_V, WING_F, ['uA', 'uB', 'uRes', 'uAtlas', 'uLobe', 'uRange', 'uTime', 'uWide', 'uC']);
-  const show = program(TRI_V, SHOW_F, ['uPaint', 'uWings', 'uRes', 'uPd', 'uSat']);
+  const show = program(TRI_V, SHOW_F, ['uPaint', 'uWings', 'uRes', 'uPd', 'uSat', 'uLight', 'uPaper']);
   const fade = program(TRI_V, FADE_F, ['uFade']);
   const warp = program(TRI_V, WARP_F, ['uScene', 'uH', 'uRes', 'uPd', 'uFeather', 'uGrid']);
   const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
@@ -462,7 +468,8 @@ export function createHouse(opts = {}) {
   // -------------------------------------------------------------- each frame
   const UA = new Float32Array(SLOTS * 4), UB = new Float32Array(SLOTS * 4), UC = new Float32Array(SLOTS * 4);
   // the colour of the wall and of the butterflies that are not guides: set tone, and it eases there
-  const tone = { wall: 1, ambient: 1, dim: 1 }, toneNow = { ...tone };   // (not A: geneColor reports alpha in A)
+  const tone = { wall: 1, ambient: 1, dim: 1, light: opts.light ? 1 : 0 }, toneNow = { ...tone };   // light: 0 a black wall .. 1 a wall of paper (house.paper)
+  const paper = opts.paper || [0.957, 0.941, 0.898];   // (not A: geneColor reports alpha in A)
   let last = performance.now(), T = 0, frameNo = 0, paused = false, stopped = false, raf = 0;
   const frameCbs = [];
 
@@ -633,7 +640,7 @@ export function createHouse(opts = {}) {
     gl.enable(gl.BLEND); drawWings(1); gl.disable(gl.BLEND);
     gl.bindTexture(gl.TEXTURE_2D, glowBuf.tex); gl.generateMipmap(gl.TEXTURE_2D);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.useProgram(show.p); bind(0, paint.tex, show.uPaint); bind(1, glowBuf.tex, show.uWings); gl.uniform2f(show.uRes, W, Hh); gl.uniform1f(show.uPd, pd); gl.uniform1f(show.uSat, toneNow.wall);
+    gl.useProgram(show.p); bind(0, paint.tex, show.uPaint); bind(1, glowBuf.tex, show.uWings); gl.uniform2f(show.uRes, W, Hh); gl.uniform1f(show.uPd, pd); gl.uniform1f(show.uSat, toneNow.wall); gl.uniform1f(show.uLight, toneNow.light); gl.uniform3f(show.uPaper, paper[0], paper[1], paper[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.BLEND);
     drawWings(1);

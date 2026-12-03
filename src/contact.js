@@ -26,7 +26,7 @@ if (!new URLSearchParams(location.search).has('embed')) {
     </form>`;
   // The floating launcher shows only on standalone pages (case studies), where a long scroll takes the nav's
   // Contact link out of reach. The main site has that link on every section and a Contact block ending Home.
-  const mainSite = Boolean(document.getElementById('home-page'));
+  const mainSite = Boolean(document.getElementById('home-page')) || document.documentElement.hasAttribute('data-butterfly-home');
   if (mainSite) document.body.append(dialog); else document.body.append(launcher, dialog);
   let opener = launcher;
   function open(trigger) { opener = trigger; if (!dialog.open) { dialog.showModal(); dialog.focus(); } }
