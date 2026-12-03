@@ -173,7 +173,7 @@ const projects=[
     ]},
   // TRAE and Macroscope have no case study: one sentence and a deck of slides, the best first. `flash` is the Work tile (the pictures in quick cuts).
   // A slide: `label`, `r` (the width over the height it is shown at; a film or picture wider than that is cropped), and an image or a silent film.
-  {id:'trae',title:'TRAE',kind:'BRAND DESIGN · PRODUCT MARKETING, 2025 — 2026',tagline:'I worked on brand and marketing design: launch videos, marketing visuals, and generative video experiments for technical concepts.',
+  {id:'trae',title:'TRAE',kind:'BRAND DESIGN · PRODUCT MARKETING',tagline:'I worked on brand and marketing design: launch videos, marketing visuals, and generative video experiments for technical concepts.',
     hideHero:true,image:new URL('../../images/trae/cover/solo-launch.jpg',import.meta.url).href,
     flash:[new URL('../../images/trae/cover/solo-launch.jpg',import.meta.url).href,
       new URL('../../images/trae/cover/thanksgiving.jpg',import.meta.url).href,
@@ -192,7 +192,7 @@ const projects=[
       {label:'Marketing visual',r:1.778,image:new URL('../../images/trae/builder-log.jpg',import.meta.url).href},
       {label:'Marketing visual',r:1,video:new URL('../../images/trae/call-for-stories.mp4',import.meta.url).href,poster:new URL('../../images/trae/call-for-stories.jpg',import.meta.url).href},
     ]},
-  {id:'macroscope',title:'Macroscope',kind:'BRAND DESIGN · GTM, 2026',tagline:'I worked on brand and marketing design, and built a system of reusable components across experiences, using multimodal agents.',
+  {id:'macroscope',title:'Macroscope',kind:'BRAND DESIGN · GTM',tagline:'I worked on brand and marketing design, and built a system of reusable components across experiences, using multimodal agents.',
     hideHero:true,image:new URL('../../images/macroscope/cover/ad-astra.jpg',import.meta.url).href,
     flash:[new URL('../../images/macroscope/cover/ad-astra.jpg',import.meta.url).href,
       new URL('../../images/macroscope/cover/landing.jpg',import.meta.url).href,
