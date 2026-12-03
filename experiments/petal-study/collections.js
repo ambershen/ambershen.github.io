@@ -71,15 +71,16 @@ function ways(card){
   for(const l of card.links||[])add(l.label,l.url);
   return box;
 }
-// A tile whose cover is a slideshow: each picture or silent film sits whole on a dark mat and gives way to the next in a slow dissolve.
+// A tile whose cover is a slideshow cut like a launch film: each picture or silent film sits whole on a dark mat, cuts in large (or small, every other one),
+// settles to size at once and then keeps pushing in slowly until the next cut.
 // It runs only on screen, and holds still for reduced motion.
 function flashCover(sources){
   const box=node('div','flash-cover');let at=0,seen=false,timer=0;
   const frames=sources.map((s,i)=>{
-    const item=typeof s==='string'?{image:s}:s,frame=node('div','flash-frame'+(i?'':' on'));let el;
+    const item=typeof s==='string'?{image:s}:s,frame=node('div','flash-frame'+(i%2?' alt':'')+(i?'':' on'));let el;
     if(item.video){el=node('video');el.src=item.video;el.poster=item.poster;el.muted=true;el.loop=true;el.playsInline=true;el.preload='none';}
     else{el=node('img');el.src=item.image;el.alt='';el.decoding='async';}
-    frame.append(el);box.append(frame);return {frame,video:item.video?el:null,hold:item.video?4600:2600};
+    frame.append(el);box.append(frame);return {frame,video:item.video?el:null,hold:item.video?4200:2100};
   });
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const show=i=>{frames[at].frame.classList.remove('on');frames[at].video?.pause();at=i;frames[at].frame.classList.add('on');if(frames[at].video){frames[at].video.currentTime=0;frames[at].video.play().catch(()=>{});}};
