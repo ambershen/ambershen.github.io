@@ -138,7 +138,7 @@ else {
   // The page does not scroll, so the wheel (or a swipe up) turns it instead, back and forth. The four guides leave the
   // wall for the column at the left where they wait beside an open section, growing smaller as they go; the wall loses
   // its colour and the line fades. At the end Work opens over it. Let go half way and it settles at the nearer end.
-  let pull = 0, pulledAt = 0, arranged = false;
+  let pull = 0, pulledAt = 0, arranged = false, scrolledIn = false;   // scrolledIn: Work was opened by scrolling, so the line stays gone while it fades in
   const lerp = (a, b, t) => a + (b - a) * t;
   const tug = d => { if (open || document.querySelector('dialog[open]')) return; pull = clamp(pull + d); pulledAt = performance.now(); };
   addEventListener('wheel', e => { if (!e.target.closest?.('.panel, dialog')) tug(e.deltaY / 1100); }, { passive: true });
@@ -161,9 +161,10 @@ else {
     born += dt;
     const G = house.guides;
     if (open) pull = 0;
-    else if (pull >= 1) { pull = 0; arranged = false; show('#work'); }
+    else if (pull >= 1) { pull = 0; arranged = false; scrolledIn = true; show('#work'); }
     else if (pull > 0 && now - pulledAt > 260) pull = clamp(pull + (pull > 0.5 ? 1 : -1) * dt * 1.2);
-    const want = !open && pull > 0.02, pe = ease(clamp(pull / 0.85));
+    if (!open) scrolledIn = false;
+    const want = !open && pull > 0.02, pe = open && scrolledIn ? 1 : ease(clamp(pull / 0.85));
     if (want !== arranged) { arranged = want; if (want) arrange(); else if (!open) for (const g of G) rest(g); }
     if (arranged) for (const g of G) { const [ax, ay] = g.anchor(), c = Math.min(1, dt * 5); g.x += (ax - g.x) * c; g.y += (ay - g.y) * c; }   // they follow the scroll closely, not at their own pace
     let nearMax = 0;

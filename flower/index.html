@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../experiments/petal-study/style.css" />
   <link rel="stylesheet" href="../experiments/petal-study/light.css" />
   <!-- Shown in the home page's section panel: no header, and the wall of butterflies behind. -->
-  <style>.in-panel .site-header{display:none!important}html.in-panel,.in-panel body{background:transparent!important}</style>
+  <style>.in-panel #home-page,.in-panel #home-featured{visibility:hidden!important}.in-panel .site-header{display:none!important}html.in-panel,.in-panel body{background:transparent!important}</style>
   <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement;if(q.has("embed")){r.classList.add("embed");return}try{if(top!==self&&top.document.documentElement.hasAttribute("data-butterfly-home"))r.classList.add("in-panel")}catch(e){}try{var t=q.get("theme");if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme");if(t==="light")r.dataset.theme="light"}catch(e){}})();</script>
 </head>
 <body>
