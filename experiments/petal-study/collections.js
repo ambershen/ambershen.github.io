@@ -67,20 +67,24 @@ function ways(card){
     else{a.target='_blank';a.rel='noopener noreferrer';a.classList.add('out');}
     box.append(a);
   };
-  if(!(card.links||[]).some(l=>l.url===own))add('Read',own);
+  if(!card.href&&!(card.links||[]).some(l=>l.url===own))add('Read',own);
   for(const l of card.links||[])add(l.label,l.url);
   return box;
 }
-// A tile whose cover is a run of pictures in quick hard cuts, like flicking through slides. It holds still under the pointer, off screen, and for reduced motion.
+// A tile whose cover is a slideshow: each picture or silent film sits whole on a dark mat and gives way to the next in a slow dissolve.
+// It runs only on screen, and holds still for reduced motion.
 function flashCover(sources){
-  const box=node('div','flash-cover');let at=0,held=false,seen=false;
-  const frames=sources.map((src,i)=>{const image=node('img',i?'':'on');image.src=src;image.alt='';image.decoding='async';box.append(image);return image;});
-  box.addEventListener('pointerenter',()=>held=true);box.addEventListener('pointerleave',()=>held=false);
-  new IntersectionObserver(entries=>seen=entries[0].isIntersecting).observe(box);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
-    if(held||!seen||document.hidden)return;
-    frames[at].classList.remove('on');at=(at+1)%frames.length;frames[at].classList.add('on');
-  },620);
+  const box=node('div','flash-cover');let at=0,seen=false,timer=0;
+  const frames=sources.map((s,i)=>{
+    const item=typeof s==='string'?{image:s}:s,frame=node('div','flash-frame'+(i?'':' on'));let el;
+    if(item.video){el=node('video');el.src=item.video;el.poster=item.poster;el.muted=true;el.loop=true;el.playsInline=true;el.preload='none';}
+    else{el=node('img');el.src=item.image;el.alt='';el.decoding='async';}
+    frame.append(el);box.append(frame);return {frame,video:item.video?el:null,hold:item.video?4600:2600};
+  });
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show=i=>{frames[at].frame.classList.remove('on');frames[at].video?.pause();at=i;frames[at].frame.classList.add('on');if(frames[at].video){frames[at].video.currentTime=0;frames[at].video.play().catch(()=>{});}};
+  const step=()=>{clearTimeout(timer);if(!seen||still)return;timer=setTimeout(()=>{if(!document.hidden)show((at+1)%frames.length);step();},frames[at].hold);};
+  new IntersectionObserver(entries=>{seen=entries[0].isIntersecting;if(seen){if(!still)frames[at].video?.play().catch(()=>{});step();}else{clearTimeout(timer);frames[at].video?.pause();}}).observe(box);
   return box;
 }
 // The Work grid. The flower home page shows the cards marked `home` the same way, as title and meta only.
@@ -89,8 +93,8 @@ function workGrid(target=content,cards=workCards,brief=false){
   for(const card of cards){
     const project=projects.find(p=>p.id===card.project);if(!project)continue;
     const tile=node('article','work-tile'),open=node('a','work-tile-open'),frame=node('div','work-tile-media');
-    open.href=cardHash(card);
-    if(!brief)open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;caseOpener=open;caseOpenedHere=true;});
+    open.href=card.href||cardHash(card);if(card.href){open.target='_blank';open.rel='noopener noreferrer';}
+    if(!brief&&!card.href)open.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;caseOpener=open;caseOpenedHere=true;});
     if(card.tile)frame.append(naturalTile(card.tile,card.title));
     else if(card.flash&&project.flash)frame.append(flashCover(project.flash));
     else if(card.loop)frame.append(loopCover(card.loop,card.thumb,card.title));

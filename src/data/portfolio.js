@@ -171,16 +171,16 @@ const projects=[
         text:'I then bring these butterflies together and let them paint the traces of their wings as they move. Each kind carries its own brush, so a glider leaves long sweeps and a flutterer short dabs, forming a unique painting every second. The piece can be projected as an artwork, and together with hatching their own butterflies, the audience can interact with the butterflies and the ephemeral painting.',
         media:[{live:'/artwork/living-butterfly/flight.html',alt:'The butterfly house'}]}
     ]},
+  // TRAE and Macroscope: their Work tiles open the companies' own sites (`href` on the cards). The decks below are still served at #work/trae and #work/macroscope, but nothing links to them.
   // TRAE and Macroscope have no case study: one sentence and a deck of slides, the best first. `flash` is the Work tile (the pictures in quick cuts).
   // A slide: `label`, `r` (the width over the height it is shown at; a film or picture wider than that is cropped), and an image or a silent film.
   {id:'trae',title:'TRAE',kind:'BRAND DESIGN · PRODUCT MARKETING',tagline:'I worked on brand and marketing design: launch videos, marketing visuals, and generative video experiments for technical concepts.',
     hideHero:true,image:new URL('../../images/trae/cover/solo-launch.jpg',import.meta.url).href,
-    flash:[new URL('../../images/trae/cover/solo-launch.jpg',import.meta.url).href,
+    flash:[{video:new URL('../../images/trae/cover/solo-launch.mp4',import.meta.url).href,poster:new URL('../../images/trae/cover/solo-launch.jpg',import.meta.url).href},
       new URL('../../images/trae/cover/thanksgiving.jpg',import.meta.url).href,
       new URL('../../images/trae/cover/max-mode.jpg',import.meta.url).href,
       new URL('../../images/trae/cover/pixel-partners.jpg',import.meta.url).href,
       new URL('../../images/trae/cover/anniversary.jpg',import.meta.url).href,
-      new URL('../../images/trae/cover/solo-free.jpg',import.meta.url).href,
       new URL('../../images/trae/cover/builder-log.jpg',import.meta.url).href],
     deck:[
       {label:'Launch video',r:1.778,video:new URL('../../images/trae/solo-launch.mp4',import.meta.url).href,poster:new URL('../../images/trae/solo-launch.jpg',import.meta.url).href},
@@ -194,15 +194,13 @@ const projects=[
     ]},
   {id:'macroscope',title:'Macroscope',kind:'BRAND DESIGN · GTM',tagline:'I worked on brand and marketing design, and built a system of reusable components across experiences, using multimodal agents.',
     hideHero:true,image:new URL('../../images/macroscope/cover/ad-astra.jpg',import.meta.url).href,
-    flash:[new URL('../../images/macroscope/cover/ad-astra.jpg',import.meta.url).href,
+    flash:[{video:new URL('../../images/macroscope/cover/ad-astra.mp4',import.meta.url).href,poster:new URL('../../images/macroscope/cover/ad-astra.jpg',import.meta.url).href},
       new URL('../../images/macroscope/cover/landing.jpg',import.meta.url).href,
       new URL('../../images/macroscope/cover/blog-expanding-detection-mode.jpg',import.meta.url).href,
       new URL('../../images/macroscope/cover/event-2.jpg',import.meta.url).href,
-      new URL('../../images/macroscope/cover/murmur-fleet.jpg',import.meta.url).href,
       new URL('../../images/macroscope/cover/blog-introducing-murmur-thumbnail.jpg',import.meta.url).href,
       new URL('../../images/macroscope/cover/event-3.jpg',import.meta.url).href,
-      new URL('../../images/macroscope/cover/blog-detection-mode-dial.jpg',import.meta.url).href,
-      new URL('../../images/macroscope/cover/event-1.jpg',import.meta.url).href],
+      new URL('../../images/macroscope/cover/blog-detection-mode-dial.jpg',import.meta.url).href],
     deck:[
       {label:'Campaign film',r:1,video:new URL('../../images/macroscope/ad-astra.mp4',import.meta.url).href,poster:new URL('../../images/macroscope/ad-astra.jpg',import.meta.url).href},
       {label:'Landing page',r:1.6,image:new URL('../../images/macroscope/landing.jpg',import.meta.url).href},
@@ -272,8 +270,8 @@ export const workCards=[
   {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},
   {project:'sound-dictionaries',home:true,title:'Sound Dictionaries',theme:'Model as Learning Partner',form:'Product',line:'Exploring new ways of learning with AI voices: hear a word, say it back, then use it in a conversation.',links:[{label:'Access',url:'https://sound-dictionaries.vercel.app'},{label:'Code',url:'https://github.com/ambershen/sound-dictionaries'}]},
-  {project:'trae',title:'TRAE',meta:'2025 — 2026 · Brand design',line:'Launch videos, marketing visuals, and generative video experiments.',flash:true,links:[{label:'View',url:'#work/trae'}]},
-  {project:'macroscope',title:'Macroscope',meta:'2026 · Brand design',line:'Brand and marketing design, and a system of reusable components.',flash:true,links:[{label:'View',url:'#work/macroscope'},{label:'Access',url:'https://macroscope.com/'}]},
+  {project:'trae',title:'TRAE',meta:'Brand design · Product marketing',line:'Launch videos, marketing visuals, and generative video experiments.',flash:true,href:'https://www.trae.ai/',links:[{label:'Access',url:'https://www.trae.ai/'}]},
+  {project:'macroscope',title:'Macroscope',meta:'Brand design · GTM',line:'Brand and marketing design, and a system of reusable components.',flash:true,href:'https://macroscope.com/',links:[{label:'Access',url:'https://macroscope.com/'}]},
   {project:'deskmate',title:'DeskMate',meta:'2026 · Product design',line:'A map of places to work and people to work beside.',links:[{label:'Access',url:'https://desk-mate.ai'}]},
   {project:'printed-earrings',title:'3D-Printed Earrings',meta:'Arts & crafts',line:'A photograph of leaves, turned into a 3D model and printed as a pair of earrings.',image:new URL('../../images/printed-earrings/pair.jpg',import.meta.url).href,links:[]},
 ];
