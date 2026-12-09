@@ -30,6 +30,9 @@ jobs:
       - run: |
           mkdir -p public/artwork/living-butterfly
           cp .butterfly/index.html .butterfly/sketch.js .butterfly/liquid.js .butterfly/fibres.js .butterfly/species-data.js .butterfly/flight.html .butterfly/flight.js .butterfly/projector.html public/artwork/living-butterfly/
+          mkdir -p public/artwork/fish-lab
+          cp .butterfly/fish.js .butterfly/fish-species.js .butterfly/projector.html public/artwork/fish-lab/
+          cp .butterfly/fishlab.html public/artwork/fish-lab/index.html
           rm -rf .butterfly
       - uses: actions/setup-node@v4
         with:
