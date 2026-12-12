@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-butterfly-home>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>C · Index — Amber Shen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./base.css">
+  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"dark")==="light")r.dataset.theme="light"})();</script>
+  <script src="/artwork/living-butterfly/species-data.js"></script>
+  <script src="/artwork/living-butterfly/sketch.js"></script>
+  <style>
+    /* C · Index: the four entries are the first thing read. Each has a butterfly; point at an entry and its butterfly lands on the picture. */
+    .hero.c { padding: 104px var(--pad) 72px; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 5vh, 56px); }
+    .hero.c .copy, .list { position: relative; z-index: 3; width: min(54%, 760px); }
+    .hero.c .statement { font-size: clamp(22px, 2vw, 30px); line-height: 1.25; max-width: 24em; }
+    .list { list-style: none; margin: 0; padding: 0; }
+    .list a { display: block; padding: 16px 0 18px; border-top: 1px solid var(--line); text-decoration: none; transition: opacity .35s; }
+    .list li:last-child a { border-bottom: 1px solid var(--line); }
+    .list .lab { margin-bottom: 8px; }
+    .list a > b { display: block; font: 300 clamp(30px, 3.5vw, 54px)/1.04 var(--serif); letter-spacing: -.015em; transition: color .25s, translate .35s; }
+    .list.has-on a:not(.on) { opacity: .38; }
+    .list a.on > b { color: var(--accent); translate: 10px 0; }
+    .preview { position: absolute; z-index: 2; right: calc(var(--pad) + 2vw); top: 50%; width: min(34vw, 480px); margin: 0; translate: 0 -42%; opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .preview.on { opacity: 1; }
+    .preview img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #111; }
+    .preview figcaption { margin-top: 14px; font: 400 14px/1.55 var(--ui); color: var(--text); }
+    #tags { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+    .tag { position: absolute; left: 0; top: 0; padding: 3px 5px 2px; white-space: nowrap; background: var(--accent); color: var(--bg); font: 500 9.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: opacity .3s; }
+    body.over { cursor: pointer; }
+    @media (max-width: 760px) {
+      .hero.c { padding-top: 88px; justify-content: flex-start; }
+      .hero.c .copy, .list { width: 100%; }
+      .preview, #tags { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero c">
+      <div class="copy"><p class="role"></p><h1 class="statement"></h1></div>
+      <ol class="list"></ol>
+      <figure class="preview" aria-hidden="true"><img alt=""><figcaption></figcaption></figure>
+      <div id="tags" aria-hidden="true"></div>
+    </section>
+  </main>
+  <script type="module" src="./c.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-butterfly-home>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Case study — Amber Shen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./base.css">
+  <!-- paper is the default on these pages; the toggle still switches, and the choice is kept -->
+  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"light")==="light")r.dataset.theme="light"})();</script>
+  <script src="/artwork/living-butterfly/species-data.js"></script>
+  <script src="/artwork/living-butterfly/sketch.js"></script>
+  <style>
+    /* Work: the lead pieces as rows. In "place" mode a row opens where it stands. */
+    .rows .row:first-child { border-top: 0; padding-top: 0; }
+    .rows .slot { grid-column: 1 / -1; }
+    .rows .row.open { display: block; padding-top: clamp(20px, 3vw, 40px); }
+    .rows .row.open > .media, .rows .row.open > .txt { display: none; }
+    .rows.has-open .row:not(.open) { opacity: .45; transition: opacity .4s; }
+    .rows.has-open .row:not(.open):hover { opacity: 1; }
+    .more { padding-left: 0; padding-right: 0; }
+  </style>
+</head>
+<body>
+  <main class="page case-page"></main>
+  <script type="module" src="./case.js"></script>
+</body>
+</html>
