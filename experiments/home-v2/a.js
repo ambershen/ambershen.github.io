@@ -1,0 +1,124 @@
+// Home · Draw to hatch. A sheet of paper that answers a touch: any stroke (or a tap) in a wing's colour hatches
+// a butterfly of the edition that wears it (sketch.js: findButterfly), and it flies off and paints.
+// Nothing has to be chosen or explained: on arrival one stroke draws itself and hatches, and the colour changes
+// by itself after each butterfly. The swatches are there for anyone who wants a particular one.
+import { bar, workSection, indexSection, wall, heading, leads, $, el, PHONE } from './page.js';
+import { INKS } from './data.js';
+
+bar('home');
+// ---- the heading types itself: one word, a pause, back, the next. The second line stays where it is.
+{
+  const h = $('.typed'), w = $('.typed .w'), stay = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  h.setAttribute('aria-label', heading.words.join(' ') + ' ' + heading.after);   // read out once, whole
+  $('.typed .after').textContent = heading.after;
+  $('.describe').textContent = heading.description || '';
+  let i = 0, n = 0, dir = 1;
+  const tick = () => {
+    const word = heading.words[i];
+    if (stay) { w.textContent = word; i = (i + 1) % heading.words.length; setTimeout(tick, 2600); return; }   // no typing: the words just change
+    n += dir; w.textContent = word.slice(0, n);
+    if (dir > 0 && n === word.length) { dir = -1; setTimeout(tick, 1700); }
+    else if (dir < 0 && n === 0) { dir = 1; i = (i + 1) % heading.words.length; setTimeout(tick, 320); }
+    else setTimeout(tick, dir > 0 ? 85 : 38);
+  };
+  tick();
+}
+const jump = $('.jump');
+jump.innerHTML = '<li><span class="mono">Selected work</span></li>';
+leads.forEach((p, i) => { const li = el('li'), a = el('a'); a.href = p.href; a.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><b></b>`; a.querySelector('b').textContent = p.title; li.append(a); jump.append(li); });
+workSection($('main')); indexSection($('main'));
+
+const house = wall({ count: 0 });   // no butterflies but the ones that hatch here: the words stay clear
+if (house) { const side = () => { house.region = PHONE.matches ? [0.08, 0.92, 0.66, 0.94] : [0.52, 0.95, 0.14, 0.86]; }; side(); addEventListener('resize', side); }
+
+const pad = $('#pad'), ctx = pad.getContext('2d'), tags = $('#tags'), cue = $('.cue'), used = INKS.map(() => 0);
+const ROUND = [0, 6, 3, 2, 4, 7];   // the colours it goes through by itself: morpho blue, copper, emerald, violet, yellow, red
+let ink = 0, turn = 0, chosen = false, last = null, timer = 0, pts = [], fading = false, touched = false;
+const mine = [];   // the visitor's butterflies, oldest first
+
+INKS.forEach(([name, h, s, l], i) => {
+  const b = el('button', 'sw'); b.type = 'button'; b.title = name; b.setAttribute('aria-label', name);
+  b.style.background = `hsl(${h} ${s}% ${l}%)`;
+  b.onclick = () => { chosen = true; choose(i); };
+  $('#swatches').append(b);
+});
+function choose(i) { ink = i; [...$('#swatches').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+function sizePad() {
+  const r = pad.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+  ctx.setTransform(d, 0, 0, d, 0, 0); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 9;
+  used.fill(0); pts = [];
+}
+// a and b are points of the viewport
+function stroke(a, b) {
+  const r = pad.getBoundingClientRect(), [, h, s, l] = INKS[ink];
+  ctx.strokeStyle = `hsl(${h} ${s}% ${l}%)`;
+  ctx.beginPath(); ctx.moveTo(a[0] - r.left, a[1] - r.top); ctx.lineTo(b[0] - r.left, b[1] - r.top); ctx.stroke();
+  used[ink] += Math.hypot(b[0] - a[0], b[1] - a[1]) + 2;
+  pts.push([b[0], b[1] + scrollY]);   // in page coordinates: the page may scroll before it hatches
+}
+pad.addEventListener('pointerdown', e => {
+  if (fading) return;
+  if (!touched) { touched = true; stopDemo(); }
+  pad.setPointerCapture(e.pointerId); clearTimeout(timer);
+  last = [e.clientX, e.clientY]; stroke(last, [last[0] + 0.1, last[1]]);
+});
+pad.addEventListener('pointermove', e => { if (!last) return; const p = [e.clientX, e.clientY]; stroke(last, p); last = p; });
+for (const ev of ['pointerup', 'pointercancel']) pad.addEventListener(ev, () => {
+  if (!last) return; last = null;
+  clearTimeout(timer); timer = setTimeout(() => hatchNow(true), 480);   // a short pause, in case there is another stroke to come
+});
+
+function hatchNow(byVisitor) {
+  if (!pts.length) return;
+  const inks = INKS.map(([, h, s, l], i) => [h, s, l, used[i]]).filter(k => k[3] > 0);
+  const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length - scrollY;
+  let found = null;
+  try { found = findButterfly(inks); } catch (e) { console.warn(e); }
+  fading = true; pad.style.opacity = 0;
+  setTimeout(() => { sizePad(); pad.style.opacity = 1; fading = false; }, 720);
+  if (!chosen) { turn = (turn + 1) % ROUND.length; choose(ROUND[turn]); }
+  if (byVisitor) cue.classList.add('used');
+  if (!found) return;
+  try {   // here the pointer stays a pointer; on the other pages the last one hatched becomes it (page.js: companion)
+    const kept = JSON.parse(localStorage.getItem('hatched') || '[]'); kept.push(found.n); localStorage.setItem('hatched', JSON.stringify(kept.slice(-3)));
+  } catch {}
+  const f = house && house.hatch(found.n, cx, cy);
+  if (!f) return;
+  mine.push(f); if (mine.length > 8) mine.shift().life = 0;   // the oldest flies off
+  const tag = el('div', 'tag'), total = typeof TOTAL === 'number' ? ' / ' + TOTAL.toLocaleString('en-US') : '';
+  tag.innerHTML = `No. ${found.gene.code ?? found.n}${total}<i></i>`;
+  tag.querySelector('i').textContent = found.parents.join(' × ');
+  tags.append(tag); f.tag = tag; f.tagT = 0;
+}
+
+// On arrival the page shows what it does: one stroke draws itself beside the words, and hatches.
+let demo = 0;
+function stopDemo() { if (!demo) return; cancelAnimationFrame(demo); demo = 0; if (pts.length) { clearTimeout(timer); sizePad(); } }
+function runDemo() {
+  if (touched || !house) return;
+  const r = pad.getBoundingClientRect(), phone = PHONE.matches;
+  const cx = r.left + r.width * (phone ? 0.5 : 0.72), cy = r.top + r.height * (phone ? 0.45 : 0.5), w = Math.min(r.width * (phone ? 0.5 : 0.2), 300);
+  const at = t => [cx + (t - 0.5) * w, cy + Math.sin(t * Math.PI * 2) * w * 0.16 - (t - 0.5) * w * 0.12];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stroke(at(0.5), at(0.5)); hatchNow(false); return; }
+  const t0 = performance.now(); let prev = at(0);
+  const step = now => {
+    const t = Math.min(1, (now - t0) / 850), e = 1 - Math.pow(1 - t, 2), p = at(e);
+    stroke(prev, p); prev = p;
+    if (t < 1) demo = requestAnimationFrame(step); else { demo = 0; timer = setTimeout(() => hatchNow(false), 260); }
+  };
+  demo = requestAnimationFrame(step);
+}
+
+if (house) house.onFrame((T, dt) => {
+  for (const f of mine) {
+    if (!f.tag) continue;
+    f.tagT += dt;
+    f.tag.style.transform = `translate(calc(${f.x.toFixed(1)}px - 50%), ${(f.drawY + scrollY + f.scale * 0.95).toFixed(1)}px)`;   // (the tags live in the sheet: page coordinates)
+    if (f.tagT > 6) f.tag.style.opacity = 0;
+    if (f.tagT > 7) { f.tag.remove(); f.tag = null; }
+  }
+});
+choose(0); sizePad();
+setTimeout(runDemo, 650);
+let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; sizePad(); } });

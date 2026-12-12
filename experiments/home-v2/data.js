@@ -1,0 +1,101 @@
+// Content for the home-v2 prototypes. Edit here: all three variations read it.
+// Asset URLs are static strings inside new URL() (see CLAUDE.md: a template string makes Vite bundle the folder).
+
+// DRAFT COPY: the statement is a first draft from the About page and the Media Lab aim. Rewrite freely.
+// The heading on the home page: the first line types itself, one word after another; the second line stays.
+// `after` is your own line from the current home page. (pricharielp.space ends hers with "but always a kid":
+// that is her signature line, so it is not copied here. Write any ending of your own in its place.)
+export const heading = {
+  words: ['builder,', 'designer,', 'creator,', 'operator,'],
+  after: 'I create things to feel alive.',
+  description: '',   // a sentence or two under the heading, in your own words. Empty: nothing is shown
+};
+
+export const statement = {
+  name: 'Amber Shen',
+  line: 'I build interfaces you can touch, draw on and talk to, to study how people create with AI and with each other.',
+  role: 'Creative technologist and media artist',
+};
+
+// The four lead entries, in order. `n` is the butterfly of the edition that stands for the entry.
+export const leads = [
+  {
+    id: 'living-butterfly', n: 1, short: 'Butterfly', slug: 'living-butterfly',
+    // what opens the case study: the piece itself, live, behind a still until it is asked for
+    tryIt: { label: 'Draw to hatch your own', live: '/artwork/living-butterfly/index.html?embed=panel' },
+    title: 'Living Butterfly Sketch',
+    kind: 'Interactive installation', form: 'Generative evolution',
+    line: 'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far. Draw a sketch to hatch your own.',
+    href: './work-inplace.html#living-butterfly',
+    poster: new URL('../../images/living-butterfly/card.jpg', import.meta.url).href,
+    loop: new URL('../../images/living-butterfly/card.mp4', import.meta.url).href,
+    links: [{ label: 'Read', url: './work-inplace.html#living-butterfly' }, { label: 'Hatch one', url: '/artwork/living-butterfly/' }, { label: 'Butterfly house', url: '/artwork/living-butterfly/flight.html' }],
+  },
+  {
+    id: 'bubble-diaries', n: 56, short: 'Bubble', slug: 'bubble-diaries',
+    tryIt: { label: 'Watch it worn and popped', film: new URL('../../images/bubble-diaries/film.mp4', import.meta.url).href, poster: new URL('../../images/bubble-diaries/film.jpg', import.meta.url).href },
+    title: 'Bubble Diaries',
+    kind: 'Customizable wearable', form: 'Tangible journaling',
+    question: 'What if a diary could be kept by touching an object?',
+    line: 'A touch diary worn as a bag charm: pop bubbles over your own photo, and each day of popping becomes a brick in a wall.',
+    href: './work-inplace.html#bubble-diaries',
+    poster: new URL('../../images/bubble-diaries/card.jpg', import.meta.url).href,
+    loop: new URL('../../images/bubble-diaries/card.mp4', import.meta.url).href,
+    links: [{ label: 'Read', url: './work-inplace.html#bubble-diaries' }],
+  },
+  {
+    id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions',
+    title: 'Natural Effects as the New Brush',
+    kind: 'Water, sand, ice', form: 'Materials as interface',
+    question: 'What if natural materials became a language for interaction?',
+    line: 'Voice becomes ripples. Sketches become a story. Touch becomes fractured objects.',
+    href: './work-inplace.html#natural-effects',
+    poster: new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url).href,
+    stills: [
+      new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url).href,
+      new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
+      new URL('../../images/natural-expressions/ice.jpg', import.meta.url).href,
+    ],
+    parts: [
+      { label: 'Water', url: 'https://water-whisper-room.vercel.app/' },
+      { label: 'Sand', url: 'https://naturaleffects.vercel.app/?mode=sand' },
+      { label: 'Ice', url: 'https://naturaleffects.vercel.app/?mode=ice' },
+    ],
+    links: [{ label: 'Read', url: './work-inplace.html#natural-effects' }],
+  },
+  {
+    // DRAFT: this entry has no page of its own yet. Title and line are placeholders for the industry work with AI models.
+    id: 'ai-models', n: 114, short: 'AI models',
+    title: 'Designing with AI models',
+    kind: 'Industry work', form: 'Voice, language, multimodal',
+    question: 'What if a dictionary could speak, and listen?',
+    line: 'Products and demos built on voice, language and multimodal models: a model as a learning partner, a social map for working together, and launch work for Fish Audio and TRAE.',
+    href: './work-inplace.html#ai-models',
+    poster: new URL('../../images/sound-dictionaries/frontpage.jpg', import.meta.url).href,
+    parts: [
+      { label: 'Sound Dictionaries', url: '/#work/sound-dictionaries' },
+      { label: 'DeskMate', url: '/#work/deskmate' },
+      { label: 'Fish Audio', url: '/#film' },
+      { label: 'TRAE', url: '/#work/trae' },
+    ],
+    links: [{ label: 'Read', url: './work-inplace.html#ai-models' }],
+  },
+];
+
+// Everything else, as a compact index under the leads.
+export const more = [
+  { title: 'Soft Matter', note: 'Typefaces designed from everyday objects', url: '/work/soft-matter/' },
+  { title: 'Sketchbook', note: 'Visual experiments, typography, and ways of seeing', url: './sketchbook.html' },
+  { title: 'Video', note: 'Tutorials and commercial films', url: './video.html' },
+  { title: 'About', note: 'Experience, research, education', url: './about.html' },
+];
+
+export const socials = [
+  ['X', 'https://x.com/whosamberella'], ['Instagram', 'https://instagram.com/whosamberella'],
+  ['YouTube', 'https://www.youtube.com/@whosamberella'], ['GitHub', 'https://github.com/ambershen'],
+];
+
+// Colours a visitor may draw with, each one a real wing's: [name, h, s, l]. The same list as the hatch page.
+export const INKS = [['morpho blue', 203, 92, 56], ['holly blue', 224, 62, 74], ['emperor violet', 268, 58, 46], ['emerald', 152, 68, 44],
+  ['brimstone yellow', 58, 90, 62], ['sulphur', 42, 95, 55], ['copper orange', 22, 90, 52], ['admiral red', 5, 84, 48],
+  ['chalk white', 45, 22, 92], ['fritillary tan', 32, 62, 62], ['tortoiseshell brown', 24, 55, 30], ['velvet black', 250, 14, 12]];

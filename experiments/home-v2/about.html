@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-butterfly-home>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>About — Amber Shen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./base.css">
+  <!-- paper is the default on these pages; the toggle still switches, and the choice is kept -->
+  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"light")==="light")r.dataset.theme="light"})();</script>
+  <script src="/artwork/living-butterfly/species-data.js"></script>
+  <script src="/artwork/living-butterfly/sketch.js"></script>
+  <style>
+    /* About: the person first, then the record. A portrait that stays beside the text; each job opens to what was done there. */
+    .about { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: start; }
+    .who { position: sticky; top: 96px; }
+    .who img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #111; }
+    .who .mono { margin: 16px 0 6px; color: var(--muted); }
+    .who h1 { margin: 0 0 14px; font: 300 34px/1.05 var(--serif); letter-spacing: -.012em; }
+    .who ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .who ul a, .who ul button { padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; cursor: pointer; font: 450 13px/1.4 var(--ui); text-decoration: none; }
+    .who ul a:hover, .who ul button:hover { border-color: var(--accent); color: var(--accent); }
+    .story { max-width: 760px; }
+    .lead { margin: 0 0 22px; font: 300 clamp(26px, 2.7vw, 40px)/1.18 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+    .bio { margin: 0 0 18px; font: 400 18px/1.65 var(--long); }
+    .slot { margin: 26px 0 0; padding: 18px 20px; border: 1px dashed var(--muted); }
+    .slot b { display: block; margin-bottom: 6px; font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .slot p { margin: 0; color: var(--muted); font-size: 14px; }
+    .rec { margin-top: clamp(40px, 6vw, 72px); }
+    .rec > h2 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font: 400 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .rec details, .rec .line-row { border-bottom: 1px solid var(--line); }
+    .rec summary, .rec .line-row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 15px 0; list-style: none; }
+    .rec summary { cursor: pointer; }
+    .rec summary::-webkit-details-marker { display: none; }
+    .rec .when { color: var(--muted); font: 400 11px/1.6 var(--mono); letter-spacing: .06em; }
+    .rec .what b { font: 400 22px/1.2 var(--serif); letter-spacing: -.005em; }
+    .rec .what span { margin-left: 10px; color: var(--muted); font-size: 13px; }
+    .rec .what a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .rec .what a:hover { color: var(--accent); border-color: var(--accent); }
+    .rec summary i { font: 300 20px/1 var(--ui); font-style: normal; color: var(--muted); transition: rotate .3s; }
+    .rec details[open] summary i { rotate: 45deg; }
+    .rec summary:hover .what b { color: var(--accent); }
+    .rec details p { margin: 0 0 20px; padding-left: calc(9.5em + 16px); max-width: 46em; color: var(--muted); }
+    :root:not([data-theme=light]) .rec details p { color: #cfc5bd; }
+    @media (max-width: 860px) {
+      .about { grid-template-columns: 1fr; }
+      .who { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 0 18px; align-items: end; }
+      .who img { grid-row: span 3; }
+      .rec summary, .rec .line-row { grid-template-columns: 1fr auto; gap: 2px 12px; }
+      .rec .when { grid-column: 1 / -1; }
+      .rec details p { padding-left: 0; }
+      .rec .what span { display: block; margin: 2px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page about-page"></main>
+  <script type="module" src="./about.js"></script>
+</body>
+</html>
