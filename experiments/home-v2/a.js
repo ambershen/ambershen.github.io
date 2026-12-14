@@ -1,6 +1,6 @@
 // Home · Draw to hatch. A sheet of paper that answers a touch: any stroke (or a tap) in a wing's colour hatches
 // a butterfly of the edition that wears it (sketch.js: findButterfly), and it flies off and paints.
-// Nothing has to be chosen or explained: on arrival one stroke draws itself and hatches, and the colour changes
+// Nothing has to be chosen or explained: on arrival three strokes draw themselves and hatch, and the colour changes
 // by itself after each butterfly. The swatches are there for anyone who wants a particular one.
 import { bar, workSection, indexSection, wall, heading, leads, $, el, PHONE } from './page.js';
 import { INKS } from './data.js';
@@ -58,8 +58,8 @@ function stroke(a, b) {
   pts.push([b[0], b[1] + scrollY]);   // in page coordinates: the page may scroll before it hatches
 }
 pad.addEventListener('pointerdown', e => {
+  if (!touched) { touched = true; stopDemo(); }   // first, so a touch while the sheet clears still stops the demo
   if (fading) return;
-  if (!touched) { touched = true; stopDemo(); }
   pad.setPointerCapture(e.pointerId); clearTimeout(timer);
   last = [e.clientX, e.clientY]; stroke(last, [last[0] + 0.1, last[1]]);
 });
@@ -89,23 +89,32 @@ function hatchNow(byVisitor) {
   const tag = el('div', 'tag'), total = typeof TOTAL === 'number' ? ' / ' + TOTAL.toLocaleString('en-US') : '';
   tag.innerHTML = `No. ${found.gene.code ?? found.n}${total}<i></i>`;
   tag.querySelector('i').textContent = found.parents.join(' × ');
+  for (const o of mine) if (o !== f && o.tag) o.tagT = Math.max(o.tagT, 6);   // only the newest is labelled: the older labels fade, so they never pile up
   tags.append(tag); f.tag = tag; f.tagT = 0;
 }
 
-// On arrival the page shows what it does: one stroke draws itself beside the words, and hatches.
-let demo = 0;
-function stopDemo() { if (!demo) return; cancelAnimationFrame(demo); demo = 0; if (pts.length) { clearTimeout(timer); sizePad(); } }
-function runDemo() {
-  if (touched || !house) return;
-  const r = pad.getBoundingClientRect(), phone = PHONE.matches;
-  const cx = r.left + r.width * (phone ? 0.5 : 0.72), cy = r.top + r.height * (phone ? 0.45 : 0.5), w = Math.min(r.width * (phone ? 0.5 : 0.2), 300);
-  const at = t => [cx + (t - 0.5) * w, cy + Math.sin(t * Math.PI * 2) * w * 0.16 - (t - 0.5) * w * 0.12];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stroke(at(0.5), at(0.5)); hatchNow(false); return; }
+// On arrival the page shows what it does: three strokes draw themselves beside the words, one after another,
+// each in the next colour, and each hatches, so two or three butterflies are already flying when the visitor
+// starts. A touch on the sheet stops the rest; the ones already out keep flying.
+const DEMO = [[0.72, 0.5, 1], [0.62, 0.3, -1], [0.82, 0.7, 1]];   // where each stroke is drawn (x, y of the sheet), and which way its wave turns
+let demo = 0, demoing = false, next = 0;
+function stopDemo() {
+  clearTimeout(next); if (demo) cancelAnimationFrame(demo); demo = 0;
+  if (demoing) { demoing = false; clearTimeout(timer); if (pts.length && !fading) sizePad(); }   // a stroke still drawing itself (or waiting to hatch) is wiped
+}
+function runDemo(k = 0) {
+  if (touched || !house || k >= DEMO.length) { demoing = false; return; }
+  demoing = true;
+  const r = pad.getBoundingClientRect(), phone = PHONE.matches, [fx, fy, turnWave] = DEMO[k];
+  const cx = r.left + r.width * (phone ? 0.5 : fx), cy = r.top + r.height * (phone ? 0.25 + fy * 0.4 : fy), w = Math.min(r.width * (phone ? 0.5 : 0.16), 260);
+  const at = t => [cx + (t - 0.5) * w, cy + turnWave * Math.sin(t * Math.PI * 2) * w * 0.16 - (t - 0.5) * w * 0.12];
+  const after = () => { hatchNow(false); next = setTimeout(() => runDemo(k + 1), 1100); };   // the sheet clears (720ms), then the next stroke
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stroke(at(0.5), at(0.5)); after(); return; }
   const t0 = performance.now(); let prev = at(0);
   const step = now => {
     const t = Math.min(1, (now - t0) / 850), e = 1 - Math.pow(1 - t, 2), p = at(e);
     stroke(prev, p); prev = p;
-    if (t < 1) demo = requestAnimationFrame(step); else { demo = 0; timer = setTimeout(() => hatchNow(false), 260); }
+    if (t < 1) demo = requestAnimationFrame(step); else { demo = 0; timer = setTimeout(after, 260); }
   };
   demo = requestAnimationFrame(step);
 }

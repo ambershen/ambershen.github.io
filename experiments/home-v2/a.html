@@ -40,7 +40,7 @@
     .cue p { margin: 0; color: var(--muted); transition: opacity .6s; }
     .cue.used p { opacity: 0; }
     #swatches { display: flex; gap: 7px; pointer-events: auto; }
-    .sw { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; outline: 1px solid transparent; outline-offset: 3px; transition: transform .2s; }
+    .sw { width: 16px; height: 16px; padding: 0; border-radius: 0; border: 1px solid var(--line); cursor: pointer; outline: 1px solid transparent; outline-offset: 3px; transition: transform .2s; }
     .sw:hover { transform: scale(1.25); }
     .sw[aria-pressed=true] { outline-color: var(--text); }
     #tags { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }   /* in the sheet, so it scrolls away with it */

@@ -1,8 +1,9 @@
 // Work, two ways of opening a piece (the page says which with data-open on <main>):
 //   "page"  — a piece is a page of its own (case.html?p=<id>); its picture grows from the row into the page's stage
 //   "place" — a piece opens where it stands in the list, and closes back into it; the address keeps #<id>
-import { bar, companion, indexSection, leads, $, el, esc, ext } from './page.js';
+import { bar, companion, indexSection, leads, others as rest, pieces, $, el, esc, ext } from './page.js';
 import { caseView, leadOf } from './case-view.js';
+import { flashCover, loopCover } from './covers.js';
 
 bar('work');
 const main = $('main'), inPlace = main.dataset.open === 'place';
@@ -29,12 +30,32 @@ leads.forEach((p, i) => {
   if (v) { row.addEventListener('pointerenter', () => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); row.addEventListener('pointerleave', () => v.pause()); }
   rows.append(row);
 });
+// ---- the rest of the work: smaller, three to a row, under its own heading. Each opens in place like a lead.
+{
+  const head = el('header', 'tiles-head', '<h2>More work</h2>'); head.id = 'more';
+  const grid = el('div', 'tiles');
+  rest.forEach(p => {
+    const row = el('article', 'row tile'); row.id = 'row-' + p.id; byId[p.id] = row;
+    row.innerHTML = `<a class="media" href="${href(p)}" tabindex="-1" aria-hidden="true"><img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}" poster="${p.poster}"></video>` : ''}</a>
+      <div class="txt">
+        <p class="lab">${[p.kind, p.form].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</p>
+        <h3><a href="${href(p)}">${esc(p.title)}</a></h3>
+        <p class="line">${esc(p.line)}</p>
+        <p class="links"><a href="${href(p)}">Open</a>${p.links.filter(l => l.label !== 'Read').map(l => `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('')}</p>
+      </div><div class="slot"></div>`;
+    if (p.cover) $('.media', row).replaceChildren(p.cover.flash ? flashCover(p.cover.flash) : loopCover(p.cover.loop, p.poster));
+    const v = !p.cover && $('video', row);   // a film that plays while the tile is pointed at
+    if (v) { row.addEventListener('pointerenter', () => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }); row.addEventListener('pointerleave', () => v.pause()); }
+    grid.append(row);
+  });
+  rows.append(head, grid);
+}
 indexSection(main);
 
 if (inPlace) {
   // While a piece is open the others wait in a column beside it (a strip above it on a phone), each a picture and a
   // name: one click goes from piece to piece without going back to the list.
-  others.innerHTML = '<button type="button" class="all mono">← All work</button>' + leads.map((p, i) =>
+  others.innerHTML = '<button type="button" class="all mono">← All work</button>' + pieces.map((p, i) =>
     `<a href="#${p.id}" data-id="${p.id}"><span class="pic"><img src="${p.stills ? p.stills[0] : p.poster}" alt=""></span><span class="mono">${String(i + 1).padStart(2, '0')}</span><b>${esc(p.title)}</b></a>`).join('');
   let open = null;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, split = $('.split'), headEl = $('.page-head');
@@ -71,3 +92,5 @@ if (inPlace) {
   addEventListener('hashchange', () => { const id = location.hash.slice(1); id ? show(id, null, true) : close(true); });
   if (location.hash) show(location.hash.slice(1), null, true);
 }
+// #more: the pictures above it load after the jump and push it down, so it is found again once they have
+if (location.hash === '#more') addEventListener('load', () => $('#more')?.scrollIntoView({ block: 'start' }), { once: true });

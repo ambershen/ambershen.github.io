@@ -39,6 +39,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        work: resolve(__dirname, 'work/index.html'),
+        sketchbook: resolve(__dirname, 'sketchbook/index.html'),
+        video: resolve(__dirname, 'video/index.html'),
+        about: resolve(__dirname, 'about/index.html'),
         flower: resolve(__dirname, 'flower/index.html'),
         os: resolve(__dirname, 'os/index.html'),
         ...caseStudies,

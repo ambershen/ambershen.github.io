@@ -491,14 +491,29 @@ export function createHouse(opts = {}) {
       return false;
     }
     if (f.mode === 'follow') {   // home-v2: it IS the point (the pointer): exactly there, every frame, with no easing. It stays upright and does not turn: a pointer, not a flight
-      const dx = ax - f.x, dy = ay - f.y, sp = Math.hypot(dx, dy) / Math.max(dt, 1e-3);
-      f.x = ax; f.y = ay; f.drawY = ay; f.vx = dx / Math.max(dt, 1e-3); f.vy = dy / Math.max(dt, 1e-3);
+      // Coming off a word it does not jump back to the point: it glides there, quickly at first and then catching up
+      // fully within about a fifth of a second, after which it is exact again.
+      if (f.was !== 'follow') { f.catch = f.was === 'land' ? 0 : 1; f.was = 'follow'; }
+      f.catch = Math.min(1, f.catch + dt * 5);
+      const k = f.catch >= 1 ? 1 : 1 - Math.exp(-dt * (16 + 70 * f.catch * f.catch));
+      const tx = f.x + (ax - f.x) * k, ty = f.y + (ay - f.y) * k;
+      const dx = tx - f.x, dy = ty - f.y, sp = Math.hypot(dx, dy) / Math.max(dt, 1e-3);
+      f.x = tx; f.y = ty; f.drawY = ty; f.vx = dx / Math.max(dt, 1e-3); f.vy = dy / Math.max(dt, 1e-3);
       f.carry = (f.carry || 0) + (Math.min(1, sp / (700 * U)) - (f.carry || 0)) * Math.min(1, dt * 6);   // how fast it is being carried, smoothed
       f.heading += ang(-Math.PI / 2 - f.heading) * Math.min(1, dt * 12);
-      f.phase += 6.2832 * (0.28 + 1.1 * f.carry) * dt;                                                    // a slow beat at rest, a little quicker when carried
-      f.fold = Math.cos(0.15 + 0.8 * (0.5 - 0.5 * Math.cos(f.phase)) * (0.5 + 0.5 * f.carry));
+      f.fold = Math.cos(0.15);                                                                             // the wings held open and still: a pointer does not flap
       f.speedMul = 1;
       f.paintNow = sp > 160 * U;
+      return true;
+    }
+    if (f.mode === 'land') {   // home-v2: the pointer comes to rest on a word, as on a twig: a quick hop there, then still, upright, wings open
+      f.was = 'land';
+      const d = Math.hypot(ax - f.x, ay - f.y), k = 1 - Math.exp(-dt * 13);   // an eased glide onto the word (the same at any frame rate), and along it as the mouse moves
+      f.x += (ax - f.x) * k; f.y += (ay - f.y) * k; f.drawY = f.y; f.vx = f.vy = 0;
+      if (d > 4 * U) f.settle = 0; else f.settle = Math.min(1, (f.settle || 0) + dt * 2.2);
+      f.heading += ang(-Math.PI / 2 - f.heading) * Math.min(1, dt * 12);
+      f.fold = Math.cos(0.15);                                                                             // still, wings open, as when it is the pointer
+      f.speedMul = 1; f.paintNow = false; f.carry = 0;
       return true;
     }
     if (f.mode === 'hover') {

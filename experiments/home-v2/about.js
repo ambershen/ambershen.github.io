@@ -21,7 +21,8 @@ const SLOTS = [
   ['How I got here', 'The path in your own words: engineering, product, storytelling, and what turned you toward art and technology.'],
   ['Outside of work', 'Whatever personal detail you want a reader to know.'],
 ];
-for (const [t, p] of SLOTS) { const s = el('div', 'slot'); s.innerHTML = '<b></b><p></p>'; $('b', s).textContent = 'To write · ' + t; $('p', s).textContent = p; $('.slots').append(s); }
+// the prompts show in npm run dev only; the live site leaves them out
+if (import.meta.env.DEV) for (const [t, p] of SLOTS) { const s = el('div', 'slot'); s.innerHTML = '<b></b><p></p>'; $('b', s).textContent = 'To write · ' + t; $('p', s).textContent = p; $('.slots').append(s); }
 
 const record = $('.record');
 for (const sec of about.sections.filter(s => !s.hidden && s.entries.length)) {

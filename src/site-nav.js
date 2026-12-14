@@ -4,10 +4,10 @@ import {themeToggle} from './theme.js';
 
 // Header nav for standalone pages (case studies). Mirrors the nav in /index.html.
 export const navItems = [
-  {page: 'products', label: 'Work', href: '/#work'},
-  {page: 'art', label: 'Sketchbook', href: '/#sketchbook'},
-  {page: 'video', label: 'Video', href: '/#video'},
-  {page: 'about', label: 'About', href: '/#about'},
+  {page: 'products', label: 'Work', href: '/work/'},
+  {page: 'art', label: 'Sketchbook', href: '/sketchbook/'},
+  {page: 'video', label: 'Video', href: '/video/'},
+  {page: 'about', label: 'About', href: '/about/'},
   {page: 'contact', label: 'Contact', href: '#contact'},
 ];
 
