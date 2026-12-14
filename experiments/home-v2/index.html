@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Home page variations — Amber Shen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./base.css">
+  <script>try{if((localStorage.getItem("theme")||"light")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+  <style>
+    body { padding: clamp(40px, 8vw, 110px) var(--pad); }
+    h1 { margin: 0 0 12px; font: 300 clamp(34px, 4vw, 58px)/1.05 var(--serif); letter-spacing: -.015em; }
+    .sub { margin: 0 0 48px; max-width: 46em; color: var(--muted); }
+    ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    li a { display: grid; grid-template-columns: 3em minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    li i { font: 500 12px/1 var(--mono); font-style: normal; color: var(--accent); }
+    li b { font: 300 clamp(26px, 2.6vw, 38px)/1.1 var(--serif); }
+    li span { color: var(--muted); max-width: 40em; }
+    li a:hover b { color: var(--accent); }
+    @media (max-width: 760px) { li a { grid-template-columns: 1fr; gap: 8px; } }
+  </style>
+</head>
+<body>
+  <h1>The redesign, page by page</h1>
+  <p class="sub">One sheet of paper, one top bar, and one butterfly that comes with you: hatch it on the home page and it lands on whatever you point at on the others. Content comes from the site's own data files.</p>
+  <ol>
+    <li><a href="./a.html"><i>01</i><b>Home</b><span>Who you are, the four lead entries, and a sheet that hatches a butterfly from any stroke or tap. A stroke draws itself on arrival, so the idea lands in two seconds.</span></a></li>
+    <li><a href="./sketchbook.html"><i>02</i><b>Sketchbook</b><span>Every experimental piece on one sheet at its own shape, filtered by kind. A piece opens large with its note; arrows go through the rest.</span></a></li>
+    <li><a href="./video.html"><i>03</i><b>Video</b><span>One screen, and under it two reels: tutorials and films. Choose one and it plays on the screen.</span></a></li>
+    <li><a href="./about.html"><i>04</i><b>About</b><span>Portrait, introduction and bio, places for the personal writing, then the record: each job opens to what was done there.</span></a></li>
+    <li><a href="./work.html"><i>05</i><b>Earlier: Work as pages</b><span>Variation 1, kept for reference. A piece is a page of its own; its picture grows from the row into the page. Arrow keys walk through the pieces.</span></a></li>
+    <li><a href="./work-inplace.html"><i>06</i><b>Work</b><span>The chosen one. A piece opens in place; the other pieces wait in a column beside it, one click away.</span></a></li>
+    <li><a href="./b.html"><i>—</i><b>Earlier: Specimen plate</b><span>Home variation B, kept for reference.</span></a></li>
+    <li><a href="./c.html"><i>—</i><b>Earlier: Index</b><span>Home variation C, kept for reference.</span></a></li>
+  </ol>
+</body>
+</html>

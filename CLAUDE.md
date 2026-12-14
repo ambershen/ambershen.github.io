@@ -14,8 +14,13 @@ npm run build    # production build to dist/
 ## Structure
 
 ```
-index.html                       # Home: a wall of butterflies and one line. Four butterflies are guides (Work, Sketchbook, Video, About); a section opens over the wall in a panel
-experiments/butterfly-home/      # Home page logic: home.js, home.css, shared.css, house.js (the wall), common.js. The other .html files are the prototypes A–H it came from
+index.html                       # Home (the redesign): a typed heading, the four lead pieces, and a sheet that hatches a butterfly from any stroke. Old links (/#work, /#work/<id>, /#video …) are forwarded by a script in its <head>
+work/index.html                  # Work: the four leads as rows, then More work; a piece opens in place (/work/#<id>) with the others in a column beside it
+sketchbook/index.html            # Sketchbook: an endless drifting sheet of every experimental piece; drag, zoom, or use a hand before the camera
+video/index.html                 # Video: Tutorials and Films on a curved reel (/video/#films opens Films); plays in a dark room
+about/index.html                 # About: portrait, intro, bio, and the record (each job opens)
+experiments/home-v2/             # Logic for the five pages above: page.js (top bar, the butterfly pointer), data.js (heading, leads ← edit content here), base.css, and a.js / work.js / sketchbook.js / video.js / about.js. The remaining .html files are the prototypes (index.html lists them); "To write" prompts show in npm run dev only
+experiments/butterfly-home/      # The previous home page (the wall of butterflies), still served at /butterfly-home/. house.js there is the wall's original
 flower/index.html                # The sections, shown in the home page's panel (a frame): #work #sketchbook (#gallery alias) #video (Tutorials, then Commercial; #tutorials and #teaching open it, #film opens it at Commercial) #writing #about. On its own at /flower/ it is the earlier flower home page
 experiments/petal-study/         # Flower page logic: study.js (flower), collections.js (sections), style.css
 notes/                           # Copy kept for later (the flower home page's introduction)

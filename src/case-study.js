@@ -19,7 +19,7 @@ const embedded = new URLSearchParams(location.search).has('embed');
 // Work in progress shows only in `npm run dev`: the live site skips drafts,
 // empty sections and "coming soon" placeholders.
 const editing = import.meta.env.DEV;
-if (study?.status === 'draft' && !editing) location.replace('/#work');
+if (study?.status === 'draft' && !editing) location.replace('/work/');
 if (embedded) document.documentElement.classList.add('cs-embedded'); else document.body.prepend(renderNav('products'));
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -217,7 +217,7 @@ function block(b) {
 }
 
 if (!study) {
-  main.append(el('h1', 'cs-title', 'Case study not found'), Object.assign(el('a', 'cs-back', 'All work'), {href: '/#work'}));
+  main.append(el('h1', 'cs-title', 'Case study not found'), Object.assign(el('a', 'cs-back', 'All work'), {href: '/work/'}));
 } else {
   document.title = `${study.title} — Amber Shen`;
   const hero = el('section', 'cs-hero');
@@ -318,11 +318,11 @@ if (!study) {
   const order = projects.filter((p, i, all) => all.findIndex(q => q.id === p.id) === i);
   const here = order.findIndex(p => p.page === `/work/${study.slug}/`);
   const next = here >= 0 ? order[(here + 1) % order.length] : null;
-  const back = el('a', 'cs-back', 'All work'); back.href = '/#work';
+  const back = el('a', 'cs-back', 'All work'); back.href = '/work/';
   if (embedded) back.onclick = e => { e.preventDefault(); parent.postMessage({type: 'case-close'}, location.origin); };
   const nav = el('div', 'cs-pager'); nav.append(back);
   if (next) {
-    const nxt = el('a', 'cs-next'); nxt.href = next.page || `/#work/${next.id}`;
+    const nxt = el('a', 'cs-next'); nxt.href = next.page || `/work/#${next.id}`;
     nxt.append(el('span', '', 'Next work'), el('strong', '', `${next.title}`));
     if (embedded) nxt.onclick = e => { e.preventDefault(); parent.postMessage({type: 'case-open', id: next.id}, location.origin); };
     nav.append(nxt);

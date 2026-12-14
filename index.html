@@ -1,48 +1,93 @@
 <!doctype html>
 <html lang="en" data-butterfly-home>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Amber Shen — Creative Technologist</title>
-  <meta name="description" content="I create things to feel alive." />
-  <meta property="og:title" content="Amber Shen — Creative Technologist" />
-  <meta property="og:description" content="I create things to feel alive." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://ambershen.world/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Amber Shen: a peony on black" />
-  <meta name="twitter:image" content="https://ambershen.world/og.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@whosamberella" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=butterfly-white" />
-  <!-- Inside a frame (the section panel, Amber OS) a link to "/" means the sections page, not a second wall of butterflies. -->
+  <meta name="description" content="I create things to feel alive.">
+  <meta property="og:title" content="Amber Shen — Creative Technologist">
+  <meta property="og:description" content="I create things to feel alive.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ambershen.world/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Amber Shen: a peony on black">
+  <meta name="twitter:image" content="https://ambershen.world/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@whosamberella">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <!-- Inside a frame (Amber OS) a link to "/" means the sections page, not a second home page. -->
   <script>if(top!==self)location.replace("/flower/"+location.search+location.hash)</script>
-  <noscript><meta http-equiv="refresh" content="0;url=/flower/" /></noscript>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./experiments/butterfly-home/shared.css" />
-  <link rel="stylesheet" href="./experiments/butterfly-home/home.css" />
-  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement;try{var t=q.get("theme");if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme");if(t==="light")r.dataset.theme="light"}catch(e){}})();</script>
+  <!-- Links from before the redesign (/#work, /#work/<id>, /#video …) go to the page that now holds them. -->
+  <script>(function(){var h=location.hash.slice(1),q=location.search,m=h.match(/^work\/([^/]+)/),u=null;
+    if(m)u="/work/#"+m[1];
+    else u={work:"/work/",sketchbook:"/sketchbook/",gallery:"/sketchbook/",video:"/video/",tutorials:"/video/",teaching:"/video/",film:"/video/#films",about:"/about/",writing:"/flower/#writing"}[h];
+    if(u)location.replace(u.indexOf("#")<0?u+q:u.replace("#",q+"#"));})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/experiments/home-v2/base.css">
+  <!-- paper is the default on these pages; the toggle still switches, and the choice is kept -->
+  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"light")==="light")r.dataset.theme="light"})();</script>
   <script src="/artwork/living-butterfly/species-data.js"></script>
   <script src="/artwork/living-butterfly/sketch.js"></script>
+  <style>
+    /* Home · Draw to hatch. The first screen is a sheet of paper: who, what, and a page that answers a touch.
+       In the first two seconds a stroke draws itself and hatches a butterfly, so nobody has to be told how. */
+    .hero.a { display: flex; flex-direction: column; justify-content: center; padding: 96px var(--pad) 96px; }
+    #pad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: crosshair; touch-action: none; transition: opacity .7s ease; }
+    .hero.a .copy { position: relative; z-index: 3; width: min(52%, 720px); pointer-events: none; }
+    .hero.a .copy a { pointer-events: auto; }
+    .typed { margin: 0; font: 300 clamp(28px, 3.3vw, 48px)/1.08 var(--serif); letter-spacing: -.015em; }
+    .typed .line, .typed .after { display: block; }
+    .typed .line { min-height: 1.08em; font-style: italic; color: var(--accent); white-space: nowrap; }
+    .typed .caret { display: inline-block; width: 2px; height: .78em; margin-left: 4px; background: var(--accent); translate: 0 .06em; animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .typed .caret { display: none; } }
+    .describe { margin: 18px 0 0; max-width: 34em; font: 400 15px/1.6 var(--ui); color: var(--muted); }   /* your own description: heading.description in data.js; nothing shows while it is empty */
+    .describe:empty { display: none; }
+    .jump { list-style: none; margin: clamp(28px, 5vh, 52px) 0 0; padding: 0; }
+    .jump .mono { display: block; margin-bottom: 10px; color: var(--muted); }
+    .jump a { display: flex; align-items: baseline; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; }
+    .jump li:last-child a { border-bottom: 1px solid var(--line); }
+    .jump i { font: 500 11px/1 var(--mono); font-style: normal; color: var(--accent); }
+    .jump b { font: 400 clamp(20px, 1.7vw, 25px)/1.15 var(--serif); letter-spacing: -.005em; transition: translate .3s, color .25s; }
+    .jump a:hover b { color: var(--accent); translate: 6px 0; }
+    .cue { position: absolute; z-index: 3; right: var(--pad); bottom: 40px; display: flex; align-items: center; gap: 18px; pointer-events: none; }
+    .cue p { margin: 0; color: var(--muted); transition: opacity .6s; }
+    .cue.used p { opacity: 0; }
+    #swatches { display: flex; gap: 7px; pointer-events: auto; }
+    .sw { width: 16px; height: 16px; padding: 0; border-radius: 0; border: 1px solid var(--line); cursor: pointer; outline: 1px solid transparent; outline-offset: 3px; transition: transform .2s; }
+    .sw:hover { transform: scale(1.25); }
+    .sw[aria-pressed=true] { outline-color: var(--text); }
+    #tags { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }   /* in the sheet, so it scrolls away with it */
+    .tag { position: absolute; left: 0; top: 0; white-space: nowrap; font: 400 10.5px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text); text-align: center; transition: opacity .8s; }
+    .tag i { display: block; font-style: normal; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero.a { justify-content: flex-start; padding: 84px var(--pad) 0; }
+      .hero.a .copy { width: 100%; }
+      .jump { margin-top: 22px; }
+      .jump a { padding: 9px 0; }
+      #pad { top: auto; bottom: 0; height: 36%; border-top: 1px dashed var(--line); }
+      .cue { left: var(--pad); bottom: 18px; justify-content: space-between; }
+      #swatches { gap: 5px; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="wall" aria-hidden="true"></canvas>
-  <header class="bar">
-    <a class="name" href="/">Amber Shen</a>
-    <nav aria-label="Sections"><a class="kbd" href="/#work" data-key="work">Work</a><a class="kbd" href="/#sketchbook" data-key="sketchbook">Sketchbook</a><a class="kbd" href="/#video" data-key="video">Video</a><a href="/#about" data-key="about">About</a><a href="/#contact" data-contact>Contact</a></nav>
-  </header>
-  <section class="intro" aria-label="Introduction">
-    <h1>I create things to feel alive.</h1>
-  </section>
-  <p class="foot">You can find me on <a href="https://x.com/whosamberella" target="_blank" rel="noopener noreferrer">X</a>, <a href="https://instagram.com/whosamberella" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.youtube.com/@whosamberella" target="_blank" rel="noopener noreferrer">YouTube</a>, <a href="https://github.com/ambershen" target="_blank" rel="noopener noreferrer">GitHub</a>, or just browse some of <a href="/#work" data-key="work">my featured work</a>.</p>
-  <div id="marks" aria-hidden="true"></div>
-  <aside class="panel" aria-label="Section" aria-hidden="true">
-    <div class="panel-bar"><button class="strip" type="button"></button><a class="home" href="/">Amber Shen</a><div class="tabs" role="tablist"></div><button class="x" type="button" aria-label="Close">×</button></div>
-  </aside>
-  <script type="module" src="./experiments/butterfly-home/home.js"></script>
-  <script type="module" src="./src/contact.js"></script>
+  <main>
+    <section class="hero a">
+      <canvas id="pad" aria-label="Drawing sheet: draw a stroke to hatch a butterfly"></canvas>
+      <div class="copy">
+        <h1 class="typed"><span class="line" aria-hidden="true"><span class="w"></span><i class="caret"></i></span><span class="after" aria-hidden="true"></span></h1>
+        <p class="describe"></p>
+        <ol class="jump" aria-label="Selected work"></ol>
+      </div>
+      <div class="cue"><p class="mono">Draw anywhere</p><div id="swatches" aria-label="Wing colours"></div></div>
+      <div id="tags"></div>
+    </section>
+  </main>
+  <script type="module" src="/experiments/home-v2/a.js"></script>
 </body>
 </html>

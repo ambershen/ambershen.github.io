@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-butterfly-home>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>B · Specimen plate — Amber Shen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;450;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Newsreader:ital,wght@0,400;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./base.css">
+  <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"dark")==="light")r.dataset.theme="light"})();</script>
+  <script src="/artwork/living-butterfly/species-data.js"></script>
+  <script src="/artwork/living-butterfly/sketch.js"></script>
+  <style>
+    /* B · Specimen plate: four butterflies at rest in four frames, one for each lead entry. */
+    .hero.b { display: flex; flex-direction: column; padding: 96px var(--pad) 64px; gap: clamp(24px, 4vh, 48px); }
+    .plate { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; min-height: 420px; border: 1px solid var(--line); }
+    .frame { position: relative; display: flex; flex-direction: column; padding: 14px 16px 18px; text-decoration: none; border-left: 1px solid var(--line); transition: background .4s; }
+    .frame:first-child { border-left: 0; }
+    .frame .no { display: flex; justify-content: space-between; gap: 10px; font: 400 10.5px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+    .frame .no b { font-weight: 500; color: var(--accent); }
+    .frame .spot { position: relative; flex: 1; min-height: 150px; }
+    .frame .spot svg { position: absolute; inset: 12% 8%; width: 84%; height: 76%; overflow: visible; opacity: .5; transition: opacity .4s; }
+    .frame .spot line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+    .frame .cap b { display: block; font: 300 clamp(22px, 2vw, 30px)/1.1 var(--serif); letter-spacing: -.01em; }
+    .frame .cap em { display: block; margin-top: 8px; font: 400 13px/1.5 var(--ui); color: var(--muted); max-width: 26em; }
+    .frame:hover .cap b, .frame:focus-visible .cap b { color: var(--accent); }
+    .frame:hover .spot svg { opacity: 1; }
+    .frame:hover .spot line { stroke: var(--accent); }
+    @media (max-width: 760px) {
+      .hero.b { padding-top: 84px; }
+      .plate { grid-template-columns: repeat(2, 1fr); }
+      .frame:nth-child(3) { border-left: 0; }
+      .frame:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .frame .cap em { display: none; }
+      .frame .spot { min-height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <main>
+    <section class="hero b">
+      <div class="copy"><p class="role"></p><h1 class="statement"></h1></div>
+      <div class="plate"></div>
+    </section>
+  </main>
+  <script type="module" src="./b.js"></script>
+</body>
+</html>
