@@ -1,6 +1,6 @@
 /* Teaching ring. Colours are tokens so light mode needs no generated copy. */
 .lessons{--ls-ink:#eee8e4;--ls-muted:#a99b8f;--ls-faint:#6f6157;--ls-accent:#4c8dff;--ls-line:#332c27}
-:root[data-theme=light] .lessons{--ls-ink:#2a211c;--ls-muted:#7b6b5f;--ls-faint:#a3948a;--ls-accent:#1f4bff;--ls-line:#e0d5ca}
+:root[data-theme=light] .lessons{--ls-ink:#2a211c;--ls-muted:#787068;--ls-faint:#a3948a;--ls-accent:#1f4bff;--ls-line:#e5e2de}
 .lessons{display:flex;flex-direction:column;gap:28px;margin-top:8px}
 .lesson-ring{position:relative;height:clamp(280px,calc(100svh - 480px),600px);cursor:grab}
 .lesson-ring.is-dragging{cursor:grabbing}

@@ -38,6 +38,7 @@
     #pad { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: crosshair; touch-action: none; transition: opacity .7s ease; }
     .hero.a .copy { position: relative; z-index: 3; width: min(52%, 720px); pointer-events: none; }
     .hero.a .copy a { pointer-events: auto; }
+    .hero.a .jump { pointer-events: auto; cursor: default; }   /* the list of work is for reading and clicking, not drawing: the brush is everywhere else */
     .typed { margin: 0; font: 300 clamp(28px, 3.3vw, 48px)/1.08 var(--serif); letter-spacing: -.015em; }
     .typed .line, .typed .after { display: block; }
     .typed .line { min-height: 1.08em; font-style: italic; color: var(--accent); white-space: nowrap; }
@@ -54,7 +55,7 @@
     .jump b { font: 400 clamp(20px, 1.7vw, 25px)/1.15 var(--serif); letter-spacing: -.005em; transition: translate .3s, color .25s; }
     .jump a:hover b { color: var(--accent); translate: 6px 0; }
     .cue { position: absolute; z-index: 3; right: var(--pad); bottom: 40px; display: flex; align-items: center; gap: 18px; pointer-events: none; }
-    .cue p { margin: 0; color: var(--muted); transition: opacity .6s; }
+    .cue p { margin: 0; color: var(--text); transition: opacity .6s; }
     .cue.used p { opacity: 0; }
     #swatches { display: flex; gap: 7px; pointer-events: auto; }
     .sw { width: 16px; height: 16px; padding: 0; border-radius: 0; border: 1px solid var(--line); cursor: pointer; outline: 1px solid transparent; outline-offset: 3px; transition: transform .2s; }
@@ -84,7 +85,7 @@
         <p class="describe"></p>
         <ol class="jump" aria-label="Selected work"></ol>
       </div>
-      <div class="cue"><p class="mono">Draw anywhere</p><div id="swatches" aria-label="Wing colours"></div></div>
+      <div class="cue"><p class="mono">Draw anywhere to create a butterfly</p><div id="swatches" aria-label="Wing colours"></div></div>
       <div id="tags"></div>
     </section>
   </main>

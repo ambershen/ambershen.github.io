@@ -17,7 +17,11 @@
     /* About: the person first, then the record. A portrait that stays beside the text; each job opens to what was done there. */
     .about { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: clamp(28px, 6vw, 110px); align-items: start; }
     .who { position: sticky; top: 96px; }
+    .who .portrait { position: relative; }
     .who img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #111; }
+    /* the photo, with one of the flower's effects (portrait-fx.js): the canvas lies over the image, which keeps the size and the alt text */
+    .who .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .who .portrait.has-fx img { visibility: hidden; }
     .who h1 { margin: 16px 0 14px; font: 300 34px/1.05 var(--serif); letter-spacing: -.012em; }
     .who ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .who ul a, .who ul button { padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; cursor: pointer; font: 450 13px/1.4 var(--ui); text-decoration: none; }
@@ -43,7 +47,7 @@
     @media (max-width: 860px) {
       .about { grid-template-columns: 1fr; }
       .who { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 0 18px; align-items: end; }
-      .who img { grid-row: span 2; }
+      .who .portrait { grid-row: span 2; }
       .rec summary, .rec .line-row { grid-template-columns: 1fr auto; gap: 2px 12px; }
       .rec .when { grid-column: 1 / -1; }
       .rec details p { padding-left: 0; }

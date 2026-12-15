@@ -1,13 +1,16 @@
 import { bar, companion, statement, socials, $, el } from './page.js';
+import { portraitFx } from './portrait-fx.js';
 import { about } from '../../src/data/about.js';
 import portrait from '../../me.jpg';
 
 bar('about');
 const main = $('main');
 main.innerHTML = `<div class="about">
-  <aside class="who"><img alt="Amber Shen"><h1></h1><ul></ul></aside>
+  <aside class="who"><div class="portrait"><img alt="Amber Shen"></div><h1></h1><ul></ul></aside>
   <div class="story"><p class="lead"></p><div class="record"></div></div></div>`;
 $('.who img').src = portrait;
+// the photo, with one of the flower's effects; without it (an old browser, an error) the plain photo stays
+$('.who img').decode().then(() => portraitFx($('.who img'), $('.who .portrait'))).catch(e => console.warn(e));
 $('.who h1').textContent = statement.name;
 $('.who ul').innerHTML = socials.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('');
 $('.lead').textContent = about.intro;

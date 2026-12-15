@@ -11,11 +11,11 @@ const SCOPE = ':root[data-theme=light]';
 const targets = [
   ['experiments/petal-study/style.css', 'experiments/petal-study/light.css', `
 /* Hand-tuned: inverting would turn these dark-on-light pairs light-on-light. */
-${SCOPE} .soft-feature{background:#e8dfd3}
+${SCOPE} .soft-feature{background:#ebe8e3}
 ${SCOPE} .word:hover,${SCOPE} .word.selected{background:#d6e0ff;color:#2a211c;border-color:#d6e0ff}
-${SCOPE} .work-filters button[aria-pressed=true]{background:#2a211c;color:#f4f0e5;border-color:#2a211c}
-${SCOPE} .film-play:hover .film-play-icon{background:#1f4bff;color:#f4f0e5}
-${SCOPE} #work-window .film-reel-nav:hover,${SCOPE} #work-window .newsletter-submit{background:#1f4bff;color:#f4f0e5;border-color:#1f4bff}
+${SCOPE} .work-filters button[aria-pressed=true]{background:#2a211c;color:#f9f8f5;border-color:#2a211c}
+${SCOPE} .film-play:hover .film-play-icon{background:#1f4bff;color:#f9f8f5}
+${SCOPE} #work-window .film-reel-nav:hover,${SCOPE} #work-window .newsletter-submit{background:#1f4bff;color:#f9f8f5;border-color:#1f4bff}
 ${SCOPE} #work-window .newsletter-submit:hover{background:#1639cc;border-color:#1639cc}
 `],
   ['src/case-study.css', 'src/case-study-light.css', ''],
@@ -23,11 +23,11 @@ ${SCOPE} #work-window .newsletter-submit:hover{background:#1639cc;border-color:#
 
 // Core tokens pinned by hand; everything else is derived from them.
 const PINNED = {
-  '#000000': '#f4f0e5', // background: warm paper
+  '#000000': '#f9f8f5', // background: pearl white, a sheet of paper
   '#eee8e4': '#2a211c', // text: brown-black ink
-  '#a99b8f': '#7b6b5f', // muted
+  '#a99b8f': '#787068', // muted
   '#4c8dff': '#1f4bff', // accent: a deeper electric blue for contrast on paper
-  '#332c27': '#e0d5ca', // lines
+  '#332c27': '#e5e2de', // lines
   '#d4c9bf': '#4a3d34', // soft text
 };
 const SHADOW_INK = [43, 29, 20];
@@ -64,9 +64,9 @@ function fromOklch(lch) {
 }
 const hex = rgb => '#' + rgb.map(c => c.toString(16).padStart(2, '0')).join('');
 
-const paper = rgbToOklch(parse('#f4f0e5').rgb)[0], ink = rgbToOklch(parse('#2a211c').rgb)[0];
+const paper = rgbToOklch(parse('#f9f8f5').rgb)[0], ink = rgbToOklch(parse('#2a211c').rgb)[0];
 const darkInk = rgbToOklch(parse('#eee8e4').rgb)[0];
-const paperHue = rgbToOklch(parse('#f4f0e5').rgb)[2];
+const paperHue = rgbToOklch(parse('#f9f8f5').rgb)[2];
 function remap(rgb) {
   const key = hex(rgb);
   if (PINNED[key]) return parse(PINNED[key]).rgb;
@@ -75,7 +75,7 @@ function remap(rgb) {
   const t = Math.min(L / darkInk, 1.04) ** 1.6;
   const L2 = paper - t * (paper - ink);
   // Near-neutral tones take the paper's warm hue instead of reading as cool gray.
-  if (C < .025) return fromOklch([L2, Math.max(C, .012), paperHue]);
+  if (C < .025) return fromOklch([L2, Math.max(C * .5, .004), paperHue]);
   return fromOklch([L2, C * (1 + .4 * t), H]);
 }
 

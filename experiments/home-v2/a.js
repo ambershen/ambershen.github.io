@@ -42,7 +42,19 @@ INKS.forEach(([name, h, s, l], i) => {
   b.onclick = () => { chosen = true; choose(i); };
   $('#swatches').append(b);
 });
-function choose(i) { ink = i; [...$('#swatches').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+function choose(i) { ink = i; [...$('#swatches').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); pad.style.cursor = brush(INKS[i]); }
+// Over the sheet the pointer is a brush, its bristles dipped in the colour that will be drawn, so the page says
+// "draw here" before anyone reads a word. Its tip is the point. A pale edge keeps it clear on paper and on black.
+function brush([, h, s, l]) {
+  const ink = `hsl(${h} ${s}% ${l}%)`, line = 'stroke="#2a211c" stroke-width=".7" stroke-linejoin="round"';
+  const parts = `<rect x="14.3" y="6" width="3.4" height="11.4" rx="1.7" fill="#3b2f27"/>
+    <rect x="13.4" y="16.6" width="5.2" height="3.6" rx=".6" fill="#b9ada2"/>
+    <path d="M13.7 20.2C13.4 23.8 14.5 27.3 16 30c1.5-2.7 2.6-6.2 2.3-9.8z" fill="${ink}"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><g transform="translate(-10 -2) rotate(35 16 30)">
+    <g fill="none" stroke="#fdfcfa" stroke-width="1.7" stroke-linejoin="round">${parts.replace(/fill="[^"]*"/g, '')}</g>
+    <g ${line}>${parts}</g></g></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 6 28, crosshair`;
+}
 function sizePad() {
   const r = pad.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
   pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);

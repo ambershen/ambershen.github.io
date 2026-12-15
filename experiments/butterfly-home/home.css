@@ -3,7 +3,7 @@
 /* On black the quiet text (the line at the foot, About, Contact, the tabs) is white too: the warm grey read as pink. Hover is the accent. */
 .bar nav a:hover, .bar nav a.lit, .tabs button:hover, .panel-bar .strip:hover, .theme-toggle:hover { color: var(--accent); }
 /* Light mode: the wall is paper (house.js paints on it), the same tokens as the rest of the site. */
-:root[data-theme=light] { --bg: #f4f0e5; --text: #2a211c; --muted: #7b6b5f; --accent: #1f4bff; --line: #e0d5ca; --box: #1f4bff; --veil: 244, 240, 229; }
+:root[data-theme=light] { --bg: #f9f8f5; --text: #2a211c; --muted: #787068; --accent: #1f4bff; --line: #e5e2de; --box: #1f4bff; --veil: 249, 248, 245; }
 
 .intro { position: fixed; left: clamp(28px, 7.5vw, 132px); top: 50%; transform: translateY(-50%); z-index: 3; width: min(560px, 40vw); margin: 0; pointer-events: none;
          font: 300 clamp(28px, 2.75vw, 42px)/1.2 var(--serif); letter-spacing: -.01em; }

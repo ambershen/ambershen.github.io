@@ -1,5 +1,6 @@
 // Shared by the home-v2 variations: the top bar, the work rows, the index, the foot, and the wall.
 import { createHouse } from './house.js';
+import { butterflyLook, cursorCss, trail } from './cursor.js';
 import { themeToggle, isLight, onThemeChange } from '../../src/theme.js';
 import { statement, heading, leads, others, pieces, more, socials } from './data.js';
 import '../../src/contact.js';   // the site's own contact dialog: any [data-contact] opens it
@@ -109,81 +110,38 @@ function sinkOnHover() {
 }
 
 // ---- the butterfly is the pointer.
-// Away from the home page, the last butterfly the visitor hatched is the pointer: it is exactly where the mouse
-// is (no easing) and always upright, like an arrow; carried quickly it leaves a fine line that soon fades.
-// Its head is the exact point. Over anything that can be clicked it grows a little, and lands on a word (see perch); it never fades, as it is the only pointer there is. Touch screens have no pointer, so there is none.
+// Away from the home page, the last butterfly the visitor hatched is the pointer (or a monarch, if none was).
+// It is the system's own cursor, a small picture of the butterfly (cursor.js), so it is exactly where the mouse is,
+// with no delay; its head is the point, and over anything to click it is a little bigger. Carried quickly it leaves
+// a fine line that soon fades. In a dialog the ordinary pointer returns (base.css). Touch screens have no pointer.
 const FINE = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
-export function flyCursor(house, canvas) {
-  if (!FINE()) return null;
-  const root = document.documentElement;
-  let px = 0, py = 0, seen = false, fly = null, off = false;
-  const anchor = () => [px, py + (fly ? fly.scale * 0.55 : 0)];   // its head is the point: the butterfly hangs just below, so it does not cover what is pointed at
-  let ghost = false;   // over something to click (a word in the bar, a link) it grows a little (see onFrame below)
-  // Over a word that can be clicked it does not hang below the point: it lands on the word, as on a twig, and sits
-  // on top of the letters, following the mouse along the word. Only words and small controls (as for the sink):
-  // over a picture, a card or a link of two lines it stays the pointer.
-  let perch = null;
-  const perchable = e => { if (e.ownerDocument !== document) return false; const r = e.getBoundingClientRect(); return r.height <= 64 && e.getClientRects().length <= 1 && !e.closest('dialog'); };   // (a word in a framed page is measured in that page: it stays the pointer there)
-  const range = document.createRange();
-  const onWord = () => {
-    if (!perch?.isConnected || !fly) return anchor();
-    range.selectNodeContents(perch);
-    let r = range.getBoundingClientRect(), fs = parseFloat(getComputedStyle(perch).fontSize) || 14;
-    if (!r.width) { r = perch.getBoundingClientRect(); fs = r.height * 0.7; }   // no text (an icon): its top edge
-    const top = r.top + r.height / 2 - fs * 0.36;                                // the top of the capitals: the twig
-    const x = Math.min(r.right - 4, Math.max(r.left + 4, px));
-    return [x, top - fly.scale * 0.56];                                           // the body above it, the tail just touching
-  };
-  const carry = () => { if (fly && seen && !off) house.setMode(fly, perch ? 'land' : 'follow', perch ? onWord : anchor); };
-  const rest = () => { if (fly) house.setMode(fly, 'free'); };
-  const sync = () => { root.classList.toggle('fly', !!fly && seen && !off); if (canvas && !off) canvas.style.opacity = 1; };
-  const move = (x, y, target) => {
-    px = x; py = y;
-    const inDialog = !!target.closest?.('dialog');   // a dialog is above the wall: there the ordinary pointer returns
-    if (!seen || inDialog !== off) { seen = true; off = inDialog; off ? rest() : carry(); sync(); }
-    const t = target.closest?.('a, button, summary') || null;
-    if (!!t !== ghost) { ghost = !!t; sync(); }
-    const p = t && !off && perchable(t) ? t : null;
-    if (p !== perch) { perch = p; carry(); }
-  };
-  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY, e.target); }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { seen = false; rest(); sync(); });
-  house.onFrame((T, dt) => { if (fly) fly.big += ((ghost ? 0.4 : 0.32) - fly.big) * Math.min(1, dt * 10); });   // pointer-sized; a little bigger over something to click
-  return {
-    // this butterfly is the pointer now; the one before it goes back to the wall, and leaves in its own time
-    take(f) {
-      if (fly && fly !== f) { const old = fly; house.setMode(old, 'free'); old.guide = null; old.life = old.t + 20; }
-      fly = f; if (!f.guide) f.guide = { key: 'pointer', orbit: 10 }; f.life = Infinity; f.z = 1;
-      carry(); sync();
-    },
-    hold(v) { off = v; v ? rest() : carry(); sync(); },   // e.g. while a film plays
-    point(x, y) { move(x, y, document.elementFromPoint(x, y) || document.body); },   // something other than the mouse is pointing (a hand before the camera)
-    // A page of this site shown in a frame (a case study's text) has a pointer of its own: hand its moves on, and hide its arrow
-    adopt(frame) {
-      const doc = frame.contentDocument; if (!doc) return;
-      doc.head.append(Object.assign(doc.createElement('style'), { textContent: '*{cursor:none!important}' }));
-      doc.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = frame.getBoundingClientRect(); move(e.clientX + r.left, e.clientY + r.top, e.target); }, { passive: true });
-    },
-  };
-}
-
-// On every page but the first, the wall is laid over the page and blended into it (ink on paper in light mode,
-// light on black in dark), with one butterfly on it: the last one hatched, or a monarch if none was.
 export function companion() {
   if (!FINE() || typeof randomGene !== 'function') return null;
-  let ns = [];
-  try { ns = JSON.parse(localStorage.getItem('hatched') || '[]').filter(Number.isFinite).slice(-1); } catch {}
-  if (!ns.length) ns = [1];
-  const canvas = el('canvas', 'over'); canvas.id = 'wall'; canvas.setAttribute('aria-hidden', 'true'); document.body.append(canvas);
-  let house = null;
-  try { house = createHouse({ canvas, count: 0, cast: 1, light: isLight(), paper: [1, 1, 1], fade: 0.045, glow: 0.25, guides: ns.map(n => ({ key: 'pointer', n, size: 0.32, orbit: 10 })) }); } catch (e) { console.warn(e); }
-  if (!house) { canvas.remove(); return null; }
-  house.bounds = (f, m) => [m, m + 64, house.W - m, house.H - m];
-  house.tone.light = isLight() ? 1 : 0;
-  onThemeChange(() => { house.tone.light = isLight() ? 1 : 0; });
-  canvas.style.transition = 'opacity .25s';
-  const cursor = flyCursor(house, canvas);
-  if (cursor) cursor.take(house.guides[0]);
-  window.HOUSE = house;
-  return { house, adopt: frame => cursor && cursor.adopt(frame), point: (x, y) => cursor && cursor.point(x, y), pause(v) { house.pause(v); if (cursor) cursor.hold(v); canvas.style.opacity = v ? 0 : 1; } };   // paused: out of the way of what is playing
+  let n = 1;
+  try { const ns = JSON.parse(localStorage.getItem('hatched') || '[]').filter(Number.isFinite); if (ns.length) n = ns[ns.length - 1]; } catch {}
+  let look;
+  try { look = butterflyLook(n); } catch (e) { console.warn(e); return null; }
+  const css = cursorCss(look);
+  document.head.append(el('style', null, css));
+  document.documentElement.classList.add('fly');
+  const line = trail(look);
+  let paused = false;
+  // every point the mouse went through, not only one a frame, so a quick stroke is a smooth line
+  const follow = (e, dx = 0, dy = 0) => {
+    if (e.pointerType === 'touch' || paused || e.target.closest?.('dialog')) return;
+    const all = e.getCoalescedEvents?.();
+    for (const p of all?.length ? all : [e]) line.add(p.clientX + dx, p.clientY + dy, p.timeStamp);
+  };
+  addEventListener('pointermove', e => follow(e), { passive: true });
+  return {
+    // A page of this site shown in a frame (a case study's text): the same cursor there, and its moves drawn here
+    adopt(frame) {
+      const doc = frame.contentDocument; if (!doc) return;
+      doc.head.append(Object.assign(doc.createElement('style'), { textContent: css }));
+      doc.documentElement.classList.add('fly');
+      doc.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(); follow(e, r.left, r.top); }, { passive: true });
+    },
+    point(x, y) { if (!paused) line.add(x, y); },   // something other than the mouse is pointing (a hand before the camera): the line follows it
+    pause(v) { paused = v; if (v) line.clear(); },  // e.g. while a film plays
+  };
 }

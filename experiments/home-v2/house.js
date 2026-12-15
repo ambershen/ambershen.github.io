@@ -233,6 +233,40 @@ precision highp float;
 uniform float uFade; out vec4 o;
 void main() { o = vec4(0.0, 0.0, 0.0, uFade); }`;
 
+// ---------------------------------------------------------------- a butterfly's wings, read once
+// Each wing through geneColor (sketch.js) into a TEX x TEX texture in wing coordinates (u: across the wing's
+// angular span, v: from the body out to the edge), with its outline. The house uploads it to the GPU; cursor.js
+// draws it into a picture. Needs sketch.js (geneColor, lobe, FORE0, HIND0 …) on the page.
+export { TEX };
+export function bakeWings(g) {
+  const data = new Uint8Array(TEX * TEX * 2 * 4);
+  const keepT = TNOW; BAKING = true; TNOW = 0;
+  // its outline: the specimen's own, with its tail, scalloped edge and wing tip
+  const shape = [g.shapeF || FORE0, g.shapeH || HIND0].map((T0, wing) => Float32Array.from(T0, (v, i) => {
+    const d = i / 4, tip = (d - 55) / 9, tail = (d - 150) / 7;
+    return wing === 0 ? v * (1 + g.edge.tip * Math.exp(-tip * tip))
+                      : v * (1 - g.edge.scal * (0.5 + 0.5 * Math.cos(d * 0.44))) * (1 + g.edge.tail * Math.exp(-tail * tail));
+  }));
+  for (let wing = 0; wing < 2; wing++) {
+    const fore = wing === 0, T = shape[wing], R = fore ? FORE_RANGE : HIND_RANGE;
+    for (let j = 0; j < TEX; j++) {
+      const s = (j + 0.5) / TEX;
+      for (let i = 0; i < TEX; i++) {
+        const th = (R[0] + (i + 0.5) / TEX * (R[1] - R[0])) / 57.29578, r = s * lobe(T, th);
+        geneColor(g, s, th, r * Math.cos(th), r * Math.sin(th), fore, 0.375, Math.random(), 0.375);   // a random number per scale: a natural stipple
+        const hi = ((H | 0) % 360 + 360) % 360, si = Math.max(0, Math.min(50, (SA / 2) | 0)), li = Math.max(0, Math.min(94, L | 0));
+        const key = (hi * 51 + si) * 101 + li;
+        let c = RGB_CACHE[key]; if (c < 0) c = RGB_CACHE[key] = pinnedRgb(hi, si, li);
+        const q = ((wing * TEX + j) * TEX + i) * 4;
+        data[q] = c >> 16; data[q + 1] = (c >> 8) & 255; data[q + 2] = c & 255; data[q + 3] = Math.round(Math.max(0, Math.min(1, A)) * 255);
+      }
+    }
+  }
+  TNOW = keepT; BAKING = false;
+  return { data, shape };
+}
+export { kindOf, STYLES };
+
 // ---------------------------------------------------------------- the house
 export function createHouse(opts = {}) {
   ({ cast: CAST = 60, seed: SEED = 1 + Math.floor(Math.random() * 1e6), count: COUNT = 12, fade: PAINT_FADE = 0.0035 } = opts);
@@ -297,33 +331,7 @@ export function createHouse(opts = {}) {
   resize(); window.addEventListener('resize', resize);
 
   // -------------------------------------------------------------- a butterfly's wings, read once
-  const read = g => {
-    const data = new Uint8Array(TEX * TEX * 2 * 4);
-    const keepT = TNOW; BAKING = true; TNOW = 0;
-    // its outline: the specimen's own, with its tail, scalloped edge and wing tip
-    const shape = [g.shapeF || FORE0, g.shapeH || HIND0].map((T0, wing) => Float32Array.from(T0, (v, i) => {
-      const d = i / 4, tip = (d - 55) / 9, tail = (d - 150) / 7;
-      return wing === 0 ? v * (1 + g.edge.tip * Math.exp(-tip * tip))
-                        : v * (1 - g.edge.scal * (0.5 + 0.5 * Math.cos(d * 0.44))) * (1 + g.edge.tail * Math.exp(-tail * tail));
-    }));
-    for (let wing = 0; wing < 2; wing++) {
-      const fore = wing === 0, T = shape[wing], R = fore ? FORE_RANGE : HIND_RANGE;
-      for (let j = 0; j < TEX; j++) {
-        const s = (j + 0.5) / TEX;
-        for (let i = 0; i < TEX; i++) {
-          const th = (R[0] + (i + 0.5) / TEX * (R[1] - R[0])) / 57.29578, r = s * lobe(T, th);
-          geneColor(g, s, th, r * Math.cos(th), r * Math.sin(th), fore, 0.375, Math.random(), 0.375);   // a random number per scale: a natural stipple
-          const hi = ((H | 0) % 360 + 360) % 360, si = Math.max(0, Math.min(50, (SA / 2) | 0)), li = Math.max(0, Math.min(94, L | 0));
-          const key = (hi * 51 + si) * 101 + li;
-          let c = RGB_CACHE[key]; if (c < 0) c = RGB_CACHE[key] = pinnedRgb(hi, si, li);
-          const q = ((wing * TEX + j) * TEX + i) * 4;
-          data[q] = c >> 16; data[q + 1] = (c >> 8) & 255; data[q + 2] = c & 255; data[q + 3] = Math.round(Math.max(0, Math.min(1, A)) * 255);
-        }
-      }
-    }
-    TNOW = keepT; BAKING = false;
-    return { data, shape };
-  };
+  const read = bakeWings;
   const upload = ({ data, shape }, slot) => {
     gl.bindTexture(gl.TEXTURE_2D, atlas);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, (slot % 8) * TEX, Math.floor(slot / 8) * 2 * TEX, TEX, 2 * TEX, gl.RGBA, gl.UNSIGNED_BYTE, data);
@@ -470,7 +478,7 @@ export function createHouse(opts = {}) {
   const UA = new Float32Array(SLOTS * 4), UB = new Float32Array(SLOTS * 4), UC = new Float32Array(SLOTS * 4);
   // the colour of the wall and of the butterflies that are not guides: set tone, and it eases there
   const tone = { wall: 1, ambient: 1, dim: 1, light: opts.light ? 1 : 0 }, toneNow = { ...tone };   // light: 0 a black wall .. 1 a wall of paper (house.paper)
-  const paper = opts.paper || [0.957, 0.941, 0.898];   // (not A: geneColor reports alpha in A)
+  const paper = opts.paper || [0.976, 0.973, 0.961];   // (not A: geneColor reports alpha in A)
   let last = performance.now(), T = 0, frameNo = 0, paused = false, stopped = false, raf = 0;
   const frameCbs = [];
 
