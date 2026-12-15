@@ -25,7 +25,7 @@ let category='products';
 const home=document.querySelector('#home-page'),viewer=document.querySelector('#art-viewer'),artDetail=document.querySelector('#art-detail');
 let homeScroll=0,artOpener=null;
 
-const projectAliases={'dirty-window':'natural-effects'};   // old links to Dirty Window land on Natural Effects
+const projectAliases={};   // (Dirty Window is a piece of its own again)
 function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el;}
 function media(item,detail=false){
   if(item.images){const grid=node('div','soft-matter-cover');for(const src of item.images){const image=node('img');image.src=src;image.alt=item.title+' material type specimen';image.loading='lazy';image.decoding='async';grid.append(image);}return grid;}

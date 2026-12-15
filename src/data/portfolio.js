@@ -1,5 +1,7 @@
 import {naturalMedia,softMatterMedia,softMatterTagline} from './case-studies.js';
 import deskmate from '../../images/deskmate/frontpage.mp4';
+import dirtyFilm from '../../images/dirty-window/film.mp4';
+import dirtyFilmPoster from '../../images/dirty-window/film.jpg';
 import soundDictionariesPoster from '../../images/sound-dictionaries/pronunciation-demo.jpg';
 import dictionaryDemo from '../../images/sound-dictionaries/pronunciation-demo.mp4';
 import dataCenterVJ from '../../images/live-visuals/data-center-2036.mp4';
@@ -238,6 +240,10 @@ const projects=[
       {title:'Designing AI as a learning partner.',text:'This project explores how an AI model can be designed as a learning partner for people, introducing a new educational experience through voice, character, and conversation. I shape how that partner speaks, listens, and responds, bringing reading, listening, and speaking into a shared learning experience.'}
     ],
     live:'https://sound-dictionaries.vercel.app',links:[{label:'View on GitHub',url:'https://github.com/ambershen/sound-dictionaries'}]},
+  // Dirty Window: the first version (ambershen/dirty-window at a18a8aa, Dec 2025), built and kept at /artwork/dirty-window/. The words are Amber's own: the old page's line, and the post that announced it.
+  {id:'dirty-window',title:'Dirty Window',tagline:'The most satisfying window you’ll ever clean. Part game, part meditation.',
+    summary:['i’m excited to announce that I just made a very boring app.','you can now wipe a dirty window. you can apply splash effects. and you can even control how dirty it gets.','Dirty Window is the initial project that inspired me to build [Natural Effects](/work/#natural-effects).'],
+    film:{video:dirtyFilm,poster:dirtyFilmPoster},video:dirtyFilm,poster:dirtyFilmPoster,live:'/artwork/dirty-window/'},
   {id:'deskmate',title:'DeskMate',tagline:'A social map for working together.',video:deskmate,
     sections:[
       {title:'It began with a saved list.',text:'I kept a list of places I liked to work from, but that personal curation was difficult to search and share. DeskMate grew from a simple need: make it easier to find a place that fits the way you want to work, and connect with people to work alongside.'},
@@ -266,6 +272,7 @@ export const workCards=[
   {project:'natural-effects',part:'water',home:true,title:'Natural Effects: Water',theme:'Meditative interaction',form:'Sound & emotion',line:'Can water carry the emotion in a voice? Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',tile:'water',thumb:water.poster,links:[{label:'Access',url:'https://water-whisper-room.vercel.app/'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',theme:'Projected storytelling',form:'Agent-assisted drawing',line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=sand'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'natural-effects',part:'ice',home:true,title:'Natural Effects: Ice',theme:'Touch interface',form:'Physical simulation',line:'A physical simulation of ice: friction leaves faint marks, and sustained pressure grows cracks that stay.',tile:'ice',thumb:ice.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=ice'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
+  {project:'dirty-window',title:'Dirty Window',meta:'2025 · three.js · Hand gestures',line:'The most satisfying window you’ll ever clean. Part game, part meditation.',loop:dirtyFilm,thumb:dirtyFilmPoster,links:[{label:'Access',url:'/artwork/dirty-window/'}]},
   {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Access',url:'https://softmatter.vercel.app/#laundromat'},{label:'Code',url:'https://github.com/ambershen/softmatter'}]},
   {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},

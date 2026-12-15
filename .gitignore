@@ -1,6 +1,8 @@
 node_modules/
 dist/
-public/artwork/
+public/artwork/*
+# the first Dirty Window (ambershen/dirty-window at a18a8aa, 7 Dec 2025, built), kept here: its own deployment is gone
+!public/artwork/dirty-window/
 .DS_Store
 .gstack/
 .claude/

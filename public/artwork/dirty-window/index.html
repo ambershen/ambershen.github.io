@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glass Effect · Three.js + Hand Gestures</title>
+    <script type="module" crossorigin src="/artwork/dirty-window/assets/index-BQZn0N-g.js"></script>
+    <link rel="stylesheet" crossorigin href="/artwork/dirty-window/assets/index-BaGHrVJC.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="webgl"></canvas>
+      <!-- Frosted glass overlay -->
+      <div id="frosted-glass"></div>
+      
+      <video id="camera" playsinline autoplay muted></video>
+      <div id="permission-banner" class="banner hidden">
+        <div>
+          <strong>Camera access needed</strong>
+          <p>Allow camera to enable hand-gesture effects.</p>
+          <button id="request-permission">Allow Camera</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

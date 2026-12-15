@@ -85,7 +85,8 @@ function media(m, cls = '') {
 function projectBody(pr, line) {
   if (!(pr.summary || pr.made || pr.film || pr.sections || pr.deck || pr.studies)) return null;
   const body = el('div', 'proj');
-  const para = t => el('p', '', esc(t));
+  // a paragraph; [words](/a/link) in it becomes a link (another piece's, or a page outside)
+  const para = t => el('p', '', esc(t).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, w, u) => `<a href="${u}"${ext(u)}>${w}</a>`));
   if (pr.summary) [].concat(pr.summary).forEach(t => body.append(para(t)));
   else if (pr.tagline && pr.tagline !== line) body.append(para(pr.tagline));   // (not when it only says the line above again)
   if (pr.film) { const v = media({ ...pr.film, sound: true }, 'film'); body.append(v); }

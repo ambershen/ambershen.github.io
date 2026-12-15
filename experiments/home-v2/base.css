@@ -169,6 +169,8 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 .proj { margin-top: clamp(30px, 4vw, 56px); font: 400 17px/1.7 var(--long); }
 .proj > p, .proj > section, .proj > .film { max-width: 820px; margin-inline: auto; }   /* the reading column; a deck of slides takes the whole width */
 .proj > p, .proj section p { margin-block: 0 18px; }
+.proj p a { color: inherit; text-decoration: underline 1px; text-underline-offset: .18em; text-decoration-color: var(--muted); transition: color .2s, text-decoration-color .2s; }
+.proj p a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .proj section { margin-top: clamp(34px, 4vw, 56px); }
 .proj h3 { margin: 0 0 14px; font: 300 clamp(26px, 2.4vw, 34px)/1.15 var(--serif); letter-spacing: -.01em; }
 .proj .mono { margin: 0 0 8px; color: var(--muted); }
