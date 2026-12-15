@@ -1,10 +1,11 @@
 // The About photo, with the flower's effects (../petal-study: study.js, pencil-reveal.js, collage.js,
-// chaos-looks.js), one of them on each visit, chosen at random (never the same as the last visit's):
+// chaos-looks.js). It opens on chaos, the one that shows itself; the four words of the About sentence ("Somewhere
+// between art, narrative, code, and a little chaos.") switch it, and each switch shows its effect once with a ghost hand:
 //   art        brush it, and it comes apart in fragments that fall and dissolve into small characters; it comes back
 //   narrative  it is a pencil drawing of itself; brush, and the photograph comes through in pencil strokes
 //   code       it is cut into pieces of paper that lift toward the pointer; take one and move it
 //   chaos      it gathers out of square pixels; moving over it stirs them aside, a click scatters them all
-// ?fx=art (or another) chooses one. The same algorithms as the flower's, in the photo's own space (W x H units,
+// ?fx=art (or another) opens on another. The same algorithms as the flower's, in the photo's own space (W x H units,
 // the photo drawn as CSS object-fit: cover would). Nothing runs while nothing moves.
 import { isLight, onThemeChange } from '../../src/theme.js';
 import { cutoutOutline } from '../petal-study/cutout-outline.js';
@@ -17,11 +18,7 @@ const layer = (w = W, h = H) => Object.assign(document.createElement('canvas'), 
 
 export function chooseFx() {
   const asked = new URLSearchParams(location.search).get('fx');
-  if (FX.includes(asked)) return asked;
-  let last = null; try { last = localStorage.getItem('portrait-fx'); } catch {}
-  const pool = FX.filter(m => m !== last), fx = pool[Math.floor(Math.random() * pool.length)];
-  try { localStorage.setItem('portrait-fx', fx); } catch {}
-  return fx;
+  return FX.includes(asked) ? asked : 'chaos';
 }
 
 // holder: the box the photo fills (it keeps the <img> for its size and its alt text; the canvas lies over it)
@@ -34,32 +31,55 @@ export function portraitFx(img, holder, fx = chooseFx()) {
 
   const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
   canvas.className = 'portrait-fx'; canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt);
-  canvas.dataset.fx = fx;
-  canvas.style.touchAction = fx === 'code' || fx === 'narrative' ? 'none' : 'pan-y';   // dragging and drawing need the finger; the others let the page scroll
   let k = 1, dpr = 1;
   const size = () => { dpr = Math.min(2, devicePixelRatio || 1); k = canvas.clientWidth / W; canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr); kick(); };
 
-  const effect = { art, narrative, code, chaos }[fx]();
-  holder.append(canvas); holder.classList.add('has-fx');   // only once the effect is ready: until then (or if it fails) the plain photo shows
-  let now = 0, last = 0, raf = 0, pointer = null;
+  const make = { art, narrative, code, chaos };
+  let now = 0, last = 0, raf = 0, pointer = null, effect = null;
+  // a switch: the last picture fades out over the new one, and a ghost hand shows the new effect once
+  const fade = layer(), fc = fade.getContext('2d');
+  let fading = 0, ghost = null;
+  const GHOST = { art: { at: 0.5, dur: 1.1 }, narrative: { at: 0.45, dur: 1.5 }, code: { at: 0.45, dur: 1.8 } };   // chaos shows itself: it gathers
+  function use(next, show) {
+    if (effect && show) { fc.clearRect(0, 0, W, H); fc.drawImage(canvas, 0, 0, W, H); fading = reduced ? 0 : 1; }
+    fx = next; effect = make[fx](); now = 0; pointer = null;
+    canvas.dataset.fx = fx;
+    canvas.style.touchAction = fx === 'code' || fx === 'narrative' ? 'none' : 'pan-y';   // dragging and drawing need the finger; the others let the page scroll
+    ghost = reduced || !GHOST[fx] ? null : { ...GHOST[fx], prev: null };
+    kick();
+  }
+  // the ghost's way across the photo: in from the left, over the face and shoulder, out to the right
+  const way = u => ({ x: W * (0.1 + 0.8 * u), y: H * (0.36 + 0.1 * Math.sin(u * Math.PI * 1.6) + 0.06 * u) });
+  function haunt() {
+    const u = (now - ghost.at) / ghost.dur;
+    if (u < 0) return;
+    if (u > 1) { ghost = null; pointer = null; effect.up?.(); return; }
+    const q = way(smooth(u)); pointer = q; effect.move?.(q, ghost.prev, { pointerType: 'mouse', buttons: 0 }); ghost.prev = q;
+  }
   function frame(t) {
     const dt = Math.min(0.04, (t - (last || t)) / 1000); last = t; now += dt;
+    if (ghost) haunt();
     ctx.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); ctx.clearRect(0, 0, W, H);
-    const more = effect.draw(dt);
+    let more = effect.draw(dt);
+    if (fading > 0) { fading = Math.max(0, fading - dt / 0.45); ctx.globalAlpha = smooth(fading); ctx.drawImage(fade, 0, 0); ctx.globalAlpha = 1; more = true; }
+    if (ghost) more = true;
     raf = more ? requestAnimationFrame(frame) : 0; if (!raf) last = 0;
   }
+  use(fx, false);
+  holder.append(canvas); holder.classList.add('has-fx');   // only once the effect is ready: until then (or if it fails) the plain photo shows
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   new ResizeObserver(size).observe(canvas); size();
   onThemeChange(() => { effect.theme?.(); kick(); });
 
   const at = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
-  canvas.addEventListener('pointermove', e => { if (!e.isPrimary) return; const prev = pointer; pointer = at(e); effect.move?.(pointer, prev, e); kick(); });
-  canvas.addEventListener('pointerdown', e => { if (!e.isPrimary) return; pointer = at(e); if (effect.down?.(pointer, e)) canvas.setPointerCapture(e.pointerId); effect.move?.(pointer, null, e); kick(); });
+  const mine = () => { if (ghost) { ghost = null; pointer = null; } };   // a real hand sends the ghost away
+  canvas.addEventListener('pointermove', e => { if (!e.isPrimary) return; mine(); const prev = pointer; pointer = at(e); effect.move?.(pointer, prev, e); kick(); });
+  canvas.addEventListener('pointerdown', e => { if (!e.isPrimary) return; mine(); pointer = at(e); if (effect.down?.(pointer, e)) canvas.setPointerCapture(e.pointerId); effect.move?.(pointer, null, e); kick(); });
   const off = () => { pointer = null; effect.up?.(); kick(); };
   canvas.addEventListener('pointerup', () => { effect.up?.(); kick(); });
   canvas.addEventListener('pointercancel', off);
   canvas.addEventListener('pointerleave', e => { if (!e.buttons) off(); });   // (while a piece is held, the capture keeps it)
-  return { fx };
+  return { get fx() { return fx; }, set(next) { if (FX.includes(next)) use(next, true); } };
 
   // ------------------------------------------------------------------ art (study.js: mode 'art')
   // Contiguous patches of the photo, each sampled every 4 units into cells with a colour and a character for its

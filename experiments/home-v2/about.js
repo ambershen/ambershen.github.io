@@ -7,13 +7,24 @@ bar('about');
 const main = $('main');
 main.innerHTML = `<div class="about">
   <aside class="who"><div class="portrait"><img alt="Amber Shen"></div><h1></h1><ul></ul></aside>
-  <div class="story"><p class="lead"></p><div class="record"></div></div></div>`;
+  <div class="story"><p class="lead"><span></span>
+    <span class="between">Somewhere between <i><button type="button" data-fx="art" disabled>art</button>,</i> <i><button type="button" data-fx="narrative" disabled>narrative</button>,</i> <i><button type="button" data-fx="code" disabled>code</button>,</i> and a little <i><button type="button" data-fx="chaos" disabled>chaos</button>.</i></span></p><div class="record"></div></div></div>`;
 $('.who img').src = portrait;
-// the photo, with one of the flower's effects; without it (an old browser, an error) the plain photo stays
-$('.who img').decode().then(() => portraitFx($('.who img'), $('.who .portrait'))).catch(e => console.warn(e));
+// the photo, with the flower's effects; the four words of the sentence switch them (it opens on chaos).
+// Without them (an old browser, an error) the plain photo stays, and the words stay words.
+const words = [...main.querySelectorAll('.between button')];
+$('.who img').decode().then(() => {
+  const fx = portraitFx($('.who img'), $('.who .portrait'));
+  const mark = () => words.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.fx === fx.fx)));
+  words.forEach(b => {
+    b.disabled = false;
+    b.addEventListener('click', () => { $('.between').classList.add('tried'); fx.set(b.dataset.fx); mark(); });
+  });
+  mark();
+}).catch(e => console.warn(e));
 $('.who h1').textContent = statement.name;
 $('.who ul').innerHTML = socials.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('');
-$('.lead').textContent = about.intro;
+$('.lead span').textContent = about.intro;
 
 const record = $('.record');
 for (const sec of about.sections.filter(s => !s.hidden && s.entries.length)) {

@@ -5,11 +5,12 @@ export const about = {
   sections: [
     {title: 'Experience', entries: [
       ['2026 — Present', 'Fish Audio', 'Member of Technical Staff', 'Design, build, and produce voice-model demos for language learning, AI hardware, and customer-support agents. Developed integration partnerships with Nous Research, Hugging Face, and OpenClaw. Led a creator partnership program for the Drama 3 launch, reaching 13M views and 9%+ revenue growth.'],
-      ['2026', 'Macroscope', 'GTM', 'Led product launches including Cloud Agent Orchestration, a model-training collaboration with Fireworks AI, and the creative campaign for a16z Tech Week, increasing website traffic by 50% during the week.'],
-      ['2026', 'MiniMax', 'Developer Relations (Contract)', 'Built a self-evolving design agent for TouchDesigner with MiniMax and Nous Research models; demo content reached 300K+ views. Built Humanoid Index, an interactive index of humanoid robots.'],
+      // kept out of the record (only the highlights show); uncomment to bring back
+      // ['2026', 'Macroscope', 'GTM', 'Led product launches including Cloud Agent Orchestration, a model-training collaboration with Fireworks AI, and the creative campaign for a16z Tech Week, increasing website traffic by 50% during the week.'],
+      // ['2026', 'MiniMax', 'Developer Relations (Contract)', 'Built a self-evolving design agent for TouchDesigner with MiniMax and Nous Research models; demo content reached 300K+ views. Built Humanoid Index, an interactive index of humanoid robots.'],
       ['2025 — 2026', 'TRAE (ByteDance)', 'Global Product Operation Lead', 'Built the YouTube, Reddit, and X content program from the ground up. Led TRAE SOLO beta and GA launches across 15+ teammates, creating the hero video, website, and tutorials: 2M+ impressions and 150%+ registered-user growth. Ran the 50K+ member TRAE Community and created the TRAE Fellow program.'],
       ['2023 — 2025', 'ByteDance', 'Senior Technical Product Manager', 'Led developer relations for an internal platform serving 10K+ engineers. Drove the roadmap and launch of an IDE plugin, reaching 4.5K active users and an 8.64/10 satisfaction score within nine months.'],
-      ['2023', 'Optimism', 'Technical Product Manager', 'First product hire on the core platform. Built content strategy and growth loops reaching 2K+ daily sessions in two weeks.'],
+      // ['2023', 'Optimism', 'Technical Product Manager', 'First product hire on the core platform. Built content strategy and growth loops reaching 2K+ daily sessions in two weeks.'],
       ['2020 — 2023', 'Meta Reality Labs', 'Product-TPM', 'Led a cross-functional software, hardware, design, and data team to bring Portal+ to market, reaching 6K+ active users in ten months.'],
       ['2018 — 2020', 'Amazon', 'Software Development Engineer', 'Built automated device onboarding for 30+ Amazon Go store launches and a distributed device management system for 1K+ retail locations. Reduced operational overhead by 80% and monitoring costs by 75%.'],
     ]},

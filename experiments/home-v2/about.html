@@ -24,12 +24,25 @@
     .who .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .who .portrait.has-fx img { visibility: hidden; }
     .who .mono { margin: 16px 0 6px; color: var(--muted); }
-    .who h1 { margin: 0 0 14px; font: 300 34px/1.05 var(--serif); letter-spacing: -.012em; }
-    .who ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    /* the name is in the top bar; under the photo it is kept for screen readers and search, not shown */
+    .who h1 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .who ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
     .who ul a, .who ul button { padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; cursor: pointer; font: 450 13px/1.4 var(--ui); text-decoration: none; }
     .who ul a:hover, .who ul button:hover { border-color: var(--accent); color: var(--accent); }
     .story { max-width: 760px; }
     .lead { margin: 0 0 22px; font: 300 clamp(26px, 2.7vw, 40px)/1.18 var(--serif); letter-spacing: -.012em; text-wrap: balance; }
+    /* the sentence's four words are the photo's four effects: the one showing is in blue; until one is tried, a light runs along their lines in turn */
+    .lead .between { display: block; margin-top: .2em; }
+    .between i { font-style: normal; white-space: nowrap; }   /* a word keeps its comma */
+    .between button { position: relative; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-decoration: underline 1px var(--line); text-underline-offset: .16em; transition: color .25s, text-decoration-color .25s; }
+    .between button:disabled { cursor: inherit; text-decoration: none; }
+    .between button:not(:disabled):hover { text-decoration-color: currentColor; }
+    .between button[aria-pressed=true] { color: var(--accent); text-decoration-color: var(--accent); }
+    .between button:not(:disabled)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.16em; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent) no-repeat; background-size: 45% 100%; background-position: -60% 0; animation: run 4.8s ease-in-out infinite; animation-delay: calc(var(--i) * .45s + 2.6s); pointer-events: none; }
+    .between button[aria-pressed=true]::after, .between.tried button::after { display: none; }
+    .between i:nth-of-type(1) button { --i: 0; } .between i:nth-of-type(2) button { --i: 1; } .between i:nth-of-type(3) button { --i: 2; } .between i:nth-of-type(4) button { --i: 3; }
+    @keyframes run { 0% { background-position: -60% 0; } 30%, 100% { background-position: 160% 0; } }
+    @media (prefers-reduced-motion: reduce) { .between button::after { display: none; } }
     .bio { margin: 0 0 18px; font: 400 18px/1.65 var(--long); }
     .slot { margin: 26px 0 0; padding: 18px 20px; border: 1px dashed var(--muted); }
     .slot b { display: block; margin-bottom: 6px; font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
@@ -53,7 +66,8 @@
     @media (max-width: 860px) {
       .about { grid-template-columns: 1fr; }
       .who { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 0 18px; align-items: end; }
-      .who .portrait { grid-row: span 3; }
+      .who .portrait { grid-row: auto; }
+      .who ul { margin: 0; }
       .rec summary, .rec .line-row { grid-template-columns: 1fr auto; gap: 2px 12px; }
       .rec .when { grid-column: 1 / -1; }
       .rec details p { padding-left: 0; }
