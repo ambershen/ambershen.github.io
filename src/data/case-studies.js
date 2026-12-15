@@ -98,7 +98,7 @@ export const caseStudies = [
       title: 'What if natural materials became a language for interaction?',
       toc: 'The inquiry',
       blocks: [
-        'Natural Effects explores how the familiar behavior of a material can become a way to express something. I started with three, water, sand and ice, each with its own interaction. Fog and snow followed. Once there were five, a second question appeared: could a material study become something other people build with?',
+        'Natural Effects explores how the familiar behavior of a material can become a way to express something.',
         {loops: [{video: ne.film, poster: ne.filmPoster}], caption: 'Five materials, each opened from its own folder: fog, ice, snow, sand and water.'},
         'How can natural materials become a new canvas for self-expression, and how can that canvas be handed on?',
       ],
