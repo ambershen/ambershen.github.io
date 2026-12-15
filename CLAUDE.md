@@ -14,8 +14,8 @@ npm run build    # production build to dist/
 ## Structure
 
 ```
-index.html                       # Home (the redesign): a typed heading, the four lead pieces, and a sheet that hatches a butterfly from any stroke. Old links (/#work, /#work/<id>, /#video …) are forwarded by a script in its <head>
-work/index.html                  # Work: the four leads as rows, then More work; a piece opens in place (/work/#<id>) with the others in a column beside it
+index.html                       # Home (the redesign): a typed heading, the five lead pieces, and a sheet that hatches a butterfly from any stroke. Old links (/#work, /#work/<id>, /#video …) are forwarded by a script in its <head>
+work/index.html                  # Work: the five leads as rows (Water Whisper Room is the water chapter of natural-expressions on its own: a lead's `only` reads /work/<slug>/?parts=water), then More work; a piece opens in place (/work/#<id>) with the others in a column beside it
 sketchbook/index.html            # Sketchbook: an endless drifting sheet of every experimental piece; drag, zoom, or use a hand before the camera
 video/index.html                 # Video: Tutorials and Films on a curved reel (/video/#films opens Films); plays in a dark room
 about/index.html                 # About: portrait, intro, and the record (each job opens). The photo carries the flower page's effects (experiments/home-v2/portrait-fx.js): it opens on chaos, and the words of "Somewhere between art, narrative, code, and a little chaos." switch it (?fx=code opens on another)

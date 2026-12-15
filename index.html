@@ -19,7 +19,7 @@
   <!-- Inside a frame (Amber OS) a link to "/" means the sections page, not a second home page. -->
   <script>if(top!==self)location.replace("/flower/"+location.search+location.hash)</script>
   <!-- Links from before the redesign (/#work, /#work/<id>, /#video …) go to the page that now holds them. -->
-  <script>(function(){var h=location.hash.slice(1),q=location.search,m=h.match(/^work\/([^/]+)/),u=null;
+  <script>(function(){var h=location.hash.slice(1),q=location.search,m=h.match(/^work\/([^/]+)/),u=null;if(/^work\/natural-effects\/water/.test(h))m=[0,"water-whisper-room"];
     if(m)u="/work/#"+m[1];
     else u={work:"/work/",sketchbook:"/sketchbook/",gallery:"/sketchbook/",video:"/video/",tutorials:"/video/",teaching:"/video/",film:"/video/#films",about:"/about/",writing:"/flower/#writing"}[h];
     if(u)location.replace(u.indexOf("#")<0?u+q:u.replace("#",q+"#"));})();</script>

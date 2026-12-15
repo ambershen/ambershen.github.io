@@ -1,5 +1,5 @@
 // One case study, built the same way wherever it is shown (its own page, or opened inside the Work page):
-// the piece first, to touch or to watch; a strip saying what it is; then the reading, with a rail of its chapters.
+// the title, then straight into the reading (its first part holds the piece's main film), with a rail of its chapters.
 // PROTOTYPE: the reading is the existing case-study page (/work/<slug>/?embed) in a frame as tall as its text,
 // with that page's own title, contents and pager hidden. When a direction is chosen it should be rendered here directly.
 import { pieces, el, esc, ext, isLight } from './page.js';
@@ -17,45 +17,26 @@ export function caseView(p, opts = {}) {
   const head = el('header', 'case-head');
   const back = el(opts.back?.href ? 'a' : 'button', 'back mono', '← ' + esc(opts.back?.label || 'Work'));
   if (opts.back?.href) back.href = opts.back.href; else { back.type = 'button'; back.onclick = opts.back?.onClick; }
-  head.append(back, el('p', 'lab', `<span>${esc(p.kind)}</span><span>${esc(p.form)}</span>`), el('h1', '', esc(p.title)));
-  // ---- the piece
-  const stage = el('div', 'stage'); stage.style.viewTransitionName = 'piece-' + p.id;
+  // the title, a small label over it if the piece has one, and under it the piece's question, if it has one
+  head.append(back);
+  if (p.label) head.append(el('p', 'lab', `<span>${esc(p.label)}</span>`));
+  head.append(el('h1', '', esc(p.title)));
+  if (p.question) head.append(el('p', 'sub', esc(p.question)));
+  // no opening picture: straight into the reading, whose first part holds the piece's main film
   const pr = p.project || {};
-  const t = p.tryIt || (pr.sound && pr.video ? { label: 'Play with sound', film: pr.video, poster: pr.poster || p.poster } : {});
-  const still = () => {
-    stage.replaceChildren();
-    if (p.stills) stage.append(el('span', 'trio', p.stills.map(s => `<img src="${s}" alt="">`).join('')));
-    else if (p.loop) { const v = el('video'); v.src = p.loop; v.poster = p.poster; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; stage.append(v); }
-    else { const im = el('img'); im.src = t.poster || p.poster; im.alt = ''; stage.append(im); }
-    if (t.live || t.film) { const b = el('button', 'try', `<i>▶</i>${esc(t.label)}`); b.type = 'button'; b.onclick = run; stage.append(b); }
-  };
-  const run = () => {
-    stage.replaceChildren();
-    if (t.live) { const f = el('iframe'); f.src = t.live; f.title = p.title; f.allow = 'autoplay; clipboard-write'; stage.append(f); }
-    else { const v = el('video'); v.src = t.film; v.poster = t.poster; v.controls = true; v.autoplay = true; v.playsInline = true; stage.append(v); }
-  };
-  still();
-  // ---- what it is, in one strip. Role and tools are not written down anywhere yet: the dashed cells are places for them.
-  const facts = el('dl', 'facts');
-  const cell = (cls, dt, dd) => { const d = el('div', cls); d.append(el('dt', '', esc(dt)), el('dd', '', dd)); facts.append(d); };
-  cell('q', p.question ? 'Question' : 'In one line', esc(p.question || p.line));
-  if (study) cell('', 'Year · Medium', `${esc(study.year)}<br>${esc(study.medium)}`); else cell('', 'Kind', `${esc(p.kind)}<br>${esc(p.form)}`);
-  if (pr.tech) cell('', 'Built with', pr.tech.map(esc).join('<br>'));
-  else if (import.meta.env.DEV) cell('todo', 'Role · Built with', 'To write: what you did yourself, and the tools');
-  const ways = [...(p.parts || []), ...p.links.filter(l => l.label !== 'Read'), ...(pr.links || [])];
-  if (pr.live && !ways.some(l => l.url === pr.live)) ways.push({ label: 'Access', url: pr.live });
-  cell('', 'Ways in', ways.map(l => `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('') || '—');
-  root.append(head, stage, facts);
+  root.append(head);
   // ---- the reading: the case-study page, or else the piece's own data
   let pb = null;
   if (study) {
     const body = el('div', 'case-body'), rail = el('nav', 'rail'), read = el('iframe', 'read');
-    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed`; read.setAttribute('scrolling', 'no');
+    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed${p.only ? '&parts=' + p.only : ''}`;   // (only: the chapters of a shared page that are this piece's) read.setAttribute('scrolling', 'no');
     body.append(rail, read); root.append(body);
     read.addEventListener('load', () => {
       const doc = read.contentDocument; if (!doc) return;
       doc.head.append(Object.assign(doc.createElement('style'), { textContent:
-        '.cs-title,.cs-tagline,.cs-demo,.cs-toc,.cs-footer,.cs-pager,.contact-launcher{display:none!important}html,body{background:transparent!important;overflow:hidden!important}#case-study{padding-top:0!important;margin-top:0!important}' }));
+        '.cs-title,.cs-tagline,.cs-demo,.cs-toc,.cs-footer,.cs-pager,.contact-launcher{display:none!important}html,body{background:transparent!important;overflow:hidden!important}#case-study{padding-top:0!important;margin-top:0!important}' +
+        // one column, in the middle: the contents are in the rail beside the frame, so their column here goes too
+        '.cs-solo .cs-part-label,.cs-solo .cs-part-title{display:none!important}main{max-width:none!important;padding-left:0!important;padding-right:0!important}.cs-hero,.cs-body,.cs-sections{max-width:780px!important;margin-left:auto!important;margin-right:auto!important}.cs-body{display:block!important}.cs-section>*:not(figure){max-width:none!important}' }));
       // the framed page keeps its own theme (dark unless told): it follows this page's
       const tone = () => { if (isLight()) doc.documentElement.dataset.theme = 'light'; else delete doc.documentElement.dataset.theme; };
       tone(); onThemeChange(tone);
@@ -66,6 +47,7 @@ export function caseView(p, opts = {}) {
       const build = () => {
         const links = [...doc.querySelectorAll('.cs-toc a')]; if (!links.length) return false;
         const marks = links.map(a => ({ label: a.textContent, node: doc.getElementById(a.hash.slice(1)) })).filter(m => m.node);
+        if (marks.length < 2) { rail.style.visibility = 'hidden'; return true; }   // (one chapter: nothing to choose)
         const y = m => read.getBoundingClientRect().top + m.node.getBoundingClientRect().top;   // where a chapter is on the screen
         marks.forEach(m => { const b = el('button', '', esc(m.label)); b.type = 'button'; b.onclick = () => scrollTo({ top: scrollY + y(m) - 96, behavior: 'smooth' }); m.btn = b; rail.append(b); });
         const mark = () => { if (!root.isConnected) return; let cur = marks[0]; for (const m of marks) if (y(m) < innerHeight * 0.4) cur = m; for (const m of marks) m.btn.setAttribute('aria-current', m === cur); };
@@ -75,7 +57,10 @@ export function caseView(p, opts = {}) {
       if (!build()) { let n = 0; const t = setInterval(() => { if (build() || ++n > 40) clearInterval(t); }, 150); }
     });
   } else if ((pb = projectBody(pr, p.line))) root.append(pb);
-  else if (import.meta.env.DEV) root.append(el('p', 'case-none', 'To write: this entry has no case study yet. Its parts are under “Ways in”.'));
+  else {   // nothing to read yet: its picture stands in
+    const stage = el('div', 'stage'), im = el('img'); im.src = p.poster; im.alt = ''; stage.append(im); root.append(stage);
+    if (import.meta.env.DEV) root.append(el('p', 'case-none', 'To write: this entry has no case study yet.'));
+  }
   // ---- on to the next
   const nx = nextOf(p), foot = el('footer', 'case-next');
   const n = el(opts.next?.href ? 'a' : 'button'); if (opts.next?.href) n.href = opts.next.href(nx); else { n.type = 'button'; n.onclick = () => opts.next?.onClick(nx); }

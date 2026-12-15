@@ -20,7 +20,7 @@
     .rows .row.open { display: block; padding-top: clamp(20px, 3vw, 40px); }
     .rows .row.open > .media, .rows .row.open > .txt { display: none; }
     /* a piece is open: the list gives way to it, and the others wait in a column beside it */
-    .split.has-open { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: clamp(22px, 3.2vw, 52px); align-items: start; }
+    .split.has-open { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: clamp(22px, 3.2vw, 52px); align-items: start; max-width: 1360px; margin-inline: auto; }   /* in the middle of a wide screen, not hung on its left */
     .split.has-open .row:not(.open) { display: none; }
     .split.has-open .row.open { padding: 0; border: 0; }
     .others { position: sticky; top: 76px; max-height: calc(100svh - 92px); overflow: auto; display: flex; flex-direction: column; gap: 18px; padding: 3px; scrollbar-width: none; }

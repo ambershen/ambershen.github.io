@@ -77,8 +77,8 @@ if (inPlace) {
     if (!fromHash) history.replaceState(null, '', '#' + id);
     scrollTo({ top: 0, behavior: 'instant' });
     others.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    const stage = $('.stage', view), to = stage.getBoundingClientRect();
-    if (!still && from && to.width) stage.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+    const stage = $('.stage', view), to = stage?.getBoundingClientRect();   // (only a piece with nothing to read has one)
+    if (!still && from && to?.width) stage.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .7, .2, 1)' });
     view.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
   }
   split.addEventListener('click', e => {

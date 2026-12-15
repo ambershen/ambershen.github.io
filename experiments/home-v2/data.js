@@ -19,7 +19,7 @@ export const statement = {
   role: 'Creative technologist and media artist',
 };
 
-// The four lead entries, in order. `n` is the butterfly of the edition that stands for the entry.
+// The lead entries, in order. `n` is the butterfly of the edition that stands for the entry.
 export const leads = [
   {
     id: 'living-butterfly', n: 1, short: 'Butterfly', slug: 'living-butterfly',
@@ -46,20 +46,30 @@ export const leads = [
     links: [{ label: 'Read', url: '/work/#bubble-diaries' }],
   },
   {
-    id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions',
-    title: 'Natural Effects as the New Brush',
-    kind: 'Water, sand, ice', form: 'Materials as interface',
-    question: 'What if natural materials became a language for interaction?',
-    line: 'Voice becomes ripples. Sketches become a story. Touch becomes fractured objects.',
-    href: '/work/#natural-effects',
+    // Water, out of Natural Effects into a piece of its own. Its reading is the water chapter of that study (only: 'water').
+    id: 'water-whisper-room', n: 21, short: 'Water', slug: 'natural-expressions', only: 'water',
+    tryIt: { film: new URL('../../images/natural-expressions/water-whisper-room.mp4', import.meta.url).href, poster: new URL('../../images/natural-expressions/water-whisper-room.jpg', import.meta.url).href },
+    title: 'Water Whisper Room', label: 'Sound & emotion',   // label: the small line over the title when it is open
+    kind: 'Meditative interaction', form: 'Sound & emotion',
+    question: 'Can water carry the emotion in a voice?',
+    line: 'Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',
+    href: '/work/#water-whisper-room',
     poster: new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url).href,
+    links: [{ label: 'Read', url: '/work/#water-whisper-room' }, { label: 'Access', url: 'https://water-whisper-room.vercel.app/' }, { label: 'Code', url: 'https://github.com/ambershen/natural-effect' }],
+  },
+  {
+    id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions', only: 'sand,ice',
+    title: 'Natural Effects as the New Brush',
+    kind: 'Sand, ice', form: 'Materials as interface',
+    question: 'What if natural materials became a language for interaction?',
+    line: 'Sketches become a story. Touch becomes fractured objects.',
+    href: '/work/#natural-effects',
+    poster: new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
     stills: [
-      new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url).href,
       new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
       new URL('../../images/natural-expressions/ice.jpg', import.meta.url).href,
     ],
     parts: [
-      { label: 'Water', url: 'https://water-whisper-room.vercel.app/' },
       { label: 'Sand', url: 'https://naturaleffects.vercel.app/?mode=sand' },
       { label: 'Ice', url: 'https://naturaleffects.vercel.app/?mode=ice' },
     ],

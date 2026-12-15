@@ -55,7 +55,11 @@ export function workSection(parent, { heading = 'Selected work' } = {}) {
 
 export function indexSection(parent) {
   const sec = el('section', 'more');
-  sec.innerHTML = `<h2 class="h small">Also</h2><ul>${more.map(m => `<li><a href="${m.url}"><b>${esc(m.title)}</b><span>${esc(m.note)}</span></a></li>`).join('')}</ul>
+  // More work opens in place, as a job on About does, into a small picture of every piece
+  const shelf = `<div class="shelf">${pieces.map(p => `<a href="/work/#${p.id}"><span class="pic"><img src="${p.stills ? p.stills[0] : p.poster}" alt="" loading="lazy"></span><b>${esc(p.title)}</b></a>`).join('')}</div>`;
+  sec.innerHTML = `<h2 class="h small">Also</h2><ul>${more.map(m => m.title === 'More work'
+    ? `<li><details><summary><b>${esc(m.title)}</b><span>${esc(m.note)}</span><i aria-hidden="true">+</i></summary>${shelf}</details></li>`
+    : `<li><a href="${m.url}"><b>${esc(m.title)}</b><span>${esc(m.note)}</span></a></li>`).join('')}</ul>
     <p class="foot">${socials.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`).join('')}</p>`;
   parent.append(sec);
 }

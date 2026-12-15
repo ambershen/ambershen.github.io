@@ -138,7 +138,7 @@ function block(b) {
     if (experience.text) group.append(el('p', 'cs-experience-text', experience.text));
     const figure = el('figure', 'cs-figure');
     const video = media(experience, experience.caption); video.preload = 'none'; fitToPoster(video);
-    figure.append(video, el('figcaption', '', experience.caption));
+    figure.append(video); if (experience.caption) figure.append(el('figcaption', '', experience.caption));
     const actions = el('ol', 'cs-actions');
     for (const action of experience.actions || []) {
       const item = el('li');
@@ -220,6 +220,14 @@ if (!study) {
   main.append(el('h1', 'cs-title', 'Case study not found'), Object.assign(el('a', 'cs-back', 'All work'), {href: '/work/'}));
 } else {
   document.title = `${study.title} — Amber Shen`;
+  // ?parts=water: one material on its own (its chapter only). ?parts=sand,ice: the study with just those materials.
+  const parts = new URLSearchParams(location.search).get('parts')?.split(',').filter(Boolean);
+  if (parts?.length && study.materials) {
+    const solo = parts.length === 1;
+    study.materials = study.materials.filter(m => parts.includes(m.id));
+    study.chapters = study.chapters.filter(ch => ch.material ? parts.includes(ch.key) : !solo);
+    if (solo) { study.opening = null; main.classList.add('cs-solo'); }   // (its piece has its own title: the chapter's heading would repeat it)
+  }
   const hero = el('section', 'cs-hero');
   if (study.chapters) { // editorial layout: title, standfirst, then the chapters. No strip of year, medium and status, and no numbers.
     main.classList.add('cs-editorial');
@@ -237,9 +245,9 @@ if (!study) {
       }
       hero.append(opening);
     }
-    if (study.materials) {
+    if (study.materials?.length > 1) {
       const materials = el('nav', 'cs-materials');
-      materials.setAttribute('aria-label', 'Explore the three materials');
+      materials.setAttribute('aria-label', 'Explore the materials');
       for (const material of study.materials) {
         const link = el('a', 'cs-material'); link.href = `#s-${material.id}`;
         link.append(naturalTile(material.id, material.title), el('span', 'cs-material-kind', material.kind), el('h2', '', material.title), el('p', '', `${material.interaction}`));

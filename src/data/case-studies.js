@@ -112,10 +112,8 @@ export const caseStudies = [
         'I use the voice of water to retell human emotions. Spoken words become ripples that gather, spread, and gradually settle. The water gives a feeling its own movement and duration, making an inner emotion visible on a surface we can respond to.',
         {experience: {
           label: 'The meditative water experience', video: ne.waterRoom, poster: ne.waterRoomPoster,
-          caption: 'Water whisper room — sample voices, the guided meditation, then speaking to the open water.',
           text: 'We built a meditative, whispering room with water ripples. Each word falls as a ripple. The feeling in your voice decides how the ripples gather, spread, and settle. You can also interact with the water through hand movement, tracked by MediaPipe.',
           actions: [],
-          link: {label: 'Try the water prototype', url: 'https://water-whisper-room.vercel.app/'},
         }},
         {context: {
           title: 'Water as a visual echo',
@@ -130,7 +128,7 @@ export const caseStudies = [
           intro: 'I began with the material and its movement, then introduced spoken language. These studies move from a surface we can disturb to a surface that can retell what we feel.',
           stages: [
             {title: 'Simulate water and ripple movement', text: 'I first built a water surface and explored how ripples respond to a mouse, camera tracking, and a touchscreen. Propagation, overlapping waves, and gradual decay let a gesture continue through the material after contact ends.', media: {video: ne.waterDraft, poster: ne.waterDraftPoster, caption: 'Early water study — exploring the surface and ripple movement before the emotion mapping.'}},
-            {title: 'Tag speech with emotion', text: 'Fish Audio’s speech-to-text model returns more than words. It tags the transcript with how each phrase was said, and gives the timing of every word. A delighted line comes back as “[excited] Wait, wait, wait! Is that a puppy?” and a quiet one as “[whisper] I love you.” These tags are what the water reads. The sample voices and the meditation guide are voiced with Fish Audio’s Drama 3 model.'},
+            {title: 'Tag speech with emotion', text: 'Fish Audio’s speech-to-text model returns more than words. It tags the transcript with how each phrase was said, and gives the timing of every word. A delighted line comes back as “[excited] Wait, wait, wait! Is that a puppy?” and a quiet one as “[whisper] I love you.” These tags are what the water reads.'},
             {title: 'Map emotions to ripples', text: 'I translate seven major emotions (joy, calm, love, sadness, anger, fear, and surprise) into splashes, rings, drops, and trembles. Each word falls at the moment it was spoken, and the loudness of the voice sets the size of its ripple.'},
             {title: 'Let the feeling travel through water as you speak', text: 'An in-browser emotion reading model, emotion2vec-web-distill, listens while you are still talking and reads the voice about every three quarters of a second. The feeling starts to travel through the water before the phrase ends. The fuller reading from Fish Audio arrives after the pause and refines it.'},
           ],
