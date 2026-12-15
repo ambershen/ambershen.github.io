@@ -87,7 +87,7 @@ export function portraitFx(img, holder, fx = chooseFx()) {
   // pause (or once most of it is gone) every patch comes home.
   function art() {
     const seeds = [];
-    for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) seeds.push({ x: (c + 0.5 + (rand(r * 5 + c) - 0.5) * 0.7) * W / 5, y: (r + 0.5 + (rand(r * 5 + c + 99) - 0.5) * 0.7) * H / 6 });
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 7; c++) seeds.push({ x: (c + 0.5 + (rand(r * 7 + c) - 0.5) * 0.7) * W / 7, y: (r + 0.5 + (rand(r * 7 + c + 99) - 0.5) * 0.7) * H / 9 });   // small patches: a brush takes a little, not the face
     const buckets = seeds.map(() => []), glyphs = '.,:;-=+*#%@';
     for (let y = 0; y < H; y += 4) for (let x = 0; x < W; x += 4) {
       const i = ((y + 2) * W + x + 2) * 4;
@@ -106,6 +106,9 @@ export function portraitFx(img, holder, fx = chooseFx()) {
       for (const p of particles) if (p.codeCell) { c.fillStyle = p.color; c.fillText(p.glyph, p.x - x0, p.y - y0); }
       return { id, particles, sprite, x0, y0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, born: null, age: 0, returning: null, drift: (rand(id) - 0.5) * 90, spin: (rand(id + 44) - 0.5) * 1.3 };
     });
+    // under the patches the photo stays faintly: where one has fallen the face still shows, never a blank of paper
+    const under = layer(), uc = under.getContext('2d');
+    uc.filter = 'grayscale(1) blur(1px)'; uc.globalAlpha = 0.5; uc.drawImage(source, 0, 0); uc.filter = 'none';
     let lastTouch = 0, restore = false;
     const release = g => { if (g.born !== null) return; g.born = now; g.age = 0; g.returning = null; lastTouch = now; };
     const home = () => { restore = true; for (const g of groups) if (g.born !== null && g.returning === null) g.returning = now; };
@@ -119,7 +122,8 @@ export function portraitFx(img, holder, fx = chooseFx()) {
       draw() {
         const out = groups.filter(g => g.born !== null).length;
         if (!restore && out >= groups.length * 0.85) groups.forEach(release);   // the last few follow once most of it is gone
-        if (!restore && out && now - lastTouch > 4.5) home();
+        if (!restore && out && now - lastTouch > 2.6) home();
+        if (out) ctx.drawImage(under, 0, 0);
         ctx.font = '12px monospace'; ctx.textBaseline = 'top';
         for (const g of groups) {
           if (g.born === null) { ctx.drawImage(g.sprite, g.x0, g.y0); continue; }

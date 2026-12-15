@@ -8,7 +8,7 @@ const main = $('main');
 main.innerHTML = `<div class="about">
   <aside class="who"><div class="portrait"><img alt="Amber Shen"></div><h1></h1><ul></ul></aside>
   <div class="story"><p class="lead"><span></span>
-    <span class="between">Somewhere between <i><button type="button" data-fx="art" disabled>art</button>,</i> <i><button type="button" data-fx="narrative" disabled>narrative</button>,</i> <i><button type="button" data-fx="code" disabled>code</button>,</i> and a little <i><button type="button" data-fx="chaos" disabled>chaos</button>.</i></span></p><div class="record"></div></div></div>`;
+    <span class="between">Somewhere between <i><button type="button" data-fx="art" disabled>art</button>,</i> <i><button type="button" data-fx="narrative" disabled>narrative</button>,</i> <i><button type="button" data-fx="code" disabled>code</button>,</i> and a little <i><button type="button" data-fx="chaos" disabled>chaos</button>.</i><small class="hint" aria-hidden="true">try the words</small></span></p><div class="record"></div></div></div>`;
 $('.who img').src = portrait;
 // the photo, with the flower's effects; the four words of the sentence switch them (it opens on chaos).
 // Without them (an old browser, an error) the plain photo stays, and the words stay words.
@@ -21,6 +21,12 @@ $('.who img').decode().then(() => {
     b.addEventListener('click', () => { $('.between').classList.add('tried'); fx.set(b.dataset.fx); mark(); });
   });
   mark();
+  const between = $('.between'); between.classList.add('ready');
+  // pointing at the photo shows where its switches are: the light runs along the four words once
+  $('.who .portrait').addEventListener('pointerenter', () => {
+    if (between.classList.contains('tried')) return;
+    between.classList.remove('nudge'); void between.offsetWidth; between.classList.add('nudge');
+  });
 }).catch(e => console.warn(e));
 $('.who h1').textContent = statement.name;
 $('.who ul').innerHTML = socials.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('');

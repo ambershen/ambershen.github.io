@@ -27,13 +27,13 @@ const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls)
 function media(item, alt) {
   if (item?.video) {
     const v = el('video', 'cs-media'); v.src = item.video; v.controls = true; v.playsInline = true; v.preload = 'none';
-    if (item.poster) v.poster = item.poster; v.setAttribute('aria-label', alt); return v;
+    if (item.poster) v.poster = item.poster; if (alt) v.setAttribute('aria-label', alt); return v;   // (no label: none, never the word undefined)
   }
   if (item?.image) { const i = el('img', 'cs-media'); i.src = item.image; i.alt = alt; i.loading = 'lazy'; i.decoding = 'async'; return i; }
   if (item?.images) {
     const strip = el('div', 'cs-strip');
     item.images.forEach(src => { const i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; strip.append(i); });
-    strip.setAttribute('role', 'img'); strip.setAttribute('aria-label', alt); return strip;
+    strip.setAttribute('role', 'img'); if (alt) strip.setAttribute('aria-label', alt); return strip;
   }
   const ph = el('div', 'cs-media cs-media-placeholder');
   ph.append(el('span', '', item?.placeholder || 'Cover image or film — coming soon'));
@@ -48,7 +48,7 @@ const loopWatcher = 'IntersectionObserver' in window && !still ? new Intersectio
 function loop(src, poster, label) {
   const v = el('video', 'cs-media cs-loop'); v.src = src; if (poster) v.poster = poster;
   v.muted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; v.preload = 'none';
-  v.setAttribute('aria-label', label);
+  if (label) v.setAttribute('aria-label', label);
   if (loopWatcher) loopWatcher.observe(v); else v.controls = true;
   return v;
 }
@@ -137,7 +137,7 @@ function block(b) {
     group.append(el('h3', 'cs-block-label', experience.label));
     if (experience.text) group.append(el('p', 'cs-experience-text', experience.text));
     const figure = el('figure', 'cs-figure');
-    const video = media(experience, experience.caption); video.preload = 'none'; fitToPoster(video);
+    const video = media(experience, experience.alt || experience.caption || experience.label || study.title); video.preload = 'none'; fitToPoster(video);
     figure.append(video); if (experience.caption) figure.append(el('figcaption', '', experience.caption));
     const actions = el('ol', 'cs-actions');
     for (const action of experience.actions || []) {
@@ -205,7 +205,7 @@ function block(b) {
   if (b.diagram === 'process') fig.append(processFlow());
   else if (b.loops) { // muted ambient clips that play like moving photographs
     const grid = el('div', 'cs-loops');
-    for (const l of b.loops) grid.append(loop(l.video, l.poster, b.caption));
+    for (const l of b.loops) grid.append(loop(l.video, l.poster, l.alt || b.caption || study.title));
     fig.append(grid);
   }
   else if (b.image) fig.append(media({image:b.image},b.caption||''));

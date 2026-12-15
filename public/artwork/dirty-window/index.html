@@ -6,6 +6,15 @@
     <title>Glass Effect · Interactive Layers</title>
     <script type="module" crossorigin src="/artwork/dirty-window/assets/index-BIPMZyX7.js"></script>
     <link rel="stylesheet" crossorigin href="/artwork/dirty-window/assets/index-BgWy17bK.css">
+    <!-- a cover while the hand model loads (some seconds): the window as it plays, and that it needs a camera. It lifts when the camera starts, or when the app asks for it -->
+    <style>
+      #cover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: end start; padding: 28px; background: #000 url(/artwork/dirty-window/cover.jpg) center / cover no-repeat; color: #eee; font: 12px/1.6 ui-monospace, 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; transition: opacity .8s; }
+      #cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(0,0,0,.7)); }
+      #cover p { position: relative; margin: 0; }
+      #cover b { font-weight: 400; animation: wait 1.4s ease-in-out infinite alternate; }
+      #cover.gone { opacity: 0; pointer-events: none; }
+      @keyframes wait { to { opacity: .35; } }
+    </style>
   </head>
   <body>
     <div id="app">
@@ -19,5 +28,14 @@
       </div>
       <div id="photo-flash"></div>
     </div>
+    <div id="cover"><p>Dirty Window needs your camera<br><b>loading</b></p></div>
+    <script>
+      (function () {
+        var cover = document.getElementById('cover'), lift = function () { cover.classList.add('gone'); setTimeout(function () { cover.remove(); }, 900); };
+        document.getElementById('camera').addEventListener('playing', lift, { once: true });
+        var banner = document.getElementById('permission-banner');
+        new MutationObserver(function () { if (!banner.classList.contains('hidden')) lift(); }).observe(banner, { attributes: true });
+      })();
+    </script>
   </body>
 </html>

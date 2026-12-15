@@ -33,6 +33,8 @@ jobs:
           mkdir -p public/artwork/fish-lab
           cp .butterfly/fish.js .butterfly/fish-species.js .butterfly/projector.html public/artwork/fish-lab/
           cp .butterfly/fishlab.html public/artwork/fish-lab/index.html
+          # the staging keys (move, size, fullscreen…) are for setting up an installation, not for visitors: the site leaves their line out
+          sed -i '/k: these keys/d' public/artwork/living-butterfly/index.html
           rm -rf .butterfly
       - uses: actions/setup-node@v4
         with:
