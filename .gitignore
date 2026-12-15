@@ -3,6 +3,8 @@ dist/
 public/artwork/*
 # Dirty Window with its terminal panel (ambershen/dirty-window at cd01fa3, Feb 2026, built), kept here: its own deployment is gone
 !public/artwork/dirty-window/
+# Natural Effects: the five live materials, copied from ambershen/natural-effect (gallery/ and skills/*/assets/*-surface.js)
+!public/artwork/natural-effects/
 .DS_Store
 .gstack/
 .claude/

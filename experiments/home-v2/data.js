@@ -60,9 +60,9 @@ export const leads = [
   {
     id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions', only: 'sand,ice',
     title: 'Natural Effects as the New Brush',
-    kind: 'Sand, ice', form: 'Materials as interface',
+    kind: 'Open-source framework', form: 'Materials as interface',
     question: 'What if natural materials became a language for interaction?',
-    line: 'Sketches become a story. Touch becomes fractured objects.',
+    line: 'An open framework for water, ice, fog, sand and snow you can touch.',
     href: '/work/#natural-effects',
     poster: new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
     stills: [
@@ -73,7 +73,7 @@ export const leads = [
       { label: 'Sand', url: 'https://naturaleffects.vercel.app/?mode=sand' },
       { label: 'Ice', url: 'https://naturaleffects.vercel.app/?mode=ice' },
     ],
-    links: [{ label: 'Read', url: '/work/#natural-effects' }],
+    links: [{ label: 'Read', url: '/work/#natural-effects' }, { label: 'Access', url: 'https://naturaleffects.vercel.app/' }, { label: 'Code', url: 'https://github.com/ambershen/natural-effect' }],
   },
   {
     // DRAFT: this entry has no page of its own yet. Title and line are placeholders for the industry work with AI models.

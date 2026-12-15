@@ -33,6 +33,8 @@ const ne = {
   windowHandPoster: img(new URL('../../images/natural-expressions/window-3688.jpg', import.meta.url)),
   windowHeart: img(new URL('../../images/natural-expressions/window-3686.mp4', import.meta.url)),
   windowHeartPoster: img(new URL('../../images/natural-expressions/window-3686.jpg', import.meta.url)),
+  film: '/films/natural-effects-film.mp4',
+  filmPoster: '/films/natural-effects-film.jpg',
 };
 
 // Shared by the selected-work feature and the case-study introduction.
@@ -93,19 +95,22 @@ export const caseStudies = [
     cover: false,
     materials: naturalMedia,
     opening: {
-      title: 'It began with a drawing.',
+      title: 'What if natural materials became a language for interaction?',
+      toc: 'The inquiry',
       blocks: [
-        'I drew on a fogged window and watched the moisture gradually change the mark. Nature became a temporary canvas: a surface to draw on, with its own texture, movement, and sense of time.',
-        {loops: [{video: ne.windowHeart, poster: ne.windowHeartPoster}], caption: 'Drawing on a fogged window — the starting point.'},
+        {lead: 'Voice becomes ripples. Sketches become a story. Touch becomes fractured objects.'},
+        'Natural Effects explores how the familiar behavior of a material can become a way to express something. I started with three, water, sand and ice, each with its own interaction. Fog and snow followed. Once there were five, a second question appeared: could a material study become something other people build with?',
+        {loops: [{video: ne.film, poster: ne.filmPoster}], caption: 'Five materials, each opened from its own folder: fog, ice, snow, sand and water.'},
+        'How can natural materials become a new canvas for self-expression, and how can that canvas be handed on?',
       ],
     },
     gallery: [],
     sections: {},
     chapters: [
-      {key: 'question', label: 'What if natural materials became a language for interaction?', toc: 'The inquiry', blocks: [
-        {lead: 'Voice becomes ripples. Sketches become a story. Touch becomes fractured objects.'},
-        'Natural Effects explores how the familiar behavior of a material can become a way to express something. Across water, sand, and ice, I am developing three distinct interactions: voice translated into ripples, agent-led drawing for projected storytelling, and touch translated into simulated pressure and fracture.',
-        'How can natural materials become a new canvas for self-expression—one where we can recreate familiar sensations and make something new through a digital experience?',
+      {key: 'drawing', label: 'It began with a drawing.', toc: 'The drawing', blocks: [
+        'I drew on a fogged window and watched the moisture gradually change the mark. Nature became a temporary canvas: a surface to draw on, with its own texture, movement, and sense of time.',
+        {loops: [{video: ne.windowHeart, poster: ne.windowHeartPoster}], caption: 'Drawing on a fogged window — the starting point.'},
+        'The window left me with a question: what makes a material feel like itself on a screen, and can that feeling be described precisely enough for someone else to rebuild it? I studied five materials (water, ice, fog, sand and snow), each tied to a place, and recorded how each one looks, answers to touch, makes a sound and recovers, including the versions that felt wrong.',
       ]},
       {key: 'water', label: 'Water', toc: 'Water · Voice', material: true, blocks: [
         {lead: 'Where inner emotions become visible'},
@@ -197,17 +202,11 @@ export const caseStudies = [
         }},
         {note: 'Ongoing exploration · Temperature', text: 'I am exploring temperature as another input: how could warmth trigger or change the fractures? Adding a temperature sensor is the next step in testing this interaction.'},
       ]},
-      {key: 'tools', label: 'Recipes for new materials and interfaces', toc: 'Reusable skills', blocks: [
-        {lead: 'A material study can become a recipe for something new.'},
-        'I extract the effects and their interaction principles into reusable skills for coding agents. Each skill carries a material’s behavior: how it responds to input, how a mark builds, and what continues after contact ends.',
-        'These skills can serve as recipes for UI design, new materials, and new interfaces. Water’s motion could shape responsive feedback; ice’s accumulated contact could inform an interface that responds to sustained input. Combining behaviors or changing the input opens up new surfaces and ways to interact.',
-        {link: {text: 'The open-source collection includes five material skills, shared touch and hand-tracking behaviors, and a Temporary Canvas recipe to adapt and combine in new designs.', label: 'Explore the Natural Effect skills', url: 'https://github.com/ambershen/natural-effect', more: {label: 'Try the material prototypes', url: 'https://naturaleffects.vercel.app/'}}},
-      ]},
-      {key: 'implementation', label: 'Implementation', blocks: [
-        {meta: 'Material simulation & interaction: TypeScript · Vite · Canvas 2D · WebGL shaders · MediaPipe hand tracking · Pointer and touchscreen input.'},
-        {meta: 'Sound & expression: Web Audio analysis · BPM and beat detection · Frequency-band and loudness mapping · Fish Audio speech-to-text with emotion tags · In-browser emotion reading (emotion2vec-web-distill) · Emotion-to-ripple mapping.'},
-        {meta: 'Story & drawing: Claude Code · Reusable agent skills · SVG stroke and motif libraries · JSON scene composition · Node.js rendering tools and PNG previews for visual critique.'},
-        {meta: 'Spatial experiments: TouchDesigner for the separate projection and reflection prototype.'},
+      {key: 'tools', label: 'From a brush to a framework', toc: 'From brush to framework', blocks: [
+        {lead: 'A material study can become something other people build with.'},
+        'Once the five materials existed, I assembled each one into a skill: instructions a coding agent reads before it builds. A skill holds the material’s starter code (one JavaScript file with no dependencies, for mouse, touch and pen), a demo page, its sounds, and a written study of how the material looks, answers touch and recovers, including the versions I rejected, so an agent starts from what the studies found instead of from nothing. Two more skills work across all five: natural motion, which turns touch, a mouse or hands seen by a camera (MediaPipe) into one steady stroke, and temporary canvas, the fogged window as a principle: drawing and storytelling on surfaces that slowly forget. Together they are an open framework under the MIT licence, installed in Claude Code or Codex. Water also has a piece of its own, [Water Whisper Room](https://ambershen.world/work/#water-whisper-room).',
+        {embed: {url: '/artwork/natural-effects/', title: 'Natural Effects: water, ice, fog, sand and snow, live'}},
+        {link: {text: 'Touch, drag or hold on each material above. The gallery adds looks, sliders and sound, and writes the request for your coding agent.', label: 'Explore the Natural Effect skills', url: 'https://github.com/ambershen/natural-effect', more: {label: 'Try the materials', url: 'https://naturaleffects.vercel.app/'}}},
       ]},
     ],
     links: [{label: 'Try the material prototypes', url: 'https://naturaleffects.vercel.app/'}, {label: 'Agent skills on GitHub', url: 'https://github.com/ambershen/natural-effect'}],

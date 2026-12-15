@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural Effects: the five materials</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a211c;--mut:#787068;--line:#e5e2de}
+:root.dark{--ink:#eee8e4;--mut:#a99b8f;--line:#332c27}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+figure{margin:0}
+.tile{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--line);touch-action:none;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+b{display:block;margin-top:10px;font-weight:600}
+span{display:block;color:var(--mut);font-size:13.5px}
+@media(max-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main id="live"></main>
+<script type="module">
+// The five materials, live, as the skills ship them (ambershen/natural-effect). Shown inside the case study's frame:
+// it follows the page's theme and sets the frame's height to its own.
+import { MATERIALS } from './gallery/materials.js';
+const root = document.getElementById('live');
+let host = null; try { host = frameElement; } catch {}
+const theme = () => { let t = null; try { t = parent.document.documentElement.dataset.theme; } catch {}
+  document.documentElement.classList.toggle('dark', t === 'dark' || new URLSearchParams(location.search).get('theme') === 'dark'); };
+theme();
+try { new MutationObserver(theme).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch {}
+for (const m of MATERIALS) {
+  const fig = document.createElement('figure'), tile = document.createElement('div'), c = document.createElement('canvas');
+  const name = document.createElement('b'), hint = document.createElement('span');
+  tile.className = 'tile'; c.setAttribute('aria-label', `${m.name}. ${m.hint}`);
+  name.textContent = m.name; hint.textContent = m.hint;
+  tile.append(c); fig.append(tile, name, hint); root.append(fig);
+  try {
+    const s = m.create(c), look = m.looks[0];
+    if (m.view) s.setView(m.view(look.id));
+    s.set(look.values);
+    m.attach(s, c, () => ({}));
+  } catch (e) { hint.textContent = 'This material needs WebGL.'; }
+}
+if (host) {
+  Object.assign(host.style, { border: '0', background: 'transparent', borderRadius: '0' });
+  const fit = () => { host.style.height = Math.ceil(root.getBoundingClientRect().height) + 4 + 'px'; };
+  new ResizeObserver(fit).observe(root); fit();
+}
+</script>
+</body>
+</html>
