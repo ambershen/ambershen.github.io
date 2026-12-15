@@ -240,7 +240,7 @@ const projects=[
       {title:'Designing AI as a learning partner.',text:'This project explores how an AI model can be designed as a learning partner for people, introducing a new educational experience through voice, character, and conversation. I shape how that partner speaks, listens, and responds, bringing reading, listening, and speaking into a shared learning experience.'}
     ],
     live:'https://sound-dictionaries.vercel.app',links:[{label:'View on GitHub',url:'https://github.com/ambershen/sound-dictionaries'}]},
-  // Dirty Window: the first version (ambershen/dirty-window at a18a8aa, Dec 2025), built and kept at /artwork/dirty-window/. The words are Amber's own: the old page's line, and the post that announced it.
+  // Dirty Window: the terminal-panel version (ambershen/dirty-window at cd01fa3, Feb 2026: window touch, weather, doodling, photo booth), built and kept at /artwork/dirty-window/. The words are Amber's own: the old page's line, and the post that announced it.
   {id:'dirty-window',title:'Dirty Window',tagline:'The most satisfying window you’ll ever clean. Part game, part meditation.',
     summary:['i’m excited to announce that I just made a very boring app.','you can now wipe a dirty window. you can apply splash effects. and you can even control how dirty it gets.','Dirty Window is the initial project that inspired me to build [Natural Effects](/work/#natural-effects).'],
     film:{video:dirtyFilm,poster:dirtyFilmPoster},video:dirtyFilm,poster:dirtyFilmPoster,live:'/artwork/dirty-window/'},
