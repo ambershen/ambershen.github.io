@@ -1,11 +1,10 @@
 // Initial content from Amber_Shen_Resume_OpenRouter.pdf.
 // Add confirmed awards, nominations, and community entries as they are supplied.
 export const about = {
-  intro: 'I’m Amber (Hanzi) Shen, a creative technologist working across engineering, product, and storytelling.',
-  bio: 'I build interactive experiences and demos, make films and developer tutorials, and help bring new technology to people. My professional work spans software engineering, technical product management, developer relations, and go-to-market strategy. I’m currently working on agentic video editing.',
+  intro: 'I work across engineering, design, product and storytelling.',
   sections: [
     {title: 'Experience', entries: [
-      ['2026 — Present', 'Fish Audio', 'Creative and Growth', 'Design, build, and produce voice-model demos for language learning, AI hardware, and customer-support agents. Developed integration partnerships with Nous Research, Hugging Face, and OpenClaw. Led a creator partnership program for the Drama 3 launch, reaching 13M views and 9%+ revenue growth.'],
+      ['2026 — Present', 'Fish Audio', 'Member of Technical Staff', 'Design, build, and produce voice-model demos for language learning, AI hardware, and customer-support agents. Developed integration partnerships with Nous Research, Hugging Face, and OpenClaw. Led a creator partnership program for the Drama 3 launch, reaching 13M views and 9%+ revenue growth.'],
       ['2026', 'Macroscope', 'GTM', 'Led product launches including Cloud Agent Orchestration, a model-training collaboration with Fireworks AI, and the creative campaign for a16z Tech Week, increasing website traffic by 50% during the week.'],
       ['2026', 'MiniMax', 'Developer Relations (Contract)', 'Built a self-evolving design agent for TouchDesigner with MiniMax and Nous Research models; demo content reached 300K+ views. Built Humanoid Index, an interactive index of humanoid robots.'],
       ['2025 — 2026', 'TRAE (ByteDance)', 'Global Product Operation Lead', 'Built the YouTube, Reddit, and X content program from the ground up. Led TRAE SOLO beta and GA launches across 15+ teammates, creating the hero video, website, and tutorials: 2M+ impressions and 150%+ registered-user growth. Ran the 50K+ member TRAE Community and created the TRAE Fellow program.'],

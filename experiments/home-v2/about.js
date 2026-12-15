@@ -1,6 +1,3 @@
-// About: the person first, then the record. Content is src/data/about.js (the introduction, the bio, and every
-// entry's description, which the current About page does not show). Each job opens to what was done there.
-// The dashed boxes are places for the personal writing still to come; they are prompts, not copy.
 import { bar, companion, statement, socials, $, el } from './page.js';
 import { about } from '../../src/data/about.js';
 import portrait from '../../me.jpg';
@@ -8,21 +5,12 @@ import portrait from '../../me.jpg';
 bar('about');
 const main = $('main');
 main.innerHTML = `<div class="about">
-  <aside class="who"><img alt="Amber Shen"><p class="mono"></p><h1></h1><ul></ul></aside>
-  <div class="story"><p class="lead"></p><p class="bio"></p><div class="slots"></div><div class="record"></div></div></div>`;
+  <aside class="who"><img alt="Amber Shen"><h1></h1><ul></ul></aside>
+  <div class="story"><p class="lead"></p><div class="record"></div></div></div>`;
 $('.who img').src = portrait;
-$('.who .mono').textContent = statement.role; $('.who h1').textContent = statement.name;
-$('.who ul').innerHTML = '<li><button type="button" data-contact>Say hello</button></li>' + socials.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('');
-$('.lead').textContent = about.intro; $('.bio').textContent = about.bio;
-
-// TO WRITE: replace each prompt with a paragraph (or delete the box). Nothing here is shown as copy.
-const SLOTS = [
-  ['What I want to research', 'The questions you want to work on, and why now. Two or three sentences a faculty reader can quote.'],
-  ['How I got here', 'The path in your own words: engineering, product, storytelling, and what turned you toward art and technology.'],
-  ['Outside of work', 'Whatever personal detail you want a reader to know.'],
-];
-// the prompts show in npm run dev only; the live site leaves them out
-if (import.meta.env.DEV) for (const [t, p] of SLOTS) { const s = el('div', 'slot'); s.innerHTML = '<b></b><p></p>'; $('b', s).textContent = 'To write · ' + t; $('p', s).textContent = p; $('.slots').append(s); }
+$('.who h1').textContent = statement.name;
+$('.who ul').innerHTML = socials.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a></li>`).join('');
+$('.lead').textContent = about.intro;
 
 const record = $('.record');
 for (const sec of about.sections.filter(s => !s.hidden && s.entries.length)) {

@@ -17,7 +17,7 @@ const PAGES = [['work', 'Work', '/work/'], ['sketchbook', 'Sketchbook', '/sketch
 export function bar(current) {
   const h = el('header', 'bar');
   h.innerHTML = `<a class="name" href="/">${esc(statement.name)}</a>
-    <nav aria-label="Sections">${PAGES.map(([k, t, u]) => `<a href="${u}"${k === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')}<a class="wide" href="/about/#contact" data-contact>Contact</a></nav>`;
+    <nav aria-label="Sections">${PAGES.map(([k, t, u]) => `<a href="${u}"${k === current ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
   $('nav', h).append(themeToggle());
   document.body.prepend(h);
   const solid = () => h.classList.toggle('solid', current === 'sketchbook' || scrollY > (current === 'home' ? innerHeight * 0.85 : 24));   // (the sketchbook's pictures pass under it)   // over content it needs a ground of its own
