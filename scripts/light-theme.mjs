@@ -18,7 +18,11 @@ ${SCOPE} .film-play:hover .film-play-icon{background:#1f4bff;color:#f9f8f5}
 ${SCOPE} #work-window .film-reel-nav:hover,${SCOPE} #work-window .newsletter-submit{background:#1f4bff;color:#f9f8f5;border-color:#1f4bff}
 ${SCOPE} #work-window .newsletter-submit:hover{background:#1639cc;border-color:#1639cc}
 `],
-  ['src/case-study.css', 'src/case-study-light.css', ''],
+  ['src/case-study.css', 'src/case-study-light.css', `
+/* Hand-tuned: a door shows the piece itself, which is made on black, so it stays dark on paper. */
+${SCOPE} .cs-door a{background:#000;color:#f6f1ec}
+${SCOPE} .cs-door a::after{background:radial-gradient(120% 140% at 0% 100%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%)}
+`],
 ];
 
 // Core tokens pinned by hand; everything else is derived from them.

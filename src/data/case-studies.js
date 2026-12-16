@@ -70,8 +70,76 @@ const bd = {
   caseAnatomy: img(new URL('../../images/bubble-diaries/case-anatomy.gif', import.meta.url)),
 };
 
+// Living Butterfly Sketch. Text source: the "Living Butterfly Sketch — case study copy" doc (Dec 2026).
+const lb = {
+  film: img(new URL('../../images/living-butterfly/house-demo.mp4', import.meta.url)),
+  filmPoster: img(new URL('../../images/living-butterfly/house-demo.jpg', import.meta.url)),
+  monarch: img(new URL('../../images/living-butterfly/monarch-specimen-and-generated.jpg', import.meta.url)),
+  lab: img(new URL('../../images/living-butterfly/lab-review.jpg', import.meta.url)),
+  space: img(new URL('../../images/living-butterfly/space-0118.jpg', import.meta.url)),
+  spaceClip: img(new URL('../../images/living-butterfly/space-clip.mp4', import.meta.url)),
+  spaceClipPoster: img(new URL('../../images/living-butterfly/space-clip.jpg', import.meta.url)),
+  house: img(new URL('../../images/living-butterfly/card.mp4', import.meta.url)),   // the butterfly house, recorded (lab/record-house.html)
+  housePoster: img(new URL('../../images/living-butterfly/card.jpg', import.meta.url)),
+};
+const houseUrl = '/artwork/living-butterfly/flight.html?count=32';
+
 
 export const caseStudies = [
+  {
+    slug: 'living-butterfly',
+    title: 'Living Butterfly Sketch',
+    year: '2026',
+    medium: 'Generative system · Human–AI labelling · Projected installation',
+    tagline: 'Evolving nature’s patterns through human–AI co-creation with a generative system.',
+    status: 'in-progress',
+    thumb: lb.filmPoster,
+    cover: false,
+    opening: {
+      title: 'Every butterfly here begins as a real one.',
+      blocks: [
+        'Living Butterfly Sketch is an ongoing collection of generated butterflies. Each one descends from a museum specimen, and new ones are made the way two related species cross in nature.',
+        'So far there are nearly 4 million, from 80 species, 94 additional specimens, and the crosses of 1,943 related pairs.',
+        'This project asks how a generative system can stay faithful to nature and still be open to people shaping it.',
+        {video: lb.film, poster: lb.filmPoster},
+      ],
+    },
+    gallery: [],
+    sections: {},
+    chapters: [
+      {key: 'made', label: 'How is a new butterfly made?', toc: 'The study · Marking · Crossing', blocks: [
+        'A butterfly wing follows rules. The veins come first, markings sit in the cells between them, and bands run parallel to the outer edge. I studied these rules from the plates of Seitz’s Die Gross-Schmetterlinge der Erde, now in the public domain, and from specimen photographs that museums share through [GBIF](https://www.gbif.org/).',
+        'A model reads each photograph and describes the wing in a small vocabulary: ground colour, bands, margins, rows of spots, veins, rays.',
+        'The system crosses only related species: two from the same subfamily, or from the same family when no closer partner exists.',
+        {image: lb.monarch, alt: 'A monarch butterfly specimen photograph beside the monarch generated from it', caption: 'A monarch specimen (left; The University of Texas at Austin, via GBIF, CC0) and the monarch generated from it (right).'},
+      ]},
+      {key: 'lab', label: 'The Butterfly Lab', toc: 'Labelling', blocks: [
+        'Before a new source specimen is used for breeding, I label and verify its reading by hand. In the Butterfly Lab, each model reading is shown beside its source photograph and is either approved or returned with an annotation.',
+        'The model proposes a description; human labels serve as ground truth for what counts as each species.',
+        'The model’s misreadings turned out to be the most useful part. Each rejected reading pointed to something the vocabulary could not yet say: forewings and hindwings built on different plans, streaks running along the cells, margins that have lost their scales. Each became a new word (hindwing, rays, glass), and the species were read again.',
+        {image: lb.lab, alt: 'The Butterfly Lab: a Graphium sarpedon specimen photograph beside the butterfly drawn from the model’s reading, with its colours, patterns and description', caption: 'The Butterfly Lab: a specimen, the butterfly drawn from the model’s reading, and the reading itself.'},
+        'Any vision model can read a specimen with this system. What carries the work is the vocabulary, and the verification-in-the-loop that keep extending it. I co-created with AI to turn nature’s rules into a new visual generation.',
+      ]},
+      {key: 'brush', label: 'Flight becomes a brush', toc: 'The new brush', blocks: [
+        'In the butterfly house, the butterflies fly across a dark wall and paint as they go. Each drags a flat brush behind it, its bristles coloured from a band across its own wing. Pressure follows speed, and a dry brush skips.',
+        'The house is written in WebGL2 and GLSL shaders. The bristles shed fibres, which are GPU particles.',
+        {embed: {url: houseUrl, title: 'The butterfly house', ratio: '16 / 9', open: houseUrl}},
+      ]},
+      {key: 'space', label: 'In the space', toc: 'In the space', blocks: [
+        'The butterfly house is also an immersive installation. The butterflies respond to how people move. Hurry, and the ones near you scatter. Stand still for a while, and one comes to land on you, until you move again.',
+        'Zhuangzi once dreamed he was a butterfly. When he woke, he could not tell whether he was Zhuang Zhou who had dreamed of a butterfly, or a butterfly dreaming it was Zhuang Zhou ([Zhuangzi, ch. 2](https://ctext.org/zhuangzi/adjustment-of-controversies)). This room recreates the feeling of that dream. The visitor’s movement and the butterflies’ flight become one painting, and it is hard to tell who is dreaming whom.',
+        {photos: [
+          {video: lb.spaceClip, poster: lb.spaceClipPoster, alt: 'A moment of the wall in motion'},
+          {image: lb.space, alt: 'Butterflies and their painted trails projected across the wall of a dark room, above a long table set with flowers'},
+        ]},
+      ]},
+      {key: 'enter', label: 'The Butterfly House', toc: 'The Butterfly House', blocks: [
+        'The butterflies across this portfolio come from Living Butterfly Sketch as well. The butterfly you hatch on the home page, the pointer that follows you, and the butterflies that fly beside each project are drawn from the same collection.',
+        {door: {label: 'Enter the Butterfly House', url: houseUrl, video: lb.house, poster: lb.housePoster}},
+      ]},
+    ],
+    links: [],
+  },
   {
     slug:'soft-matter',title:'Soft Matter',year:'2026',medium:'Type design · Creative coding · 3D printing',
     tagline:softMatterTagline,status:'published',cover:false,gallery:[],sections:{},

@@ -98,6 +98,16 @@ function block(b) {
     if (b.embed.id) figure.id = b.embed.id;
     const frame = el('iframe');
     frame.src = b.embed.url; frame.title = b.embed.title; frame.loading = 'lazy';
+    if (b.embed.ratio) { frame.style.height = 'auto'; frame.style.aspectRatio = b.embed.ratio; }   // a piece with a fixed shape, as a wall
+    // open: a click anywhere in the piece opens it on its own page (the pointer still plays with it here).
+    // Same-origin pieces only; the click is caught before the piece's own, so it never navigates the frame.
+    if (b.embed.open) frame.addEventListener('load', () => {
+      try {
+        const doc = frame.contentDocument;
+        doc.head.append(Object.assign(doc.createElement('style'), {textContent: 'html,body,canvas{cursor:pointer!important}'}));
+        doc.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); window.open(b.embed.open, '_blank', 'noopener'); }, true);
+      } catch (e) { /* another origin: the piece keeps its own clicks */ }
+    });
     frame.allow = 'autoplay; clipboard-write'; frame.referrerPolicy = 'no-referrer';
     figure.append(frame);
     return figure;
@@ -192,8 +202,16 @@ function block(b) {
     }
     return flow;
   }
+  // A way into a piece that runs on its own page: a window onto it (a looping recording), its name across it.
+  if (b.door) {
+    const figure = el('figure', 'cs-door'), a = el('a');
+    a.href = b.door.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.append(loop(b.door.video, b.door.poster, ''), el('span', 'cs-door-label', b.door.label));
+    figure.append(a);
+    return figure;
+  }
   if (b.link) {
-    const n = el('aside', b.link.text ? 'cs-callout' : 'cs-links'), a = el('a', '', `${b.link.label}`);
+    const n = el('aside', b.link.button ? 'cs-cta' : b.link.text ? 'cs-callout' : 'cs-links'), a = el('a', '', `${b.link.label}`);   // button: a way into the piece itself
     a.href = b.link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
     if (b.link.text) n.append(el('p', '', b.link.text));
     n.append(a);
@@ -210,7 +228,7 @@ function block(b) {
   }
   else if (b.photos) { // upright photographs side by side
     const grid = el('div', 'cs-loops cs-photos');
-    for (const p of b.photos) grid.append(media({image: p.image}, p.alt || ''));
+    for (const p of b.photos) grid.append(p.video ? loop(p.video, p.poster, p.alt) : media({image: p.image}, p.alt || ''));   // (a clip among them plays as a moving photograph)
     fig.append(grid);
   }
   else if (b.image) fig.append(media({image:b.image},b.alt||b.caption||''));
