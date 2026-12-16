@@ -36,7 +36,7 @@ export function caseView(p, opts = {}) {
       doc.head.append(Object.assign(doc.createElement('style'), { textContent:
         '.cs-title,.cs-tagline,.cs-demo,.cs-toc,.cs-footer,.cs-pager,.contact-launcher{display:none!important}html,body{background:transparent!important;overflow:hidden!important}#case-study{padding-top:0!important;margin-top:0!important}' +
         // one column, in the middle: the contents are in the rail beside the frame, so their column here goes too
-        '.cs-solo .cs-part-label,.cs-solo .cs-part-title{display:none!important}main{max-width:none!important;padding-left:0!important;padding-right:0!important}.cs-hero,.cs-body,.cs-sections{max-width:780px!important;margin-left:auto!important;margin-right:auto!important}.cs-body{display:block!important}.cs-section>*:not(figure){max-width:none!important}' }));
+        '.cs-solo .cs-part-label,.cs-solo .cs-part-title{display:none!important}main{max-width:none!important;padding-left:0!important;padding-right:0!important}.cs-hero,.cs-body,.cs-sections{max-width:820px!important;margin-left:0!important;margin-right:0!important}.cs-body{display:block!important}.cs-hero{padding-top:0!important;padding-bottom:0!important}.cs-opening{margin-top:0!important}.cs-section>*:not(figure){max-width:none!important}' }));
       // the framed page keeps its own theme (dark unless told): it follows this page's
       const tone = () => { if (isLight()) doc.documentElement.dataset.theme = 'light'; else delete doc.documentElement.dataset.theme; };
       tone(); onThemeChange(tone);

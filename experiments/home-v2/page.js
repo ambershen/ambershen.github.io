@@ -119,20 +119,23 @@ function sinkOnHover() {
 // with no delay; its head is the point, and over anything to click it is a little bigger. Carried quickly it leaves
 // a fine line that soon fades. In a dialog the ordinary pointer returns (base.css). Touch screens have no pointer.
 const FINE = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
-export function companion() {
+// The home page asks for it worn later ({ on: false }): it turns it on and off (on), and dresses it in the newest
+// butterfly hatched there (wear).
+const lastHatched = () => { try { const ns = JSON.parse(localStorage.getItem('hatched') || '[]').filter(Number.isFinite); if (ns.length) return ns[ns.length - 1]; } catch {} return 0; };
+export function companion({ on = true } = {}) {
   if (!FINE() || typeof randomGene !== 'function') return null;
-  let n = 1;
-  try { const ns = JSON.parse(localStorage.getItem('hatched') || '[]').filter(Number.isFinite); if (ns.length) n = ns[ns.length - 1]; } catch {}
+  let n = lastHatched() || 1;
   let look;
   try { look = butterflyLook(n); } catch (e) { console.warn(e); return null; }
-  const css = cursorCss(look);
-  document.head.append(el('style', null, css));
-  document.documentElement.classList.add('fly');
+  let css = cursorCss(look);
+  const style = el('style', null, css); document.head.append(style);
+  const root = document.documentElement;
+  if (on) root.classList.add('fly');
   const line = trail(look);
   let paused = false;
   // every point the mouse went through, not only one a frame, so a quick stroke is a smooth line
   const follow = (e, dx = 0, dy = 0) => {
-    if (e.pointerType === 'touch' || paused || e.target.closest?.('dialog')) return;
+    if (e.pointerType === 'touch' || paused || !root.classList.contains('fly') || e.target.closest?.('dialog')) return;
     const all = e.getCoalescedEvents?.();
     for (const p of all?.length ? all : [e]) line.add(p.clientX + dx, p.clientY + dy, p.timeStamp);
   };
@@ -147,5 +150,10 @@ export function companion() {
     },
     point(x, y) { if (!paused) line.add(x, y); },   // something other than the mouse is pointing (a hand before the camera): the line follows it
     pause(v) { paused = v; if (v) line.clear(); },  // e.g. while a film plays
+    on(v) { root.classList.toggle('fly', v); if (!v) line.clear(); },
+    wear(next = lastHatched()) {                    // the newest butterfly, if it is not the one worn already
+      if (!next || next === n) return;
+      try { Object.assign(look, butterflyLook(next)); n = next; style.textContent = css = cursorCss(look); } catch (e) { console.warn(e); }
+    },
   };
 }

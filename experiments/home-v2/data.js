@@ -8,7 +8,7 @@ import { videoPoster } from '../../src/data/video-posters.js';
 // `after` is your own line from the current home page. (pricharielp.space ends hers with "but always a kid":
 // that is her signature line, so it is not copied here. Write any ending of your own in its place.)
 export const heading = {
-  words: ['builder,', 'designer,', 'creator,', 'operator,'],
+  words: ['builder,', 'designer,', 'tinkerer,'],
   after: 'I create things to feel alive.',
   description: '',   // a sentence or two under the heading, in your own words. Empty: nothing is shown
 };
@@ -29,9 +29,10 @@ export const leads = [
     kind: 'Interactive installation', form: 'Generative evolution',
     line: 'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far. Draw a sketch to hatch your own.',
     href: '/work/#living-butterfly',
-    poster: new URL('../../images/living-butterfly/card.jpg', import.meta.url).href,
-    loop: new URL('../../images/living-butterfly/card.mp4', import.meta.url).href,
-    links: [{ label: 'Read', url: '/work/#living-butterfly' }, { label: 'Hatch one', url: '/artwork/living-butterfly/' }, { label: 'Butterfly house', url: '/artwork/living-butterfly/flight.html' }],
+    // the cover: the house in a room (the last seconds of house-demo.mp4, silent): butterflies across a wall at night, a lamp below
+    poster: new URL('../../images/living-butterfly/space.jpg', import.meta.url).href,
+    loop: new URL('../../images/living-butterfly/space-loop.mp4', import.meta.url).href,
+    links: [{ label: 'Read', url: '/work/#living-butterfly' }, { label: 'The Butterfly House', url: '/artwork/living-butterfly/flight.html?count=32' }],
   },
   {
     id: 'bubble-diaries', n: 56, short: 'Bubble', slug: 'bubble-diaries',
@@ -55,7 +56,7 @@ export const leads = [
     line: 'Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',
     href: '/work/#water-whisper-room',
     poster: new URL('../../images/natural-expressions/water-demo.jpg', import.meta.url).href,
-    links: [{ label: 'Read', url: '/work/#water-whisper-room' }, { label: 'Access', url: 'https://water-whisper-room.vercel.app/' }, { label: 'Code', url: 'https://github.com/ambershen/natural-effect' }],
+    links: [{ label: 'Read', url: '/work/#water-whisper-room' }, { label: 'Room', url: 'https://water-whisper-room.vercel.app/' }],
   },
   {
     id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions', only: 'sand,ice',
@@ -64,33 +65,21 @@ export const leads = [
     question: 'What if natural materials became a language for interaction?',
     line: 'An open framework for water, ice, fog, sand and snow you can touch.',
     href: '/work/#natural-effects',
-    poster: new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
-    stills: [
-      new URL('../../images/natural-expressions/sand-demo.jpg', import.meta.url).href,
-      new URL('../../images/natural-expressions/ice.jpg', import.meta.url).href,
-    ],
-    parts: [
-      { label: 'Sand', url: 'https://naturaleffects.vercel.app/?mode=sand' },
-      { label: 'Ice', url: 'https://naturaleffects.vercel.app/?mode=ice' },
-    ],
-    links: [{ label: 'Read', url: '/work/#natural-effects' }, { label: 'Access', url: 'https://naturaleffects.vercel.app/' }, { label: 'Code', url: 'https://github.com/ambershen/natural-effect' }],
+    // the cover: the Natural Effects film (Dec 2026 cut, silent here), playing while the row is pointed at
+    poster: new URL('../../images/natural-expressions/natural-effects-cover.jpg', import.meta.url).href,
+    loop: new URL('../../images/natural-expressions/natural-effects-cover.mp4', import.meta.url).href,
+    links: [{ label: 'Read', url: '/work/#natural-effects' }, { label: 'Try', url: 'https://naturaleffects.vercel.app/' }, { label: 'Code', url: 'https://github.com/ambershen/natural-effect' }],
   },
   {
-    // DRAFT: this entry has no page of its own yet. Title and line are placeholders for the industry work with AI models.
-    id: 'ai-models', n: 114, short: 'AI models',
-    title: 'Designing with AI models',
-    kind: 'Industry work', form: 'Voice, language, multimodal',
+    // the model as a learning partner. No case-study page: it opens on its own data (src/data/portfolio.js), its film first
+    id: 'sound-dictionaries', n: 114, short: 'Sound Dictionaries',
+    title: 'Sound Dictionaries',
+    kind: 'Model as learning partner', form: 'Product',
     question: 'What if a dictionary could speak, and listen?',
-    line: 'Products and demos built on voice, language and multimodal models: a model as a learning partner, a social map for working together, and launch work for Fish Audio and TRAE.',
-    href: '/work/#ai-models',
-    poster: new URL('../../images/sound-dictionaries/frontpage.jpg', import.meta.url).href,
-    parts: [
-      { label: 'Sound Dictionaries', url: '/work/#sound-dictionaries' },
-      { label: 'DeskMate', url: '/work/#deskmate' },
-      { label: 'Fish Audio', url: '/video/#films' },
-      { label: 'TRAE', url: '/work/#trae' },
-    ],
-    links: [{ label: 'Read', url: '/work/#ai-models' }],
+    line: 'Exploring new ways of learning with AI voices: hear a word, say it back, then use it in a conversation.',
+    href: '/work/#sound-dictionaries',
+    poster: new URL('../../images/sound-dictionaries/pronunciation-demo.jpg', import.meta.url).href,
+    links: [{ label: 'Read', url: '/work/#sound-dictionaries' }, { label: 'Try', url: 'https://sound-dictionaries.vercel.app/' }],
   },
 ];
 
@@ -116,7 +105,7 @@ export const INKS = [['morpho blue', 203, 92, 56], ['holly blue', 224, 62, 74], 
 // workCards), with what it opens (projects). Natural Effects' Water, Sand and Ice are left out: the lead holds them.
 // A piece opens in place like a lead. One with a case study (Soft Matter) reads that page; the others are drawn
 // from their own data (sections, a deck of slides, studies). Order: the old grid's.
-const LEAD_IDS = new Set(['living-butterfly', 'bubble-diaries', 'natural-effects']);
+const LEAD_IDS = new Set(['living-butterfly', 'bubble-diaries', 'natural-effects', 'sound-dictionaries']);
 const cardOf = id => workCards.find(c => c.project === id);
 const projectOf = id => projects.find(p => p.id === id);
 const caseSlug = { 'soft-matter': 'soft-matter' };   // pieces whose reading is a case-study page under /work/<slug>/
@@ -131,7 +120,7 @@ export const others = workCards.filter(c => !LEAD_IDS.has(c.project)).map(c => {
     id: c.project, title: c.title, kind, form, line: c.line, href, slug: caseSlug[c.project], project: p,
     poster, loop: video && !p.sound ? video : undefined,
     cover: c.flash && p.flash ? { flash: p.flash } : c.loop ? { loop: c.loop } : null,   // the old grid's moving covers: quick cuts, or a loop that plays by itself
-    links: [{ label: 'Read', url: href }, ...(c.links || []).filter(l => !/^#/.test(l.url))],
+    links: [...(c.read === false ? [] : [{ label: 'Read', url: href }]), ...(c.links || []).filter(l => !/^#/.test(l.url))],
   };
 });
 // the leads' own data, for a lead that has no case-study page of its own (Living Butterfly Sketch)

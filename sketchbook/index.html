@@ -23,7 +23,7 @@
     .plate { position: absolute; margin: 0; translate: -50% -50%; }
     .plate:hover, .plate:focus-within { z-index: 99 !important; }   /* the one you are looking at comes to the top of the pile */
     .plate button { display: block; width: 100%; padding: 0; border: 0; background: #111; cursor: inherit; overflow: hidden; box-shadow: 0 2px 14px rgba(0, 0, 0, .14); }
-    .plate img, .plate video { display: block; width: 100%; height: auto; pointer-events: none; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .plate img, .plate video { display: block; width: 100%; height: var(--h, auto); object-fit: cover; pointer-events: none; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
     .plate button:hover img, .plate button:hover video, .plate button:focus-visible img { transform: scale(1.03); }
     .plate figcaption { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; opacity: 0; transition: opacity .3s; pointer-events: none; }
     .plate:hover figcaption, .plate:focus-within figcaption { opacity: 1; }

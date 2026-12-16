@@ -123,9 +123,9 @@ export function trail(look) {
   let pd = 1, raf = 0, pts = [], dirty = false;
   const size = () => { pd = Math.min(2, devicePixelRatio || 1); c.width = Math.round(innerWidth * pd); c.height = Math.round(innerHeight * pd); };
   size(); addEventListener('resize', size);
-  const [r, g, b] = look.wash;
   const frame = () => {
     raf = 0;
+    const [r, g, b] = look.wash;
     const now = performance.now();
     while (pts.length && now - pts[0].t > LIFE * 1000) pts.shift();
     if (dirty) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); dirty = false; }

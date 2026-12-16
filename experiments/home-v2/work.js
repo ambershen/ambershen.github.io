@@ -23,7 +23,7 @@ leads.forEach((p, i) => {
       <h3><a href="${href(p)}">${esc(p.title)}</a></h3>
       ${p.question ? `<p class="q">${esc(p.question)}</p>` : ''}
       <p class="line">${esc(p.line)}</p>
-      <p class="links"><a href="${href(p)}">Open</a>${p.links.filter(l => l.label !== 'Read').map(l => `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('')}</p>
+      ${p.links.length ? `<p class="links">${p.links.map(l => l.label === 'Read' ? `<a href="${href(p)}">Read</a>` : `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('')}</p>` : ''}
     </div><div class="slot"></div>`;
   // a row's film plays while it is pointed at
   const v = $('video', row);
@@ -41,7 +41,7 @@ leads.forEach((p, i) => {
         <p class="lab">${[p.kind, p.form].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</p>
         <h3><a href="${href(p)}">${esc(p.title)}</a></h3>
         <p class="line">${esc(p.line)}</p>
-        <p class="links"><a href="${href(p)}">Open</a>${p.links.filter(l => l.label !== 'Read').map(l => `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('')}</p>
+        ${p.links.length ? `<p class="links">${p.links.map(l => l.label === 'Read' ? `<a href="${href(p)}">Read</a>` : `<a href="${l.url}"${ext(l.url)}>${esc(l.label)}</a>`).join('')}</p>` : ''}
       </div><div class="slot"></div>`;
     if (p.cover) $('.media', row).replaceChildren(p.cover.flash ? flashCover(p.cover.flash) : loopCover(p.cover.loop, p.poster));
     const v = !p.cover && $('video', row);   // a film that plays while the tile is pointed at

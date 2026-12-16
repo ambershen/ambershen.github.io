@@ -2,7 +2,7 @@
 // a butterfly of the edition that wears it (sketch.js: findButterfly), and it flies off and paints.
 // Nothing has to be chosen or explained: on arrival three strokes draw themselves and hatch, and the colour changes
 // by itself after each butterfly. The swatches are there for anyone who wants a particular one.
-import { bar, workSection, indexSection, wall, heading, leads, $, el, PHONE } from './page.js';
+import { bar, workSection, indexSection, wall, heading, leads, companion, $, el, PHONE } from './page.js';
 import { INKS } from './data.js';
 
 bar('home');
@@ -27,6 +27,19 @@ const jump = $('.jump');
 jump.innerHTML = '<li><span class="mono">Selected work</span></li>';
 leads.forEach((p, i) => { const li = el('li'), a = el('a'); a.href = p.href; a.innerHTML = `<i>${String(i + 1).padStart(2, '0')}</i><b></b>`; a.querySelector('b').textContent = p.title; li.append(a); jump.append(li); });
 workSection($('main')); indexSection($('main'));
+
+// ---- once butterflies have hatched here, the newest becomes the pointer below the sheet: from Selected work down.
+// Over the sheet it is the brush again, to draw the next one.
+const fly = companion({ on: false });
+if (fly) {
+  const work = $('#work');
+  const check = () => {
+    const below = work.getBoundingClientRect().top < innerHeight * 0.55, hatched = (() => { try { return JSON.parse(localStorage.getItem('hatched') || '[]').length > 0; } catch { return false; } })();
+    if (below && hatched) fly.wear();
+    fly.on(below && hatched);
+  };
+  addEventListener('scroll', check, { passive: true }); addEventListener('hatched', check); check();
+}
 
 const house = wall({ count: 0 });   // no butterflies but the ones that hatch here: the words stay clear
 if (house) { const side = () => { house.region = PHONE.matches ? [0.08, 0.92, 0.66, 0.94] : [0.52, 0.95, 0.14, 0.86]; }; side(); addEventListener('resize', side); }
@@ -92,9 +105,10 @@ function hatchNow(byVisitor) {
   if (!chosen) { turn = (turn + 1) % ROUND.length; choose(ROUND[turn]); }
   if (byVisitor) cue.classList.add('used');
   if (!found) return;
-  try {   // here the pointer stays a pointer; on the other pages the last one hatched becomes it (page.js: companion)
+  try {   // the newest hatched is the pointer: here below the sheet, and on the other pages (page.js: companion)
     const kept = JSON.parse(localStorage.getItem('hatched') || '[]'); kept.push(found.n); localStorage.setItem('hatched', JSON.stringify(kept.slice(-3)));
   } catch {}
+  dispatchEvent(new Event('hatched'));
   const f = house && house.hatch(found.n, cx, cy);
   if (!f) return;
   mine.push(f); if (mine.length > 8) mine.shift().life = 0;   // the oldest flies off

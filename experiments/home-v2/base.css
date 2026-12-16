@@ -51,8 +51,33 @@ main { position: relative; z-index: 1; }
 :root:not([data-theme=light]) .line { color: #cfc5bd; }
 .parts, .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; }
 .parts a { font: 450 13px/1.3 var(--ui); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.links a { font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding-bottom: 5px; border-bottom: 1px solid var(--text); }
-.parts a:hover, .links a:hover { color: var(--accent); border-color: var(--accent); }
+/* the ways into a piece: specimen labels. Each is a small paper tag with its pin; the first (Read) has the darker edge */
+.links { gap: 10px; }
+.links a { position: relative; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  padding: 9px 13px 9px 25px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); transform-origin: 13px 50%; transition: border-color .3s, color .3s; }
+.links a::before { content: ''; position: absolute; left: 10px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line); transition: background .3s; }
+.links a:first-child { border-color: var(--text); }
+.links a:hover { color: var(--accent); border-color: var(--accent); }
+.links a:hover::before { background: var(--accent); }
+.parts a:hover { color: var(--accent); border-color: var(--accent); }
+/* a butterfly lands: what is pointed at takes its weight, as a twig does. It dips a hair, trembles, and settles a
+   little lower; a tag swings from its pin. Small enough to be felt more than seen. */
+@keyframes perch {
+  0% { transform: none; }
+  16% { transform: translateY(1.6px) rotate(.9deg); }
+  34% { transform: translateY(-.5px) rotate(-.45deg); }
+  52% { transform: translateY(.9px) rotate(.25deg); }
+  70% { transform: translateY(.35px) rotate(-.1deg); }
+  100% { transform: translateY(.6px) rotate(0); }
+}
+@keyframes perch-soft {   /* the same, for a word in a line: no swing, only the weight */
+  0% { transform: none; } 18% { transform: translateY(1.2px); } 38% { transform: translateY(-.35px); } 60% { transform: translateY(.6px); } 100% { transform: translateY(.4px); }
+}
+.links a:hover { animation: perch .95s cubic-bezier(.3, .7, .3, 1) both; }
+.bar nav a, .who ul a, .case-next b, .case-head .back { display: inline-block; }
+.bar nav a:hover, .who ul a:hover, .case-next a:hover b, .case-next button:hover b, .case-head .back:hover { animation: perch-soft .8s cubic-bezier(.3, .7, .3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .links a:hover, .bar nav a:hover, .who ul a:hover, .case-next a:hover b, .case-next button:hover b, .case-head .back:hover { animation: none; } }
+
 
 .more { padding-bottom: 80px; }
 .more ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -83,6 +108,10 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 
 /* ---- a case study: the piece first (to touch, or to watch), then what it is in one strip, then the reading */
 @view-transition { navigation: auto; }   /* between pages of the site: a picture that is on both pages grows from one into the other */
+/* one column for the whole piece: the title, its question, the reading and the way on share one left edge (the
+   reading's), and the column with the chapters beside it sits in the middle of the page */
+.case { --rail: 190px; --gap: clamp(20px, 4vw, 64px); --col: 820px; max-width: calc(var(--rail) + var(--gap) + var(--col)); margin-inline: auto; }
+.case-head, .case > .proj, .case > .stage, .case > .case-none, .case-next { margin-left: calc(var(--rail) + var(--gap)); }
 .case-head { margin-bottom: clamp(18px, 2.4vw, 30px); }
 .case-head .back { display: inline-block; margin-bottom: 22px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; text-decoration: none; }
 .case-head .back:hover { color: var(--accent); }
@@ -104,7 +133,7 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 .facts .todo dd { color: var(--muted); border: 1px dashed var(--muted); padding: 6px 9px; font-size: 12.5px; }
 .facts dd a { margin-right: 14px; text-decoration: none; border-bottom: 1px solid var(--text); padding-bottom: 2px; }
 .facts dd a:hover { color: var(--accent); border-color: var(--accent); }
-.case-body { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); margin-top: clamp(26px, 4vw, 54px); }
+.case-body { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); margin-top: clamp(26px, 4vw, 54px); }
 .rail { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
 .rail button { padding: 7px 0 7px 14px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; text-align: left; font: 400 12.5px/1.35 var(--ui); transition: color .2s, border-color .2s; }
 .rail button:hover { color: var(--text); }
@@ -123,6 +152,8 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
   .facts .q { grid-column: 1 / -1; border-top: 0; }
   .case-body { grid-template-columns: 1fr; }
   .rail { display: none; }
+  .case { max-width: none; }
+  .case-head, .case > .proj, .case > .stage, .case > .case-none, .case-next { margin-left: 0; }
 }
 
 /* ---- the inner pages (Sketchbook, Video, About) */
@@ -167,7 +198,7 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 
 /* A piece without a case-study page: its own chapters, pictures, slides and studies, in one reading column. */
 .proj { margin-top: clamp(30px, 4vw, 56px); font: 400 17px/1.7 var(--long); }
-.proj > p, .proj > section, .proj > .film { max-width: 820px; margin-inline: auto; }   /* the reading column; a deck of slides takes the whole width */
+.proj > p, .proj > section, .proj > .film { max-width: var(--col, 820px); }   /* the reading column (the piece's own column is as wide) */
 .proj > p, .proj section p { margin-block: 0 18px; }
 .proj p a { color: inherit; text-decoration: underline 1px; text-underline-offset: .18em; text-decoration-color: var(--muted); transition: color .2s, text-decoration-color .2s; }
 .proj p a:hover { color: var(--accent); text-decoration-color: var(--accent); }

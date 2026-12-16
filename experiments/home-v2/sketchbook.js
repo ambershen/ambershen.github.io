@@ -14,22 +14,38 @@ const world = $('.world'), hint = $('.hint'), handBtn = $('.hand-btn');
 const pieces = items.map(it => ({ ...it, poster: it.poster || (it.video ? videoPoster(it.video) : '') }));
 const rnd = Math.random;
 
-// ---- one tile: four blocks, and in each block every piece once, in a loose grid of its own shuffling: well off its
-// place, some four times the size of others, lying over their neighbours. Four different scatters side by side make a
-// tile larger than the screen even from far off, so the repeat is never seen whole.
+// ---- one tile: four blocks, and in each block every piece once, in a loose grid of its own shuffling: each piece at its
+// own size somewhere inside its own cell, so none lies over another (a tidy wall, not a pile). Four different
+// scatters side by side make a tile larger than the screen even from far off, so the repeat is never seen whole.
 const phone = matchMedia('(max-width: 760px)').matches;
 const COLS = phone ? 3 : 5, ROWS = Math.ceil(pieces.length / COLS), CW = phone ? 240 : 390, CH = phone ? 270 : 400;
 const BW = COLS * CW, BH = ROWS * CH, TW = BW * 2, TH = BH * 2;
 const ZMIN = Math.max(phone ? 0.5 : 0.4, innerWidth / TW * 1.04, innerHeight / TH * 1.04), ZMAX = 2.4;
+// each picture's shape first (its poster or image, at most a moment's wait), so a piece's box is known before it is placed
+const aspects = await Promise.all(pieces.map(it => new Promise(done => {
+  const src = it.video ? it.poster : it.image; if (!src) return done(4 / 3);
+  const im = new Image(), t = setTimeout(() => done(4 / 3), 1500);
+  im.onload = () => { clearTimeout(t); done(im.naturalWidth / im.naturalHeight || 4 / 3); }; im.onerror = () => { clearTimeout(t); done(4 / 3); };
+  im.src = src;
+})));
+const GAP = phone ? 22 : 36, ROOM_W = CW - GAP, ROOM_H = CH - GAP - 28;   // a cell's room, and the line under it for the caption
 const spots = [];
 for (let by = 0; by < 2; by++) for (let bx = 0; bx < 2; bx++) {
   const order = pieces.map((_, i) => i);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  // the first block opens with Calligramme in its middle cell and Looping Chapel beside it
+  if (!bx && !by) [['Calligramme', 0], ['Looping Chapel', 1]].forEach(([name, step]) => {
+    const p = pieces.findIndex(it => it.title.startsWith(name)), at = Math.floor(ROWS / 2) * COLS + Math.floor(COLS / 2) + step;
+    if (p < 0 || at >= order.length) return; const k = order.indexOf(p); [order[k], order[at]] = [order[at], order[k]];
+  });
   order.forEach((p, k) => {
     const c = k % COLS, r = Math.floor(k / COLS);
-    spots.push({ p, first: !bx && !by, layer: 1 + Math.floor(rnd() * 20),
-      x: bx * BW + (c + 0.5 + (rnd() - 0.5) * 0.8 + (r % 2) * 0.3) * CW, y: by * BH + (r + 0.5 + (rnd() - 0.5) * 0.7) * CH,
-      w: (phone ? 110 : 150) + Math.pow(rnd(), 1.7) * (phone ? 190 : 400) });   // mostly small, now and then a large one
+    const a = aspects[p];
+    let w = ROOM_W * (0.42 + 0.58 * Math.pow(rnd(), 1.4)), h = w / a;   // mostly smaller, now and then one fills its cell
+    if (!bx && !by && /^(Calligramme|Looping Chapel)/.test(pieces[p].title)) { w = ROOM_W * 0.95; h = w / a; }   // the two the sheet opens on, at their fullest
+    if (h > ROOM_H) { h = ROOM_H; w = h * a; }
+    spots.push({ p, first: !bx && !by, layer: 1, w, h,
+      x: bx * BW + (c + 0.5 + (r % 2) * 0.3) * CW + (rnd() - 0.5) * (ROOM_W - w), y: by * BH + (r + 0.5) * CH - 14 + (rnd() - 0.5) * (ROOM_H - h) });
   });
 }
 // enough copies of the tile to cover the screen at the farthest zoom, whichever way it has moved
@@ -37,7 +53,7 @@ const NX = Math.ceil(innerWidth / (TW * ZMIN)) + 1, NY = Math.ceil(innerHeight /
 for (let ty = 0; ty < NY; ty++) for (let tx = 0; tx < NX; tx++) for (const s of spots) {
   const it = pieces[s.p], fig = el('figure', 'plate'), b = el('button'); b.type = 'button'; b.dataset.open = s.p; b.setAttribute('aria-label', 'Open ' + it.title);
   if (tx || ty || !s.first) { b.tabIndex = -1; fig.setAttribute('aria-hidden', 'true'); }   // the keyboard goes through each piece once
-  fig.style.left = (tx * TW + s.x) + 'px'; fig.style.top = (ty * TH + s.y) + 'px'; fig.style.width = s.w + 'px'; fig.style.zIndex = s.layer;
+  fig.style.left = (tx * TW + s.x) + 'px'; fig.style.top = (ty * TH + s.y) + 'px'; fig.style.width = s.w + 'px'; fig.style.setProperty('--h', s.h + 'px');
   if (it.video) {
     const v = el('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; if (it.poster) v.poster = it.poster; v.dataset.src = it.video;
     b.append(v);
@@ -51,6 +67,9 @@ for (let ty = 0; ty < NY; ty++) for (let tx = 0; tx < NX; tx++) for (const s of 
 
 // ---- where the sheet is: a point of it at (X, Y) is on the screen at (ox + z·X, oy + z·Y)
 let z = phone ? 0.8 : 0.9, ox = -rnd() * TW, oy = -rnd() * TH;
+// it opens on Calligramme, in the middle of the screen
+const opening = spots.find(s => s.first && pieces[s.p].title.startsWith('Calligramme'));
+if (opening) { ox = innerWidth / 2 - z * opening.x; oy = (innerHeight + 56) / 2 - z * opening.y; }
 let vx = 0, vy = 0;                                 // what a drag has given it, dying away
 let px = -1, py = -1, moved = 0, held = 0;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -94,13 +94,15 @@ const paintings=[
   }
 ].map(({file,...item})=>({...item,image:artworkAssets['../../images/art-paintings/'+file]}));
 const interactiveAssets=import.meta.glob('../../images/art-interactive/*.mp4',{eager:true,query:'?url',import:'default'});
+// (a film kept only in storage, not in the repo, is named with new URL(): the glob finds only files that are here)
 const interactive=[
-  {title:'Ferrari',video:interactiveAssets['../../images/art-interactive/ferrari.mp4'],poster:new URL('../../images/art-interactive/ferrari-poster.jpg',import.meta.url).href,sound:true},
-  {title:'The Persistence of Taste',video:interactiveAssets['../../images/art-interactive/the-persistence-of-taste.mp4'],poster:new URL('../../images/art-interactive/the-persistence-of-taste-poster.jpg',import.meta.url).href,sound:true},
+  {title:'Ferrari',video:new URL('../../images/art-interactive/ferrari.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/ferrari-poster.jpg',import.meta.url).href,sound:true},
+  {title:'The Persistence of Taste',video:new URL('../../images/art-interactive/the-persistence-of-taste.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/the-persistence-of-taste-poster.jpg',import.meta.url).href,sound:true},
   {title:'Places to Be',video:interactiveAssets['../../images/art-interactive/places_to_be.mp4'],description:'Interactive installation, 2025.'},
   {title:'Cloud Croissant',video:interactiveAssets['../../images/art-interactive/cloud-croissant.mp4']},
   {title:'Mirror — Central Park, Summer',video:interactiveAssets['../../images/art-interactive/mirror-central-park-summer.mp4']},
   {title:'Calligramme — Le Pont Mirabeau',video:interactiveAssets['../../images/art-interactive/calligramme.mp4'],description:'Interactive poem, 2025.'},
+  {title:'Looping Chapel',video:hauntedPortal,poster:hauntedPortalPoster},   // in the Sketchbook now, no longer on Work (its project, haunted-portal, stays below)
   {title:'Infinite Gallery',video:new URL('../../images/infinite-gallery/frontpage.mp4',import.meta.url).href,description:'A 3D funnel for showcasing artwork or consumer products.'},
   {title:'Birth Crystal',image:new URL('../../images/birth-crystal/frontpage.png',import.meta.url).href,description:'Procedural 3D crystals generated from birthdates.'},
 ].map(item=>({...item,category:'art',group:'interactive'}));
@@ -122,6 +124,7 @@ const sketchNotes={
   'Ferrari':['coding',''],
   'The Persistence of Taste':['coding',''],
   'Calligramme — Le Pont Mirabeau':['coding','A poem explored as an interactive image.'],
+  'Looping Chapel':['coding','A sound visualization of a medieval chapel on a loop.'],
   'Places to Be':['coding','An experiment in interactive installation.'],
   'Cloud Croissant':['coding','A study in an unexpected form.'],
   'Mirror — Central Park, Summer':['coding','A moving study of reflection and place.'],
@@ -171,7 +174,7 @@ const projects=[
         media:[{live:'/artwork/living-butterfly/index.html?embed=panel',alt:'Living Butterfly Sketch: hatch your own butterfly'}]},
       {title:'The butterfly house',
         text:'I then bring these butterflies together and let them paint the traces of their wings as they move. Each kind carries its own brush, so a glider leaves long sweeps and a flutterer short dabs, forming a unique painting every second. The piece can be projected as an artwork, and together with hatching their own butterflies, the audience can interact with the butterflies and the ephemeral painting.',
-        media:[{live:'/artwork/living-butterfly/flight.html',alt:'The butterfly house'}]}
+        media:[{live:'/artwork/living-butterfly/flight.html?count=32',alt:'The butterfly house'}]}
     ]},
   // TRAE and Macroscope: their Work tiles open the companies' own sites (`href` on the cards). The decks below are still served at #work/trae and #work/macroscope, but nothing links to them.
   // TRAE and Macroscope have no case study: one sentence and a deck of slides, the best first. `flash` is the Work tile (the pictures in quick cuts).
@@ -232,6 +235,7 @@ const projects=[
         description:'An orbit around the data center’s form, lighting, and atmosphere.',
         video:dataCenter3D,poster:dataCenter3DPoster,sound:true}]},
   {id:'sound-dictionaries',title:'Sound Dictionaries',tagline:'Using a model as a learning partner.',video:dictionaryDemo,poster:soundDictionariesPoster,sound:true,
+    film:{video:dictionaryDemo,poster:soundDictionariesPoster},   // the demo, at the top of its reading
     sections:[
       {title:'What if a dictionary could speak—and listen?',text:'Sound Dictionaries explores the model as a learning experience. I design the relationship between a learner, a voice, and an interface: how a word is heard, how a character responds, and what makes someone want to speak again.'},
       {title:'It begins with a physical book.',text:'The product design begins with the familiar objects we use to learn: dictionaries and notebooks. A cover gives each book a character; a page creates a focused place to read and listen. Dictionaries hold words to practise. Notebooks open those words into situations and conversations.'},
@@ -267,18 +271,19 @@ export {projects, items, sketchGroups, sketchDates};
 const [water,sand,ice]=naturalMedia;
 // A card's label row: `theme` is the application (what the piece is for) and `form` is its main technology theme. Cards without them still show `meta`.
 export const workCards=[
-  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Interactive installation',form:'Generative evolution',line:'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Access',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html'}]},
+  {project:'living-butterfly',title:'Living Butterfly Sketch',theme:'Interactive installation',form:'Generative evolution',line:'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far. Draw a sketch to hatch your own.',loop:butterflyCard,thumb:butterflyCardPoster,links:[{label:'Access',url:'/artwork/living-butterfly/'},{label:'Butterfly house',url:'/artwork/living-butterfly/flight.html?count=32'}]},
   {project:'bubble-diaries',title:'Bubble Diaries',theme:'Customizable wearable',form:'Tangible journaling',line:'A touch diary worn as a bag charm: pop bubbles over your own photo, and each day of popping becomes a brick in a wall.',loop:bubbleDiariesCard,thumb:bubbleDiariesCardPoster,links:[]},
   {project:'natural-effects',part:'water',home:true,title:'Natural Effects: Water',theme:'Meditative interaction',form:'Sound & emotion',line:'Can water carry the emotion in a voice? Speech is read for emotion, and the reading sets how ripples gather, spread and settle.',tile:'water',thumb:water.poster,links:[{label:'Access',url:'https://water-whisper-room.vercel.app/'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',theme:'Projected storytelling',form:'Agent-assisted drawing',line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=sand'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'natural-effects',part:'ice',home:true,title:'Natural Effects: Ice',theme:'Touch interface',form:'Physical simulation',line:'A physical simulation of ice: friction leaves faint marks, and sustained pressure grows cracks that stay.',tile:'ice',thumb:ice.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=ice'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
-  {project:'dirty-window',title:'Dirty Window',meta:'2025 · three.js · Hand gestures',line:'The most satisfying window you’ll ever clean. Part game, part meditation.',loop:dirtyFilm,thumb:dirtyFilmPoster,links:[{label:'Access',url:'/artwork/dirty-window/'}]},
-  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Access',url:'https://softmatter.vercel.app/#laundromat'},{label:'Code',url:'https://github.com/ambershen/softmatter'}]},
-  {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
+  {project:'dirty-window',title:'Dirty Window',meta:'2025 · three.js · Hand gestures',line:'The most satisfying window you’ll ever clean. Part game, part meditation.',loop:dirtyFilm,thumb:dirtyFilmPoster,links:[{label:'Try',url:'/artwork/dirty-window/'}]},
+  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Try',url:'https://softmatter.vercel.app/#laundromat'}]},
+  // Looping Chapel lives in the Sketchbook now (the interactive list above); uncomment to put it back on Work
+  // {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},
   {project:'sound-dictionaries',home:true,title:'Sound Dictionaries',theme:'Model as Learning Partner',form:'Product',line:'Exploring new ways of learning with AI voices: hear a word, say it back, then use it in a conversation.',links:[{label:'Access',url:'https://sound-dictionaries.vercel.app'},{label:'Code',url:'https://github.com/ambershen/sound-dictionaries'}]},
-  {project:'trae',title:'TRAE',meta:'Brand design · Product marketing',line:'Launch videos, marketing visuals, and generative video experiments.',flash:true,href:'https://www.trae.ai/',links:[{label:'Access',url:'https://www.trae.ai/'}]},
-  {project:'macroscope',title:'Macroscope',meta:'Brand design · GTM',line:'Brand and marketing design, and a system of reusable components.',flash:true,href:'https://macroscope.com/',links:[{label:'Access',url:'https://macroscope.com/'}]},
-  {project:'deskmate',title:'DeskMate',meta:'2026 · Product design',line:'A map of places to work and people to work beside.',links:[{label:'Access',url:'https://desk-mate.ai'}]},
+  {project:'trae',title:'TRAE',meta:'Brand design · Product marketing',line:'Launch videos, marketing visuals, and generative video experiments.',flash:true,href:'https://www.trae.ai/',read:false,links:[]},   // read:false: no ways in shown on Work
+  {project:'macroscope',title:'Macroscope',meta:'Brand design · GTM',line:'Brand and marketing design, and a system of reusable components.',flash:true,href:'https://macroscope.com/',read:false,links:[]},
+  {project:'deskmate',title:'DeskMate',meta:'2026 · Product design',line:'A map of places to work and people to work beside.',links:[{label:'Try',url:'https://desk-mate.ai'}]},
   {project:'printed-earrings',title:'3D-Printed Earrings',meta:'Arts & crafts',line:'A photograph of leaves, turned into a 3D model and printed as a pair of earrings.',image:new URL('../../images/printed-earrings/pair.jpg',import.meta.url).href,links:[]},
 ];
