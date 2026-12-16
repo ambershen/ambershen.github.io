@@ -66,7 +66,7 @@ function describe(v, i) {
   $('h2', cap).textContent = v.title;
   $('.note', cap).textContent = v.note;
   const u = watchUrl(v);
-  $('.ways', cap).innerHTML = `<button type="button" class="go">Play</button>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${v.youtube ? 'Watch on YouTube' : 'Open the post'}</a>` : ''}`;
+  $('.ways', cap).classList.add('links'); $('.ways', cap).innerHTML = `<button type="button" class="go">Play</button>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${v.youtube ? 'Watch on YouTube' : 'Open the post'}</a>` : ''}`;
   $('.go', cap).onclick = () => play(v);
 }
 

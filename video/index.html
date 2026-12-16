@@ -30,9 +30,7 @@
     .cap h2 { margin: 0 0 10px; max-width: 30ch; font: 300 clamp(28px, 2.8vw, 42px)/1.08 var(--serif); letter-spacing: -.012em; }
     .cap .note { margin: 0 0 16px; max-width: 52ch; color: var(--muted); }
     .cap .note:empty { display: none; }
-    .cap .ways { display: flex; gap: 22px; margin: 0; }
-    .cap .ways a, .cap .ways button { padding: 0 0 5px; border: 0; border-bottom: 1px solid var(--text); background: none; color: inherit; cursor: pointer; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
-    .cap .ways a:hover, .cap .ways button:hover { color: var(--accent); border-color: var(--accent); }
+    .cap .ways { display: flex; gap: 10px; margin: 0; }   /* pinned tags, as under Selected work (base.css: .links) */
     .steps { display: flex; gap: 8px; flex: none; }
     .step { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 0; background: none; color: var(--muted); font: 16px/1 var(--ui); cursor: pointer; transition: color .2s, border-color .2s; }
     .step:hover { color: var(--text); border-color: var(--muted); }

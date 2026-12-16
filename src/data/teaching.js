@@ -2,6 +2,7 @@
 export const teachingGroups = [
   {id:'personal',title:'Tutorials & Walkthroughs',description:'Independent tutorials on creative coding, AI tools, and the process of making things.',videos:[
     {title:'Building TouchDesigner visuals with a learning agent',publisher:'Amber Shen · YouTube',youtube:'9q8RADG7Kv4',start:30,summary:'From visual references to TouchDesigner experiments and reusable skills with Hermes Desktop Agent and MiniMax M3.'},
+    {title:'I built an AI personal assistant that calls me to keep me on track',publisher:'Amber Shen · YouTube',youtube:'5RUkjydtSo0'},
     {title:'I Gave My AI Tutor Voices with Claude + Fish Audio',publisher:'Amber Shen · YouTube',youtube:'DV2_9JqypGo',summary:'Giving an AI tutor a voice with Claude and Fish Audio.'},
   ]},
   {id:'trae',title:'Developer Education',description:'Selected tutorials and technical walkthroughs created for TRAE.',videos:[
@@ -18,7 +19,7 @@ export const teachingGroups = [
 // The Teaching page leads with one video, then lists the rest by topic. Videos are named by YouTube id or X url.
 export const teachingFeatured = 'DV2_9JqypGo';
 export const teachingTopics = [
-  {title:'Building apps',videos:['DV2_9JqypGo','8oMr279F8c8','9zk741ORViw']},
+  {title:'Building apps',videos:['DV2_9JqypGo','5RUkjydtSo0','8oMr279F8c8','9zk741ORViw']},
   {title:'Creative coding & visuals',videos:['9q8RADG7Kv4','vsaBixVs0Ic']},
   {title:'Agents & skills',videos:['UJNPm6tCrnU','yv7Kad0b0cg','yaLnFcUiFF4','q-C7Siiyiok']},
 ];

@@ -43,7 +43,8 @@ for (const sec of about.sections.filter(s => !s.hidden && s.entries.length)) {
     if (text) { node.innerHTML = `<summary>${row}<i aria-hidden="true">+</i></summary><p></p>`; $('p', node).textContent = text; } else node.innerHTML = row;
     $('.when', node).textContent = date;
     const b = $('.what b', node);
-    if (url) { const a = el('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = first; b.append(a); } else b.textContent = first;
+    b.textContent = first;
+    if (url) { const p = el('span', 'links'), a = el('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Read'; a.setAttribute('aria-label', 'Read: ' + first); p.append(a); node.append(p); }   // the way in, a pinned tag as under Selected work
     $('.what span', node).textContent = second;
     box.append(node);
   }
