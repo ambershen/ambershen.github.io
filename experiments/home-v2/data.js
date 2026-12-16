@@ -62,7 +62,7 @@ export const leads = [
     id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions', only: 'sand,ice',
     title: 'Natural Effects as the New Brush',
     kind: 'Open-source framework', form: 'Materials as interface',
-    question: 'What if natural materials became a language for interaction?',
+    // (no question under the title: the reading opens with it)
     line: 'An open framework for water, ice, fog, sand and snow you can touch.',
     href: '/work/#natural-effects',
     // the cover: the Natural Effects film (Dec 2026 cut, silent here), playing while the row is pointed at

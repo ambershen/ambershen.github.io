@@ -92,7 +92,7 @@ html{scroll-behavior:smooth}
 @keyframes pf-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.pf-steps{gap:6px}.pf-label{font-size:12px}.pf-stage canvas{aspect-ratio:4/3}.pf-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.pf-detail h4,.cs-section .pf-detail p{animation:none}}
-.cs-loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-loops .cs-media{aspect-ratio:16/9;object-fit:cover}@media(max-width:760px){.cs-loops{grid-template-columns:1fr}}
+.cs-loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cs-loops .cs-media{aspect-ratio:16/9;object-fit:cover}.cs-photos .cs-media{aspect-ratio:3/4}@media(max-width:760px){.cs-loops{grid-template-columns:1fr}}
 .cs-section h2.cs-h2-question{font-size:clamp(24px,2.6vw,30px);line-height:1.3;letter-spacing:-.6px;text-wrap:balance}
 /* Editorial layout — case studies with their own chapters. Text sits in a ~62ch measure; media runs wider. */
 .cs-editorial .cs-hero{max-width:none;padding:56px 0 0}

@@ -206,6 +206,9 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 .proj h3 { margin: 0 0 14px; font: 300 clamp(26px, 2.4vw, 34px)/1.15 var(--serif); letter-spacing: -.01em; }
 .proj .mono { margin: 0 0 8px; color: var(--muted); }
 .proj figure { margin: 22px 0 0; }
+.proj .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.proj .grid figure { margin: 0; }
+.proj .grid img, .proj .grid video { aspect-ratio: 3 / 4; object-fit: cover; }
 .proj img, .proj video, .proj iframe { display: block; width: 100%; height: auto; border: 0; background: #0b0b0b; }
 .proj iframe.live { aspect-ratio: 16 / 10; }
 .proj .film { margin-block: 8px 0; aspect-ratio: 16 / 9; }

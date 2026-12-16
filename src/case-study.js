@@ -208,6 +208,11 @@ function block(b) {
     for (const l of b.loops) grid.append(loop(l.video, l.poster, l.alt || b.caption || study.title));
     fig.append(grid);
   }
+  else if (b.photos) { // upright photographs side by side
+    const grid = el('div', 'cs-loops cs-photos');
+    for (const p of b.photos) grid.append(media({image: p.image}, p.alt || ''));
+    fig.append(grid);
+  }
   else if (b.image) fig.append(media({image:b.image},b.caption||''));
   else if (b.video) { const v = media({video: b.video, poster: b.poster}, b.caption); v.preload = 'none'; fig.append(v); }
   else if (editing) fig.append(media({placeholder: b.placeholder}, ''));

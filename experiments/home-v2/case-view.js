@@ -95,7 +95,9 @@ function projectBody(pr, line) {
     const s = el('section'); s.append(el('h3', '', esc(sec.title)));
     if (sec.text) s.append(para(sec.text));
     const ms = sec.media || (sec.image ? [{ image: sec.image, alt: sec.alt }] : []);
-    for (const m of ms) { const fig = el('figure'); fig.append(media(m)); if (m.caption) fig.append(el('figcaption', '', esc(m.caption))); s.append(fig); }
+    const into = sec.grid ? el('div', 'grid') : s;   // grid: pictures side by side, two to a row (upright photographs)
+    for (const m of ms) { const fig = el('figure'); fig.append(media(m)); if (m.caption) fig.append(el('figcaption', '', esc(m.caption))); into.append(fig); }
+    if (sec.grid) s.append(into);
     body.append(s);
   }
   if (pr.deck) {   // the slides in a row, each at its own shape; drag or scroll sideways

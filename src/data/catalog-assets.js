@@ -1,5 +1,12 @@
 // Resolves legacy catalog paths; verified assets are rewritten to Storage URLs by Vite.
 export const localAssets = new Map([
+  // the water room, in the space (Dec 2026)
+  ["/images/natural-expressions/water-space-0131.jpg", new URL("../../images/natural-expressions/water-space-0131.jpg", import.meta.url).href],
+  ["/images/natural-expressions/water-space-0133.jpg", new URL("../../images/natural-expressions/water-space-0133.jpg", import.meta.url).href],
+  ["/images/natural-expressions/water-space-room.mp4", new URL("../../images/natural-expressions/water-space-room.mp4", import.meta.url).href],
+  ["/images/natural-expressions/water-space-room.jpg", new URL("../../images/natural-expressions/water-space-room.jpg", import.meta.url).href],
+  ["/images/natural-expressions/water-space-people.mp4", new URL("../../images/natural-expressions/water-space-people.mp4", import.meta.url).href],
+  ["/images/natural-expressions/water-space-people.jpg", new URL("../../images/natural-expressions/water-space-people.jpg", import.meta.url).href],
   ["/images/natural-expressions/sand.mp4", new URL("../../images/natural-expressions/sand.mp4", import.meta.url).href],
   ["/images/natural-expressions/sand.jpg", new URL("../../images/natural-expressions/sand.jpg", import.meta.url).href],
   ["/images/natural-expressions/water.mp4", new URL("../../images/natural-expressions/water.mp4", import.meta.url).href],
