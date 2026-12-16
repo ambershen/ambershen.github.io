@@ -118,7 +118,7 @@ export const caseStudies = [
         'The model proposes a description; human labels serve as ground truth for what counts as each species.',
         'The model’s misreadings turned out to be the most useful part. Each rejected reading pointed to something the vocabulary could not yet say: forewings and hindwings built on different plans, streaks running along the cells, margins that have lost their scales. Each became a new word (hindwing, rays, glass), and the species were read again.',
         {image: lb.lab, alt: 'The Butterfly Lab: a Graphium sarpedon specimen photograph beside the butterfly drawn from the model’s reading, with its colours, patterns and description', caption: 'The Butterfly Lab: a specimen, the butterfly drawn from the model’s reading, and the reading itself.'},
-        'Any vision model can read a specimen with this system. What carries the work is the vocabulary, and the verification-in-the-loop that keep extending it. I co-created with AI to turn nature’s rules into a new visual generation.',
+        'Any vision model can read a specimen with this system. What carries the work is the vocabulary, and the verification-in-the-loop that keeps extending it. I co-created with AI to turn nature’s rules into a new visual generation.',
       ]},
       {key: 'brush', label: 'Flight becomes a brush', toc: 'The new brush', blocks: [
         'In the butterfly house, the butterflies fly across a dark wall and paint as they go. Each drags a flat brush behind it, its bristles coloured from a band across its own wing. Pressure follows speed, and a dry brush skips.',

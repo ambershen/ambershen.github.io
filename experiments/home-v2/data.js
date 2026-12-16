@@ -23,11 +23,9 @@ export const statement = {
 export const leads = [
   {
     id: 'living-butterfly', n: 1, short: 'Butterfly', slug: 'living-butterfly',
-    // what opens the case study: the piece itself, live, behind a still until it is asked for
-    tryIt: { label: 'Draw to hatch your own', live: '/artwork/living-butterfly/index.html?embed=panel' },
     title: 'Living Butterfly Sketch',
     kind: 'Interactive installation', form: 'Generative evolution',
-    line: 'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far. Draw a sketch to hatch your own.',
+    line: 'An ongoing generation of butterflies, hatched from a study of real species: nearly 4 million so far.',
     href: '/work/#living-butterfly',
     // the cover: the house in a room (the last seconds of house-demo.mp4, silent): butterflies across a wall at night, a lamp below
     poster: new URL('../../images/living-butterfly/space.jpg', import.meta.url).href,
