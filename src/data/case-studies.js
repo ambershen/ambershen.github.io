@@ -220,7 +220,7 @@ export const caseStudies = [
         {link: {label: 'The version for sound-visual installations', url: 'https://water-room-nine.vercel.app/'}},
         {photos: [   // the room as a still (left), and moving with its own sound (right), both upright
           {image: img(new URL('../../images/natural-expressions/water-space-0131.jpg', import.meta.url)), alt: 'Water ripples projected across the end wall of a long room, over a table set with flowers'},
-          {video: img(new URL('../../images/natural-expressions/water-space-room-sound.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-room.jpg', import.meta.url)), sound: true, alt: 'The water moving across the end wall of the room'},
+          {video: img(new URL('../../images/natural-expressions/water-space-party.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-party.jpg', import.meta.url)), sound: true, alt: 'People at a party in the water room'},
         ]},
         {lead: 'The Water Whisper Room'},
         {door: {title: 'Enter the Water Whisper Room', url: 'https://water-whisper-room.vercel.app/', video: img(new URL('../../images/natural-expressions/water-ripple.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-ripple.jpg', import.meta.url))}},   // no words: the ripple alone
