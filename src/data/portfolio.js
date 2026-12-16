@@ -10,8 +10,6 @@ import dataCenter3D from '../../images/live-visuals/data-center-2036-3d.mp4';
 import dataCenter3DPoster from '../../images/live-visuals/data-center-2036-3d.jpg';
 import hauntedPortal from '../../images/live-visuals/haunted-portal.mp4';
 import hauntedPortalPoster from '../../images/live-visuals/haunted-portal.jpg';
-import laundromatCard from '../../images/soft-matter/laundromat-card.mp4';
-import laundromatCardPoster from '../../images/soft-matter/laundromat-card.jpg';
 import bubbleDiariesCard from '../../images/bubble-diaries/card.mp4';
 import bubbleDiariesCardPoster from '../../images/bubble-diaries/card.jpg';
 import butterflyCard from '../../images/living-butterfly/card.mp4';
@@ -284,7 +282,7 @@ export const workCards=[
   {project:'natural-effects',part:'sand',home:true,title:'Natural Effects: Sand',theme:'Projected storytelling',form:'Agent-assisted drawing',line:'Sand as an infinite canvas for storytelling: an agent draws from learned sketches and tells art history in projected marks.',tile:'sand',thumb:sand.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=sand'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'natural-effects',part:'ice',home:true,title:'Natural Effects: Ice',theme:'Touch interface',form:'Physical simulation',line:'A physical simulation of ice: friction leaves faint marks, and sustained pressure grows cracks that stay.',tile:'ice',thumb:ice.poster,links:[{label:'Access',url:'https://naturaleffects.vercel.app/?mode=ice'},{label:'Code',url:'https://github.com/ambershen/natural-effect'}]},
   {project:'dirty-window',title:'Dirty Window',meta:'2025 · three.js · Hand gestures',line:'The most satisfying window you’ll ever clean. Part game, part meditation.',loop:dirtyFilm,thumb:dirtyFilmPoster,links:[{label:'Try',url:'/artwork/dirty-window/'}]},
-  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,loop:laundromatCard,thumb:laundromatCardPoster,links:[{label:'Try',url:'https://softmatter.vercel.app/#laundromat'}]},
+  {project:'soft-matter',home:true,title:'Soft Matter',theme:'Open-source typefaces',form:'Generative 3D typography',line:softMatterTagline,thumb:new URL('../../images/soft-matter/necklace-card.jpg',import.meta.url).href,   /* the necklace printed from the type */ links:[{label:'Try',url:'https://softmatter.vercel.app/#laundromat'}]},
   // Looping Chapel lives in the Sketchbook now (the interactive list above); uncomment to put it back on Work
   // {project:'haunted-portal',title:'Looping Chapel',meta:'2026 · Blender · WebGL · Web Audio',line:'A sound visualization of a medieval chapel on a loop.',links:[{label:'Watch',url:'#work/haunted-portal'}]},
   {project:'data-center',home:true,title:'2036 Data Center',meta:'2026 · 3D · Sound visualization',line:'A 3D sound visualization: a rave inside an abandoned AI data center in 2036.',links:[{label:'Watch',url:'#work/data-center'}]},
