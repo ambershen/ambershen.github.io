@@ -29,7 +29,7 @@ export function caseView(p, opts = {}) {
   let pb = null;
   if (study) {
     const body = el('div', 'case-body'), rail = el('nav', 'rail'), read = el('iframe', 'read');
-    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed${p.only ? '&parts=' + p.only : ''}${import.meta.env.DEV && /[?&]preview=local/.test(location.search) ? '&preview=local' : ''}`;   // (only: the chapters of a shared page that are this piece's) read.setAttribute('scrolling', 'no');
+    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed&bare${p.only ? '&parts=' + p.only : ''}${import.meta.env.DEV && /[?&]preview=local/.test(location.search) ? '&preview=local' : ''}`;   // (only: the chapters of a shared page that are this piece's) read.setAttribute('scrolling', 'no');
     body.append(rail, read); root.append(body);
     read.addEventListener('load', () => {
       const doc = read.contentDocument; if (!doc) return;

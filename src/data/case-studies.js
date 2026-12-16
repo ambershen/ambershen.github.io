@@ -185,7 +185,7 @@ export const caseStudies = [
         {embed: {url: '/artwork/natural-effects/index.html?only=water', title: 'Water, live: drag, tap or curl a stroke'}},
         'Learn more at [Water Whisper Room](https://ambershen.world/work/#water-whisper-room).',
       ]},
-      {key: 'water', label: 'Water', toc: 'Water · Voice', material: true, only: 'solo', blocks: [
+      {key: 'water', label: 'Water', toc: 'Water · Voice', material: true, only: 'solo', title: 'Water Whisper Room', blocks: [   // (title: its own, when shown on its own)
         {lead: 'Where inner emotions become visible'},
         'I use the voice of water to retell human emotions. Spoken words become ripples that gather, spread, and gradually settle. The water gives a feeling its own movement and duration, making an inner emotion visible on a surface we can respond to.',
         {experience: {

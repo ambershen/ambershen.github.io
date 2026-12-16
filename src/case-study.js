@@ -21,6 +21,9 @@ const embedded = new URLSearchParams(location.search).has('embed');
 const editing = import.meta.env.DEV;
 if (study?.status === 'draft' && !editing) location.replace('/work/');
 if (embedded) document.documentElement.classList.add('cs-embedded'); else document.body.prepend(renderNav('products'));
+// &bare: the Work page's frame, which shows the title, the contents and the next piece itself. Hidden from the first paint, not after load.
+const bare = embedded && new URLSearchParams(location.search).has('bare');
+if (bare) document.documentElement.classList.add('cs-bare');
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
@@ -267,6 +270,9 @@ if (!study) {
     const solo = parts.length === 1;
     study.materials = study.materials.filter(m => parts.includes(m.id));
     study.chapters = study.chapters.filter(ch => (ch.material ? parts.includes(ch.key) : !solo) && ch.only !== (solo ? 'full' : 'solo'));
+    // a material that is a piece of its own (Water Whisper Room) takes its own title; the study it belongs to goes under it
+    const own = solo && study.chapters.find(ch => ch.title);
+    if (own) { study.tagline = 'Part of ' + study.title; study.title = own.title; }
     if (solo) { study.opening = null; main.classList.add('cs-solo'); }   // (its piece has its own title: the chapter's heading would repeat it)
   } else if (study.chapters) study.chapters = study.chapters.filter(ch => ch.only !== 'solo');
   // A chapter's `only`: 'solo' when it is shown only as a material on its own (?parts=water), 'full' only in the whole study.
@@ -377,7 +383,7 @@ if (!study) {
     if (embedded) nxt.onclick = e => { e.preventDefault(); parent.postMessage({type: 'case-open', id: next.id}, location.origin); };
     nav.append(nxt);
   }
-  footer.append(nav);
+  if (!bare) footer.append(nav);   // (in the Work page's frame its own Next is the only one)
   main.append(hero, cover);
   if (sections.children.length) main.append(body);
   main.append(footer);

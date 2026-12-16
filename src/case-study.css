@@ -408,3 +408,6 @@ main{container-type:inline-size}
 .cs-mute{position:absolute;right:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(20,16,14,.42);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
 .cs-mute:hover{background:rgba(20,16,14,.62)}
 .cs-mute svg{width:16px;height:16px;display:block}
+
+/* In the Work page's frame (?embed&bare): its title, contents and next piece are the frame's, so the page's own never show */
+.cs-bare :is(.cs-title,.cs-tagline,.cs-demo,.cs-toc,.cs-footer,.cs-pager,.contact-launcher){display:none!important}
