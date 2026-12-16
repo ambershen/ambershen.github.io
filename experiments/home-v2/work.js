@@ -16,7 +16,7 @@ const byId = {};
 leads.forEach((p, i) => {
   const row = el('article', 'row'); row.id = 'row-' + p.id; byId[p.id] = row;
   const media = p.stills ? `<span class="trio">${p.stills.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</span>`
-    : `<img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}" poster="${p.poster}"></video>` : ''}`;
+    : `<img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ''}`;
   row.innerHTML = `<a class="media" href="${href(p)}" tabindex="-1" aria-hidden="true" style="view-transition-name: piece-${p.id}">${media}</a>
     <div class="txt">
       <p class="lab"><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(p.kind)}</span><span>${esc(p.form)}</span></p>
@@ -36,7 +36,7 @@ leads.forEach((p, i) => {
   const grid = el('div', 'tiles');
   rest.forEach(p => {
     const row = el('article', 'row tile'); row.id = 'row-' + p.id; byId[p.id] = row;
-    row.innerHTML = `<a class="media" href="${href(p)}" tabindex="-1" aria-hidden="true"><img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}" poster="${p.poster}"></video>` : ''}</a>
+    row.innerHTML = `<a class="media" href="${href(p)}" tabindex="-1" aria-hidden="true"><img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ''}</a>
       <div class="txt">
         <p class="lab">${[p.kind, p.form].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</p>
         <h3><a href="${href(p)}">${esc(p.title)}</a></h3>

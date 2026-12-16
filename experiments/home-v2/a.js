@@ -4,6 +4,7 @@
 // by itself after each butterfly. The swatches are there for anyone who wants a particular one.
 import { bar, workSection, indexSection, wall, heading, leads, companion, $, el, PHONE } from './page.js';
 import { INKS } from './data.js';
+import { HATCH } from './hatch-list.js';
 
 bar('home');
 // ---- the heading types itself: one word, a pause, back, the next. The second line stays where it is.
@@ -94,15 +95,36 @@ for (const ev of ['pointerup', 'pointercancel']) pad.addEventListener(ev, () => 
   clearTimeout(timer); timer = setTimeout(() => hatchNow(true), 480);   // a short pause, in case there is another stroke to come
 });
 
+function nextInk() { turn = (turn + 1) % ROUND.length; choose(ROUND[turn]); }
+
+// A butterfly whose wings really are the colour drawn, and never one this visitor has already hatched. For each
+// swatch, hatch-list.js holds butterflies of the whole edition (about four million) checked beforehand: their wings were
+// painted and measured, and the colour drawn covers the most of them (scripts/hatch-list.md). So a hatch costs nothing:
+// no search, no drawing to check. When a visitor has seen every one of a colour, that colour starts over.
+const SEEN = 'hatched-seen';
+function pickButterfly(inks) {
+  const lead = inks.reduce((a, k) => (k[3] > a[3] ? k : a));
+  const k = INKS.findIndex(([, h, s, l]) => h === lead[0] && s === lead[1] && l === lead[2]), list = HATCH[k];
+  if (!list?.length || typeof randomGene !== 'function') return null;
+  let seen; try { seen = new Set(JSON.parse(localStorage.getItem(SEEN) || '[]')); } catch { seen = new Set(); }
+  let fresh = list.filter(n => !seen.has(n));
+  if (!fresh.length) { for (const n of list) seen.delete(n); fresh = list; }
+  const n = fresh[Math.floor(Math.random() * fresh.length)];
+  seen.add(n); try { localStorage.setItem(SEEN, JSON.stringify([...seen].slice(-3000))); } catch {}
+  const d = typeof decode === 'function' ? decode(n) : {};
+  return { n, parents: d.a ? [d.a, d.b] : [d.P?.[0] || ''], gene: randomGene(n) };
+}
+
 function hatchNow(byVisitor) {
   if (!pts.length) return;
   const inks = INKS.map(([, h, s, l], i) => [h, s, l, used[i]]).filter(k => k[3] > 0);
   const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length - scrollY;
   let found = null;
-  try { found = findButterfly(inks); } catch (e) { console.warn(e); }
+  try { found = pickButterfly(inks); } catch (e) { console.warn(e); }
+  if (!found) try { found = findButterfly(inks); } catch (e) { console.warn(e); }
   fading = true; pad.style.opacity = 0;
   setTimeout(() => { sizePad(); pad.style.opacity = 1; fading = false; }, 720);
-  if (!chosen) { turn = (turn + 1) % ROUND.length; choose(ROUND[turn]); }
+  if (!chosen && byVisitor) nextInk();   // (the demo changes colour as its next stroke begins, so the box shows the colour of the butterfly in the air)
   if (byVisitor) cue.classList.add('used');
   if (!found) return;
   try {   // the newest hatched is the pointer: here below the sheet, and on the other pages (page.js: companion)
@@ -131,6 +153,7 @@ function stopDemo() {
 function runDemo(k = 0) {
   if (touched || !house || k >= DEMO.length) { demoing = false; return; }
   demoing = true;
+  if (k > 0 && !chosen) nextInk();
   const r = pad.getBoundingClientRect(), phone = PHONE.matches, [fx, fy, turnWave] = DEMO[k];
   const cx = r.left + r.width * (phone ? 0.5 : fx), cy = r.top + r.height * (phone ? 0.25 + fy * 0.4 : fy), w = Math.min(r.width * (phone ? 0.5 : 0.16), 260);
   const at = t => [cx + (t - 0.5) * w, cy + turnWave * Math.sin(t * Math.PI * 2) * w * 0.16 - (t - 0.5) * w * 0.12];

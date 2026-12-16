@@ -1,6 +1,6 @@
 // Shared by the home-v2 variations: the top bar, the work rows, the index, the foot, and the wall.
 import { createHouse } from './house.js';
-import { butterflyLook, cursorCss, trail } from './cursor.js';
+import { butterflyLook, cachedLook, cursorCss, trail } from './cursor.js';
 import { themeToggle, isLight, onThemeChange } from '../../src/theme.js';
 import { statement, heading, leads, others, pieces, more, socials } from './data.js';
 import '../../src/contact.js';   // the site's own contact dialog: any [data-contact] opens it
@@ -36,7 +36,7 @@ export function workSection(parent, { heading = 'Selected work' } = {}) {
     const row = el('article', 'row');
     const media = p.stills
       ? `<span class="trio">${p.stills.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</span>`
-      : `<img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}" poster="${p.poster}"></video>` : ''}`;
+      : `<img src="${p.poster}" alt="" loading="lazy">${p.loop ? `<video muted loop playsinline preload="none" data-src="${p.loop}"></video>` : ''}`;
     row.innerHTML = `<a class="media" href="${p.href}" tabindex="-1" aria-hidden="true">${media}</a>
       <div class="txt">
         <p class="lab"><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(p.kind)}</span><span>${esc(p.form)}</span></p>
@@ -124,20 +124,38 @@ const FINE = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
 // The home page asks for it worn later ({ on: false }): it turns it on and off (on), and dresses it in the newest
 // butterfly hatched there (wear).
 const lastHatched = () => { try { const ns = JSON.parse(localStorage.getItem('hatched') || '[]').filter(Number.isFinite); if (ns.length) return ns[ns.length - 1]; } catch {} return 0; };
+// The edition (sketch.js and its species, ~95 KB gzipped) is only needed to draw a butterfly the pointer has not
+// worn before: once drawn, its picture is kept (cursor.js: butterflyLook). So the pages other than home do not load
+// it at all, and fetch it here, after the page is up, only when a new butterfly has to be drawn. Phones never do.
+let edition = null;
+export function loadEdition() {
+  if (typeof randomGene === 'function') return Promise.resolve();
+  return edition ??= ['species-data', 'sketch'].reduce((p, name) => p.then(() => new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = '/artwork/living-butterfly/' + name + '.js';
+    sc.onload = ok; sc.onerror = no; document.head.append(sc);
+  })), Promise.resolve());
+}
+// a butterfly's pointer: from what is kept if it was drawn before, else drawn once the edition is here
+const lookOf = n => { const kept = cachedLook(n); if (kept) return Promise.resolve(kept); return loadEdition().then(() => butterflyLook(n)); };
+
 export function companion({ on = true } = {}) {
-  if (!FINE() || typeof randomGene !== 'function') return null;
+  if (!FINE()) return null;
   let n = lastHatched() || 1;
-  let look;
-  try { look = butterflyLook(n); } catch (e) { console.warn(e); return null; }
-  let css = cursorCss(look);
-  const style = el('style', null, css); document.head.append(style);
-  const root = document.documentElement;
+  let look = null, css = '', line = null;
+  const style = el('style'); document.head.append(style);
+  const root = document.documentElement, frames = [];
   if (on) root.classList.add('fly');
-  const line = trail(look);
+  const dress = l => {   // wear this butterfly: the cursor, and the colour of its line
+    if (look) Object.assign(look, l); else look = l;
+    style.textContent = css = cursorCss(look);
+    for (const d of frames) d.textContent = css;
+    if (!line) line = trail(look);
+  };
+  lookOf(n).then(dress, e => console.warn(e));
   let paused = false;
   // every point the mouse went through, not only one a frame, so a quick stroke is a smooth line
   const follow = (e, dx = 0, dy = 0) => {
-    if (e.pointerType === 'touch' || paused || !root.classList.contains('fly') || e.target.closest?.('dialog')) return;
+    if (!line || e.pointerType === 'touch' || paused || !root.classList.contains('fly') || e.target.closest?.('dialog')) return;
     const all = e.getCoalescedEvents?.();
     for (const p of all?.length ? all : [e]) line.add(p.clientX + dx, p.clientY + dy, p.timeStamp);
   };
@@ -146,16 +164,16 @@ export function companion({ on = true } = {}) {
     // A page of this site shown in a frame (a case study's text): the same cursor there, and its moves drawn here
     adopt(frame) {
       const doc = frame.contentDocument; if (!doc) return;
-      doc.head.append(Object.assign(doc.createElement('style'), { textContent: css }));
+      const st = Object.assign(doc.createElement('style'), { textContent: css }); doc.head.append(st); frames.push(st);
       doc.documentElement.classList.add('fly');
       doc.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(); follow(e, r.left, r.top); }, { passive: true });
     },
-    point(x, y) { if (!paused) line.add(x, y); },   // something other than the mouse is pointing (a hand before the camera): the line follows it
-    pause(v) { paused = v; if (v) line.clear(); },  // e.g. while a film plays
-    on(v) { root.classList.toggle('fly', v); if (!v) line.clear(); },
+    point(x, y) { if (!paused && line) line.add(x, y); },   // something other than the mouse is pointing (a hand before the camera): the line follows it
+    pause(v) { paused = v; if (v && line) line.clear(); },  // e.g. while a film plays
+    on(v) { root.classList.toggle('fly', v); if (!v && line) line.clear(); },
     wear(next = lastHatched()) {                    // the newest butterfly, if it is not the one worn already
       if (!next || next === n) return;
-      try { Object.assign(look, butterflyLook(next)); n = next; style.textContent = css = cursorCss(look); } catch (e) { console.warn(e); }
+      n = next; lookOf(next).then(l => { if (n === next) dress(l); }, e => console.warn(e));
     },
   };
 }

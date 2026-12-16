@@ -77,11 +77,12 @@ export const caseStudies = [
     tagline:softMatterTagline,status:'published',cover:false,gallery:[],sections:{},
     showCredits:false,
     opening:{blocks:[
+      'The 3D typeface becomes a physical object, one you can wear: a necklace printed from the letters.',
+      {image:img(new URL('../../images/soft-matter/necklace.jpg',import.meta.url)),narrow:true,alt:'SOFT MATTER in dark, dripping 3D-printed letters, strung on a gold chain as a necklace'},
       'All four Soft Matter typefaces are part of the commons under the SIL Open Font License. Each family comes in five weights. You can download the OpenType fonts or export the material lettering as PNGs and glyph packs.',
       {link:{label:'Download fonts',url:'https://softmatter.vercel.app/#typefaces',more:{label:'View on GitHub',url:'https://github.com/ambershen/softmatter'}}},
       {loops:[{video:img(new URL('../../images/soft-matter/flavors-3d.mp4',import.meta.url)),poster:img(new URL('../../images/soft-matter/flavors-3d.jpg',import.meta.url))}],caption:'Ganache in motion'},
-      {specimens:softMatterMedia,compact:true},
-      {embed:{id:'s-laundromat',url:'https://softmatter.vercel.app/#laundromat',title:'Soft Matter Laundromat'}}
+      {specimens:softMatterMedia,compact:true}
     ]},
     chapters:[],links:[]
   },

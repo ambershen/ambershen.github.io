@@ -29,8 +29,9 @@
   <link rel="stylesheet" href="/experiments/home-v2/base.css">
   <!-- paper is the default on these pages; the toggle still switches, and the choice is kept -->
   <script>(function(){var q=new URLSearchParams(location.search),r=document.documentElement,t=q.get("theme");try{if(t)localStorage.setItem("theme",t);else t=localStorage.getItem("theme")}catch(e){}if((t||"light")==="light")r.dataset.theme="light"})();</script>
-  <script src="/artwork/living-butterfly/species-data.js"></script>
-  <script src="/artwork/living-butterfly/sketch.js"></script>
+  <!-- the edition, for the sheet: deferred, so the page paints first (they still run before the page script) -->
+  <script defer src="/artwork/living-butterfly/species-data.js"></script>
+  <script defer src="/artwork/living-butterfly/sketch.js"></script>
   <style>
     /* Home · Draw to hatch. The first screen is a sheet of paper: who, what, and a page that answers a touch.
        In the first two seconds a stroke draws itself and hatches a butterfly, so nobody has to be told how. */
@@ -81,9 +82,10 @@
     <section class="hero a">
       <canvas id="pad" aria-label="Drawing sheet: draw a stroke to hatch a butterfly"></canvas>
       <div class="copy">
-        <h1 class="typed"><span class="line" aria-hidden="true"><span class="w"></span><i class="caret"></i></span><span class="after" aria-hidden="true"></span></h1>
+        <h1 class="typed"><span class="line" aria-hidden="true"><span class="w"></span><i class="caret"></i></span><span class="after" aria-hidden="true">I create things to feel alive.</span></h1>
         <p class="describe"></p>
-        <ol class="jump" aria-label="Selected work"></ol>
+        <!-- written here as well as by a.js (from data.js), so the first paint already has it and nothing moves -->
+        <ol class="jump" aria-label="Selected work"><li><span class="mono">Selected work</span></li><li><a href="/work/#living-butterfly"><i>01</i><b>Living Butterfly Sketch</b></a></li><li><a href="/work/#bubble-diaries"><i>02</i><b>Bubble Diaries</b></a></li><li><a href="/work/#water-whisper-room"><i>03</i><b>Water Whisper Room</b></a></li><li><a href="/work/#natural-effects"><i>04</i><b>Natural Effects as the New Brush</b></a></li><li><a href="/work/#sound-dictionaries"><i>05</i><b>Sound Dictionaries</b></a></li></ol>
       </div>
       <div class="cue"><p class="mono">Draw anywhere to create a butterfly</p><div id="swatches" aria-label="Wing colours"></div></div>
       <div id="tags"></div>

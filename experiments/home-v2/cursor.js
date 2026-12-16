@@ -19,6 +19,10 @@ const DROP = 0.55;                      // the head is the point: the body hangs
 const smooth1 = v => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
 
 // ---- the butterfly n, drawn: { normal, hover: { x1, x2 (PNG data URLs), hot: [x, y] }, scale, drop, wash }
+export function cachedLook(n) {
+  try { const kept = JSON.parse(localStorage.getItem(`fly-cursor-${VERSION}:${n}`)); if (kept?.normal) return kept; } catch {}
+  return null;
+}
 export function butterflyLook(n) {
   const key = `fly-cursor-${VERSION}:${n}`;
   try { const kept = JSON.parse(localStorage.getItem(key)); if (kept?.normal) return kept; } catch {}
