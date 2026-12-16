@@ -28,7 +28,7 @@ export const about = {
       ['2018', 'University of Illinois at Urbana-Champaign', 'B.S. Mathematics and Computer Science, French Studies', ''],
     ]},
     {title: 'Award / Recognition', entries: [
-      ['2016', 'Fashion’s Future Voices', 'Business of Fashion · one of 10 winners worldwide', ''],
+      ['2016', 'Fashion’s Future Voices', 'Business of Fashion · one of 10 winners worldwide', '', 'https://www.businessoffashion.com/articles/news-analysis/fashions-future-voices-winners-2016-revealed/'],
     ]},
     {title: 'Communities', entries: []},
     {title: 'Awards & nominations', entries: []},
