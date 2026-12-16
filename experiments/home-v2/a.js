@@ -47,7 +47,8 @@ if (house) { const side = () => { house.region = PHONE.matches ? [0.08, 0.92, 0.
 
 const pad = $('#pad'), ctx = pad.getContext('2d'), tags = $('#tags'), cue = $('.cue'), used = INKS.map(() => 0);
 const ROUND = [0, 6, 3, 2, 4, 7];   // the colours it goes through by itself: morpho blue, copper, emerald, violet, yellow, red
-let ink = 0, turn = 0, chosen = false, last = null, timer = 0, pts = [], fading = false, touched = false;
+for (let i = ROUND.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ROUND[i], ROUND[j]] = [ROUND[j], ROUND[i]]; }   // in a new order each visit, so it does not always begin with blue
+let ink = 0, turn = 0, chosen = false, last = null, timer = 0, pts = [], fading = false, touched = false, lastHand = -1e9;
 const mine = [];   // the visitor's butterflies, oldest first
 
 INKS.forEach(([name, h, s, l], i) => {
@@ -84,13 +85,16 @@ function stroke(a, b) {
   pts.push([b[0], b[1] + scrollY]);   // in page coordinates: the page may scroll before it hatches
 }
 pad.addEventListener('pointerdown', e => {
-  if (!touched) { touched = true; stopDemo(); }   // first, so a touch while the sheet clears still stops the demo
+  if (!touched) touched = true;
+  if (demoing || demo) stopDemo();   // first, so a touch while the sheet clears still stops a stroke drawing itself
+  lastHand = performance.now();
   if (fading) return;
   pad.setPointerCapture(e.pointerId); clearTimeout(timer);
   last = [e.clientX, e.clientY]; stroke(last, [last[0] + 0.1, last[1]]);
 });
 pad.addEventListener('pointermove', e => { if (!last) return; const p = [e.clientX, e.clientY]; stroke(last, p); last = p; });
 for (const ev of ['pointerup', 'pointercancel']) pad.addEventListener(ev, () => {
+  lastHand = performance.now();
   if (!last) return; last = null;
   clearTimeout(timer); timer = setTimeout(() => hatchNow(true), 480);   // a short pause, in case there is another stroke to come
 });
@@ -145,19 +149,23 @@ function hatchNow(byVisitor) {
 // each in the next colour, and each hatches, so two or three butterflies are already flying when the visitor
 // starts. A touch on the sheet stops the rest; the ones already out keep flying.
 const DEMO = [[0.72, 0.5, 1], [0.62, 0.3, -1], [0.82, 0.7, 1]];   // where each stroke is drawn (x, y of the sheet), and which way its wave turns
-let demo = 0, demoing = false, next = 0;
+let demo = 0, demoing = false, next = 0, arriving = true;   // arriving: the three strokes on arrival are still to come
 function stopDemo() {
-  clearTimeout(next); if (demo) cancelAnimationFrame(demo); demo = 0;
+  clearTimeout(next); if (demo) cancelAnimationFrame(demo); demo = 0; arriving = false;
   if (demoing) { demoing = false; clearTimeout(timer); if (pts.length && !fading) sizePad(); }   // a stroke still drawing itself (or waiting to hatch) is wiped
 }
 function runDemo(k = 0) {
-  if (touched || !house || k >= DEMO.length) { demoing = false; return; }
-  demoing = true;
+  if (touched || !house || k >= DEMO.length) { demoing = false; arriving = false; return; }
   if (k > 0 && !chosen) nextInk();
-  const r = pad.getBoundingClientRect(), phone = PHONE.matches, [fx, fy, turnWave] = DEMO[k];
+  drawSelf(...DEMO[k], () => { next = setTimeout(() => runDemo(k + 1), 1100); });   // the sheet clears (720ms), then the next stroke
+}
+// One stroke that draws itself at (fx, fy) of the sheet and hatches; then `then`.
+function drawSelf(fx, fy, turnWave, then = () => {}) {
+  demoing = true;
+  const r = pad.getBoundingClientRect(), phone = PHONE.matches;
   const cx = r.left + r.width * (phone ? 0.5 : fx), cy = r.top + r.height * (phone ? 0.25 + fy * 0.4 : fy), w = Math.min(r.width * (phone ? 0.5 : 0.16), 260);
   const at = t => [cx + (t - 0.5) * w, cy + turnWave * Math.sin(t * Math.PI * 2) * w * 0.16 - (t - 0.5) * w * 0.12];
-  const after = () => { hatchNow(false); next = setTimeout(() => runDemo(k + 1), 1100); };   // the sheet clears (720ms), then the next stroke
+  const after = () => { hatchNow(false); demoing = false; then(); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stroke(at(0.5), at(0.5)); after(); return; }
   const t0 = performance.now(); let prev = at(0);
   const step = now => {
@@ -177,6 +185,21 @@ if (house) house.onFrame((T, dt) => {
     if (f.tagT > 7) { f.tag.remove(); f.tag = null; }
   }
 });
-choose(0); sizePad();
+// The sheet is never left empty: while fewer than three butterflies hatched here are still flying (each leaves after
+// 18 to 45 seconds), it draws one more by itself, at most one every four seconds (two, when fewer than two are left). Not while a hand is drawing or has
+// drawn in the last five seconds, not while the arrival strokes play, and not while the sheet is out of sight.
+let lastSelf = 0;
+const KEEP = 3;
+setInterval(() => {
+  if (!house || document.hidden || scrollY > innerHeight * 0.8) return;
+  if (arriving || demoing || demo || last || fading || pts.length) return;
+  const now = performance.now();
+  const alive = mine.filter(f => !f.leaving).length;
+  if (alive >= KEEP || now - lastHand < 5000 || now - lastSelf < (alive < 2 ? 2000 : 4000)) return;   // (faster when fewer than two are left)
+  lastSelf = now;
+  if (!chosen) nextInk();
+  drawSelf(0.6 + Math.random() * 0.28, 0.25 + Math.random() * 0.5, Math.random() < 0.5 ? 1 : -1);
+}, 1000);
+choose(ROUND[0]); sizePad();
 setTimeout(runDemo, 650);
 let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; sizePad(); } });
