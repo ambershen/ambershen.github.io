@@ -37,6 +37,7 @@ export const leads = [
     tryIt: { label: 'Watch it worn and popped', film: new URL('../../images/bubble-diaries/film.mp4', import.meta.url).href, poster: new URL('../../images/bubble-diaries/film.jpg', import.meta.url).href },
     title: 'Bubble Diaries',
     kind: 'Customizable wearable', form: 'Tangible journaling',
+    what: 'A touch diary worn as a bag charm.',   // shown under the title, before the question
     question: 'What if a diary could be kept by touching an object?',
     line: 'A touch diary worn as a bag charm: pop bubbles over your own photo, and each day of popping becomes a brick in a wall.',
     href: '/work/#bubble-diaries',

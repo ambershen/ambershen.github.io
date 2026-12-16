@@ -19,3 +19,6 @@
 .contact-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 @media(max-width:500px){.contact-dialog{right:16px;bottom:16px;padding:24px}.contact-launcher{right:16px;bottom:16px}}
 
+
+/* On a phone the floating button would sit over videos and text: the menu's Contact opens the same dialog */
+@media(max-width:760px){.contact-launcher{display:none}}

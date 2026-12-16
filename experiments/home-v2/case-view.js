@@ -21,6 +21,7 @@ export function caseView(p, opts = {}) {
   head.append(back);
   if (p.label) head.append(el('p', 'lab', `<span>${esc(p.label)}</span>`));
   head.append(el('h1', '', esc(p.title)));
+  if (p.what) head.append(el('p', 'what', esc(p.what)));   // what the piece is, in a line, before its question (a reader should not have to scroll to find out)
   if (p.question) head.append(el('p', 'sub', esc(p.question)));
   // no opening picture: straight into the reading, whose first part holds the piece's main film
   const pr = p.project || {};

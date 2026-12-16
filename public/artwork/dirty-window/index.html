@@ -14,6 +14,7 @@
       #cover b { font-weight: 400; animation: wait 1.4s ease-in-out infinite alternate; }
       #cover.gone { opacity: 0; pointer-events: none; }
       @keyframes wait { to { opacity: .35; } }
+      @media (max-width: 700px) { .tui-panel.tui-pos-right, .tui-panel.tui-pos-left { width: min(86vw, 320px) !important; } }   /* opened on a phone, it leaves a strip of the camera showing */
     </style>
   </head>
   <body>
@@ -35,6 +36,20 @@
         document.getElementById('camera').addEventListener('playing', lift, { once: true });
         var banner = document.getElementById('permission-banner');
         new MutationObserver(function () { if (!banner.classList.contains('hidden')) lift(); }).observe(banner, { attributes: true });
+      })();
+      // On a phone the control panel (320px wide, full height) would cover the camera: it starts closed, and its
+      // CTRL tab on the edge opens it (the tab calls the panel's own show()).
+      (function () {
+        if (!matchMedia('(max-width: 700px)').matches) return;
+        var close = function () {
+          var panel = document.querySelector('.tui-panel'), tab = document.querySelector('.tui-tab');
+          if (!panel || !tab) return false;
+          panel.classList.add('tui-hidden'); tab.classList.remove('tui-tab-hidden');
+          return true;
+        };
+        if (close()) return;
+        var watch = new MutationObserver(function () { if (close()) watch.disconnect(); });
+        watch.observe(document.body, { childList: true });
       })();
     </script>
   </body>

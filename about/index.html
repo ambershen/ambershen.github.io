@@ -60,9 +60,10 @@
     :root:not([data-theme=light]) .rec details p { color: #cfc5bd; }
     @media (max-width: 860px) {
       .about { grid-template-columns: 1fr; }
-      .who { position: static; display: grid; grid-template-columns: 120px 1fr; gap: 0 18px; align-items: end; }
+      .who { position: static; display: block; }   /* on a phone: the photo large enough to play with, the socials under it */
+      .who .portrait { width: min(78vw, 360px); }
       .who .portrait { grid-row: auto; }
-      .who ul { margin: 0; }
+      .who ul { margin: 14px 0 0; }
       .rec summary, .rec .line-row { grid-template-columns: 1fr auto; gap: 2px 12px; }
       .rec .when { grid-column: 1 / -1; }
       .rec details p { padding-left: 0; }
