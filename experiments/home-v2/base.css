@@ -19,6 +19,13 @@ body.nogl #wall { display: none; }
 .bar { transition: background .3s, box-shadow .3s; }
 .bar.solid { background: var(--bg); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
 .bar .name { font: 500 13px/1 var(--ui); letter-spacing: .02em; text-decoration: none; }
+/* the butterfly beside the name: it turns once when the name or it is pointed at, so the name reads as a way home */
+.bar .name { display: inline-flex; align-items: center; gap: 8px; }
+.bar .name .mark { width: 22px; height: 22px; flex: none; transition: transform .9s cubic-bezier(.3, .7, .2, 1); }
+.bar .name:hover .mark, .bar .name:focus-visible .mark { transform: rotate(360deg); }
+.bar .name:hover span { color: var(--accent); }
+.bar .name span { transition: color .25s; }
+@media (prefers-reduced-motion: reduce) { .bar .name .mark { transition: none; } }
 .bar nav { display: flex; align-items: center; gap: 22px; }
 .bar nav a { font: 450 13px/1 var(--ui); text-decoration: none; transition: color .25s; }
 .bar nav a:hover, .bar nav a[aria-current] { color: var(--accent); }
@@ -43,6 +50,11 @@ main { position: relative; z-index: 1; }
 .row .media .trio img { position: static; }
 .lab { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; font: 400 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .lab b { font-weight: 500; color: var(--accent); }
+/* two labels: what the piece is (in ink), then what it explores (muted), with a hairline between them */
+.lab { align-items: center; }
+.lab span:first-of-type { color: var(--text); }
+.lab span + span { display: inline-flex; align-items: center; gap: 14px; }
+.lab span + span::before { content: ''; width: 1px; height: 1.1em; background: var(--muted); opacity: .55; }
 .row h3 { margin: 0 0 12px; font: 300 clamp(30px, 3.2vw, 46px)/1.08 var(--serif); letter-spacing: -.012em; }
 .row h3 a { text-decoration: none; }
 .row h3 a:hover { color: var(--accent); }

@@ -175,14 +175,11 @@ const projects=[
       {title:'The butterfly house',
         text:'I then bring these butterflies together and let them paint the traces of their wings as they move. Each kind carries its own brush, so a glider leaves long sweeps and a flutterer short dabs, forming a unique painting every second. The piece can be projected as an artwork, and together with hatching their own butterflies, the audience can interact with the butterflies and the ephemeral painting.',
         media:[{live:'/artwork/living-butterfly/flight.html?count=32',alt:'The butterfly house'}]},
-      // In the space: Amber's photographs of the house projected in a room (Dec 2026). The words are drawn from the
-      // butterfly repo's own notes (flight.js, the three-projector commit). Presence is left out until the room senses people.
+      // In the space: Amber's photographs of the house projected in a room (Dec 2026), in her words.
       {title:'In the space',
-        text:'The butterfly house leaves the screen for a room, projected across a whole wall. One wall can be spread over several projectors: each shows its own part, corner-pinned to the wall, masked, and blended at the edges where it meets the next. A hundred butterflies drawn at random from the edition wander within about a screen’s height of where they are, so a wide wall stays evenly filled.',
+        text:'The butterfly house leaves the screen for a room, projected across a whole wall. People’s movements affect the butterflies’ flight: when you stop, a butterfly lands on your shoulder; when you move, it flies away.',
         grid:true,
         media:[{image:new URL('../../images/living-butterfly/space-0118.jpg',import.meta.url).href,alt:'Butterflies and their painted trails projected across the wall of a dark room, above a long table set with flowers'},
-               {image:new URL('../../images/living-butterfly/space-0116.jpg',import.meta.url).href,alt:'The projected wall from further back, sofas beneath it'},
-               {image:new URL('../../images/living-butterfly/space-0122.jpg',import.meta.url).href,alt:'The wall from the side of the table, a butterfly leaving a long pale trail'},
                {video:new URL('../../images/living-butterfly/space-clip.mp4',import.meta.url).href,poster:new URL('../../images/living-butterfly/space-clip.jpg',import.meta.url).href,alt:'A moment of the wall in motion'}]}
     ]},
   // TRAE and Macroscope: their Work tiles open the companies' own sites (`href` on the cards). The decks below are still served at #work/trae and #work/macroscope, but nothing links to them.
@@ -258,6 +255,7 @@ const projects=[
     summary:['i’m excited to announce that I just made a very boring app.','you can now wipe a dirty window. you can apply splash effects. and you can even control how dirty it gets.','Dirty Window is the initial project that inspired me to build [Natural Effects](/work/#natural-effects).'],
     film:{video:dirtyFilm,poster:dirtyFilmPoster},video:dirtyFilm,poster:dirtyFilmPoster,live:'/artwork/dirty-window/'},
   {id:'deskmate',title:'DeskMate',tagline:'A social map for working together.',video:deskmate,
+    film:{video:deskmate,poster:new URL('../../images/posters/f81c470f433a.jpg',import.meta.url).href},   // the demo, at the top of its reading
     sections:[
       {title:'It began with a saved list.',text:'I kept a list of places I liked to work from, but that personal curation was difficult to search and share. DeskMate grew from a simple need: make it easier to find a place that fits the way you want to work, and connect with people to work alongside.'},
       {title:'Designing a social map.',text:'I think of DeskMate as a social map, bringing places and people into the same context. Location gives someone a starting point; the atmosphere of a place and the possibility of company give them reasons to choose it. The design question is how to make those relationships easy to understand and act on.'},

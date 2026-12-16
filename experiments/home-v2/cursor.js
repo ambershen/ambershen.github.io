@@ -10,7 +10,7 @@
 // is a line to draw (nothing runs while the mouse is still).
 import { bakeWings, kindOf, STYLES, TEX } from './house.js';
 
-const VERSION = 7;                      // change to redraw every visitor's cursor
+const VERSION = 8;                      // change to redraw every visitor's cursor
 const BOX = 64;                         // CSS px: the largest a cursor may be everywhere (128 device px at 2x)
 const FOLD = Math.cos(0.15);            // the wings open, as the pointer held them (house.js: 'follow')
 const CLOSE = 1.6;                      // CSS px: slits narrower than twice this are closed before the rim is drawn
@@ -24,8 +24,9 @@ export function butterflyLook(n) {
   try { const kept = JSON.parse(localStorage.getItem(key)); if (kept?.normal) return kept; } catch {}
   const g = randomGene(n), tx = bakeWings(g), size = STYLES[kindOf(g)]?.size || 1;
   const fit = (BOX - 6) / (2.4 * FOLD);                     // the widest that still fits the box (each wing reaches 1.2 units out)
-  const scale = Math.min(23 * size, fit * 0.9), big = Math.min(scale * 1.18, fit);   // as big as the pointer was (house.js: size 0.32), a little bigger over a link
-  const look = { normal: picture(tx, scale), hover: picture(tx, big), scale, drop: DROP * scale, wash: washOf(tx) };
+  const scale = Math.min(23 * size, fit * 0.9);              // as big as the pointer was (house.js: size 0.32)
+  // over a link it perches: smaller and lighter, sitting just above the point, so the word under it stays readable
+  const look = { normal: picture(tx, scale), hover: perched(tx, scale * 0.74), scale, drop: DROP * scale, wash: washOf(tx) };
   try { localStorage.setItem(key, JSON.stringify(look)); } catch {}
   return look;
 }
@@ -37,7 +38,14 @@ function picture(tx, scale) {
   return { x1: render(tx, scale, ax, ay, 1), x2: render(tx, scale, ax, ay, 2), hot };
 }
 
-function render(tx, scale, ax, ay, pd) {
+// the butterfly sitting on the word: its tails just above the point, the wings a little see-through
+function perched(tx, scale) {
+  const ax = BOX / 2, ay = BOX / 2 - 0.25 * scale;
+  const hot = [Math.round(ax), Math.min(BOX - 1, Math.round(ay + 1.35 * scale))];
+  return { x1: render(tx, scale, ax, ay, 1, 0.78), x2: render(tx, scale, ax, ay, 2, 0.78), hot };
+}
+
+function render(tx, scale, ax, ay, pd, fade = 1) {
   const SS = 2, N = BOX * pd * SS, img = new ImageData(N, N), d = img.data, k = pd * SS;
   const [shapeF, shapeH] = tx.shape, D = tx.data;
   const lobeAt = (T, th) => T[Math.min(720, Math.max(0, Math.floor((th * 57.29578 + 90) * 4)))];
@@ -89,6 +97,7 @@ function render(tx, scale, ax, ay, pd) {
   ox.globalAlpha = 0.85; ring(16, RIM * pd, (dx, dy) => ox.drawImage(shut, dx, dy)); ox.globalAlpha = 1;                          // a hairline pale rim, for black
   ox.globalCompositeOperation = 'destination-out'; ox.drawImage(shut, 0, 0); ox.globalCompositeOperation = 'source-over';        // only outside the outline
   ox.drawImage(lo, 0, 0);
+  if (fade < 1) { const f = canvasOf(M), fx = f.getContext('2d'); fx.globalAlpha = fade; fx.drawImage(out, 0, 0); return f.toDataURL('image/png'); }
   return out.toDataURL('image/png');
 }
 const canvasOf = n => Object.assign(document.createElement('canvas'), { width: n, height: n });

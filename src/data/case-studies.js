@@ -140,15 +140,15 @@ export const caseStudies = [
         // In the space: the water room (ambershen/water-room, Dec 2026), photographed in the room by Amber. The words
         // follow that repository's README and Amber's own description of the two layers.
         {lead: 'In the space'},
-        'The water also fills a room, from one microphone, and it moves in two layers. Everything the microphone hears, people talking, music, footsteps, keeps the water gently in motion, like a sound visualizer. A voice up close is different: only someone speaking near the microphone, clearly louder than the room, is heard as a voice. Each phrase is sent to Fish Audio to be understood, and the water answers with the feeling in it. The room’s own level is learned in the first seconds and followed from then on, so the line a voice must cross moves with the crowd.',
-        {photos: [
-          {image: img(new URL('../../images/natural-expressions/water-space-0131.jpg', import.meta.url)), alt: 'Water ripples projected across the end wall of a long room, over a table set with flowers'},
-          {image: img(new URL('../../images/natural-expressions/water-space-0133.jpg', import.meta.url)), alt: 'The projected water from the head of the table'},
-        ]},
+        'The water also fills a room. One microphone listens, and the water moves in two layers.',
+        'Everything the microphone hears, people talking, music, footsteps, keeps the water gently in motion, like a sound visualizer. A voice up close is different: only someone speaking near the microphone, clearly louder than the room, is heard as a voice.',
+        'The two layers can be balanced against each other, so the water answers to the room it is in.',
+        {link: {label: 'The version for sound-visual installations', url: 'https://water-room-nine.vercel.app/'}},
         {loops: [
           {video: img(new URL('../../images/natural-expressions/water-space-room.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-room.jpg', import.meta.url)), alt: 'The water moving on the wall of the empty room'},
           {video: img(new URL('../../images/natural-expressions/water-space-people.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-people.jpg', import.meta.url)), alt: 'People in the room under the moving water'},
         ]},
+        {image: img(new URL('../../images/natural-expressions/water-space-0131.jpg', import.meta.url)), narrow: true, alt: 'Water ripples projected across the end wall of a long room, over a table set with flowers'},
       ]},
       {key: 'sand', label: 'Sand', toc: 'Sand · Storytelling', material: true, blocks: [
         {lead: 'From a temporary canvas to an infinite canvas'},

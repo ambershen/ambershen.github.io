@@ -46,8 +46,10 @@ export function caseView(p, opts = {}) {
       // the rail: that page's own contents, once it has drawn them (it waits for its catalog first)
       const build = () => {
         const links = [...doc.querySelectorAll('.cs-toc a')]; if (!links.length) return false;
-        const marks = links.map(a => ({ label: a.textContent, node: doc.getElementById(a.hash.slice(1)) })).filter(m => m.node);
-        if (marks.length < 2) { rail.style.visibility = 'hidden'; return true; }   // (one chapter: nothing to choose)
+        let marks = links.map(a => ({ label: a.textContent, node: doc.getElementById(a.hash.slice(1)) })).filter(m => m.node);
+        // one chapter (a material on its own, as Water): the rail lists the headings inside it instead
+        if (marks.length < 2) marks = [...doc.querySelectorAll('main .cs-lead, main h3')].filter(h => h.offsetParent && h.textContent.trim()).map(h => ({ label: h.textContent.trim(), node: h }));
+        if (marks.length < 2) { rail.style.visibility = 'hidden'; return true; }   // (nothing to choose)
         const y = m => read.getBoundingClientRect().top + m.node.getBoundingClientRect().top;   // where a chapter is on the screen
         marks.forEach(m => { const b = el('button', '', esc(m.label)); b.type = 'button'; b.onclick = () => scrollTo({ top: scrollY + y(m) - 96, behavior: 'smooth' }); m.btn = b; rail.append(b); });
         const mark = () => { if (!root.isConnected) return; let cur = marks[0]; for (const m of marks) if (y(m) < innerHeight * 0.4) cur = m; for (const m of marks) m.btn.setAttribute('aria-current', m === cur); };
@@ -56,7 +58,17 @@ export function caseView(p, opts = {}) {
       };
       if (!build()) { let n = 0; const t = setInterval(() => { if (build() || ++n > 40) clearInterval(t); }, 150); }
     });
-  } else if ((pb = projectBody(pr, p.line))) root.append(pb);
+  } else if ((pb = projectBody(pr, p.line))) {
+    // its sections' titles in a rail beside it, as a case study's chapters are
+    const heads = [...pb.querySelectorAll(':scope > section > h3')];
+    if (heads.length > 1) {
+      const body = el('div', 'case-body'), rail = el('nav', 'rail'); rail.setAttribute('aria-label', 'Chapters');
+      const marks = heads.map(h => { const b = el('button', '', h.innerHTML); b.type = 'button'; b.onclick = () => scrollTo({ top: scrollY + h.getBoundingClientRect().top - 96, behavior: 'smooth' }); rail.append(b); return { h, b }; });
+      const mark = () => { if (!root.isConnected) return; let cur = marks[0]; for (const m of marks) if (m.h.getBoundingClientRect().top < innerHeight * 0.4) cur = m; for (const m of marks) m.b.setAttribute('aria-current', m === cur); };
+      addEventListener('scroll', mark, { passive: true }); requestAnimationFrame(mark);
+      pb.style.marginTop = '0'; body.append(rail, pb); root.append(body);
+    } else root.append(pb);
+  }
   else {   // nothing to read yet: its picture stands in
     const stage = el('div', 'stage'), im = el('img'); im.src = p.poster; im.alt = ''; stage.append(im); root.append(stage);
     if (import.meta.env.DEV) root.append(el('p', 'case-none', 'To write: this entry has no case study yet.'));

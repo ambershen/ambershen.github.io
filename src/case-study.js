@@ -213,7 +213,7 @@ function block(b) {
     for (const p of b.photos) grid.append(media({image: p.image}, p.alt || ''));
     fig.append(grid);
   }
-  else if (b.image) fig.append(media({image:b.image},b.caption||''));
+  else if (b.image) fig.append(media({image:b.image},b.alt||b.caption||''));
   else if (b.video) { const v = media({video: b.video, poster: b.poster}, b.caption); v.preload = 'none'; fig.append(v); }
   else if (editing) fig.append(media({placeholder: b.placeholder}, ''));
   else return null;
