@@ -4,6 +4,7 @@ export const about = {
   intro: 'I work across engineering, design, product and storytelling.',
   sections: [
     {title: 'Experience', entries: [
+      ['2026 — Present', 'AphroLabs', 'Founder & CEO', 'Partner with AI startups as a creative technologist, making artworks, demos, and tutorials with their models. Built a self-evolving design agent for TouchDesigner with MiniMax and Nous Research models, and Robotic Anatomy with MiniMax and 1X. Advise AI startups on product and go-to-market, incubate products including DeskMate, and run a community for creative technologists.'],
       ['2026 — Present', 'Fish Audio', 'Member of Technical Staff', 'Design, build, and produce voice-model demos for language learning, AI hardware, and customer-support agents. Developed integration partnerships with Nous Research, Hugging Face, and OpenClaw. Led a creator partnership program for the Drama 3 launch, reaching 13M views and 9%+ revenue growth.'],
       // kept out of the record (only the highlights show); uncomment to bring back
       // ['2026', 'Macroscope', 'GTM', 'Led product launches including Cloud Agent Orchestration, a model-training collaboration with Fireworks AI, and the creative campaign for a16z Tech Week, increasing website traffic by 50% during the week.'],
@@ -27,7 +28,7 @@ export const about = {
       ['2018', 'University of Illinois at Urbana-Champaign', 'B.S. Mathematics and Computer Science, French Studies', ''],
     ]},
     {title: 'Award / Recognition', entries: [
-      ['', 'Fashion’s Future Voices', 'Business of Fashion', ''],
+      ['2016', 'Fashion’s Future Voices', 'Business of Fashion · one of 10 winners worldwide', ''],
     ]},
     {title: 'Communities', entries: []},
     {title: 'Awards & nominations', entries: []},
