@@ -10,13 +10,17 @@
 :root.dark{--ink:#eee8e4;--mut:#a99b8f;--line:#332c27}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
-main{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+main{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:14px}
 figure{margin:0}
+main[style*="--n: 1"] .tile{aspect-ratio:16/9}
 .tile{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--line);touch-action:none;cursor:crosshair}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 b{display:block;margin-top:10px;font-weight:600}
 span{display:block;color:var(--mut);font-size:13.5px}
-@media(max-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mute{position:absolute;right:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(20,16,14,.42);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+.mute:hover{background:rgba(20,16,14,.62)}
+.mute svg{width:16px;height:16px;display:block}
+@media(max-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main[style*="--n: 1"],main[style*="--n:1"]{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -31,7 +35,30 @@ const theme = () => { let t = null; try { t = parent.document.documentElement.da
   document.documentElement.classList.toggle('dark', t === 'dark' || new URLSearchParams(location.search).get('theme') === 'dark'); };
 theme();
 try { new MutationObserver(theme).observe(parent.document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); } catch {}
-for (const m of MATERIALS) {
+// ?only=sand or ?only=snow,fog: just those materials, side by side (one per section of the case study)
+const only = new URLSearchParams(location.search).get("only")?.split(",").filter(Boolean);
+const shown = only ? MATERIALS.filter(m => only.includes(m.id)) : MATERIALS;
+if (only) root.style.setProperty("--n", shown.length);
+// Sound is on: the first touch starts it (the pointer unlocks audio inside the gesture). The button in the corner mutes it.
+// (Fog ships no recordings, so it has no button.)
+const speaker = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+function addSound(m, s, tile) {
+  const make = () => m.sound(file => `./skills/${m.skill}/assets/sounds/${file}`, () => {});
+  let on = true, sound = make();
+  s.set({ sound });
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'mute';
+  const paint = () => { b.innerHTML = speaker(on); b.setAttribute('aria-pressed', String(!on)); b.setAttribute('aria-label', `${on ? 'Mute' : 'Unmute'} ${m.name.toLowerCase()}`); };
+  b.addEventListener('pointerdown', e => e.stopPropagation());
+  b.addEventListener('click', e => {
+    e.stopPropagation(); on = !on;
+    if (on) { sound = make(); sound.unlock(); s.set({ sound }); }
+    else { s.set({ sound: null }); sound?.destroy(); sound = null; }
+    paint();
+  });
+  paint(); tile.append(b);
+}
+for (const m of shown) {
   const fig = document.createElement('figure'), tile = document.createElement('div'), c = document.createElement('canvas');
   const name = document.createElement('b'), hint = document.createElement('span');
   tile.className = 'tile'; c.setAttribute('aria-label', `${m.name}. ${m.hint}`);
@@ -42,6 +69,7 @@ for (const m of MATERIALS) {
     if (m.view) s.setView(m.view(look.id));
     s.set(look.values);
     m.attach(s, c, () => ({}));
+    if (m.sound) addSound(m, s, tile);
   } catch (e) { hint.textContent = 'This material needs WebGL.'; }
 }
 if (host) {

@@ -225,6 +225,15 @@ html.fly dialog button, html.fly dialog a { cursor: pointer !important; }
 .proj iframe.live { aspect-ratio: 16 / 10; }
 .proj .film { margin-block: 8px 0; aspect-ratio: 16 / 9; }
 .proj figcaption { margin-top: 8px; color: var(--muted); font: 400 12.5px/1.5 var(--ui); }
+/* the door at the end of a piece: its own site's picture, and inside it the words to open it (as the case studies' doors) */
+.proj-door { position: relative; display: block; max-width: var(--col, 820px); aspect-ratio: 21 / 9; margin-top: clamp(48px, 6vw, 88px); overflow: hidden; border-radius: 12px; background: #000; color: #f6f1ec; text-decoration: none; isolation: isolate; }
+.proj .proj-door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: none; opacity: .8; transform: scale(1.02); transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.proj-door::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 140% at 0% 100%, rgba(0,0,0,.78) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,0) 70%); pointer-events: none; }
+.proj-door-label { position: absolute; left: clamp(20px, 4vw, 44px); bottom: clamp(18px, 3.5vw, 40px); z-index: 1; font: 400 clamp(28px, 3.6vw, 48px)/1.05 var(--serif); letter-spacing: -.005em; padding-bottom: 10px; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .6s cubic-bezier(.2,.7,.2,1); }
+.proj-door:hover img, .proj-door:focus-visible img { opacity: 1; transform: scale(1); }
+.proj-door:hover .proj-door-label, .proj-door:focus-visible .proj-door-label { background-size: 100% 1px; }
+.proj-door:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 760px) { .proj-door { aspect-ratio: 4 / 3; } }
 /* the slides of a deck: one row at a common height, each at its own shape; scroll sideways */
 .deck { display: flex; gap: 14px; margin: clamp(30px, 4vw, 50px) 0 0; padding-bottom: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
 .deck figure { flex: none; margin: 0; scroll-snap-align: start; }

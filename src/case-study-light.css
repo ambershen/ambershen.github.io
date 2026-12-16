@@ -446,6 +446,17 @@
 :root[data-theme=light] .cs-door a:focus-visible {
     outline: 2px solid var(--accent)
 }
+:root[data-theme=light] .cs-items {
+    color: var(--soft)
+}
+:root[data-theme=light] .cs-mute {
+    border: 0;
+    background: rgba(232,231,228,0.42);
+    color: #191816
+}
+:root[data-theme=light] .cs-mute:hover {
+    background: rgba(232,231,228,0.62)
+}
 
 /* Hand-tuned: a door shows the piece itself, which is made on black, so it stays dark on paper. */
 :root[data-theme=light] .cs-door a{background:#000;color:#f6f1ec}

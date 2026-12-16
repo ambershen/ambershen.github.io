@@ -361,7 +361,7 @@ main{container-type:inline-size}
 .cs-development-stages li{padding-left:0}
 .cs-editorial .cs-development-stages li.has-media{grid-template-columns:minmax(0,1fr);gap:18px}
 /* the few things wider than the column, centered on it */
-.cs-editorial :is(.cs-specimens,.cs-materials,.cs-applications,.cs-embed){width:var(--wide);max-width:none;margin-left:calc(50% - var(--wide) / 2);margin-right:0}
+.cs-editorial :is(.cs-specimens,.cs-materials,.cs-applications,.cs-embed){width:max(var(--wide),100%);max-width:none;margin-left:calc(50% - max(var(--wide),100%) / 2);margin-right:0}   /* never narrower than the text column */
 .cs-editorial .cs-materials{margin-bottom:clamp(64px,8cqi,96px)}
 .cs-editorial .cs-actions{gap:20px}
 .cs-editorial .cs-actions h4{font-size:21px;line-height:1.2}
@@ -378,7 +378,7 @@ main{container-type:inline-size}
 
 /* A door into a piece (a door block): the piece's own recording, on black in either theme, with its name across it */
 .cs-door{margin:40px 0 8px}
-.cs-editorial .cs-section .cs-door{width:var(--wide);max-width:none;margin-left:calc(50% - var(--wide) / 2);margin-right:0}
+.cs-editorial .cs-section .cs-door{width:max(var(--wide),100%);max-width:none;margin-left:calc(50% - max(var(--wide),100%) / 2);margin-right:0}
 .cs-door a{position:relative;display:block;aspect-ratio:21/9;overflow:hidden;border-radius:12px;background:#000;color:#f6f1ec;text-decoration:none;isolation:isolate}
 .cs-door .cs-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border:0;border-radius:0;opacity:.72;transform:scale(1.02);transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .cs-door a::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 140% at 0% 100%,rgba(0,0,0,.78) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 70%);pointer-events:none}
@@ -387,3 +387,24 @@ main{container-type:inline-size}
 .cs-door a:hover .cs-door-label,.cs-door a:focus-visible .cs-door-label{background-size:100% 1px}
 .cs-door a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:760px){.cs-door a{aspect-ratio:4/3}}
+
+/* A short list (an items block): bold titles running into their text */
+.cs-items{margin:0 0 24px;padding-left:1.4em;font-family:var(--read);font-size:inherit;line-height:1.75;color:var(--soft)}
+.cs-items li{margin:0 0 10px;padding-left:.2em}
+.cs-items strong{font-weight:600}
+.cs-editorial .cs-section .cs-items{max-width:720px}
+
+/* A longer note (small: true): italic at reading size, in Newsreader (Cormorant is for 28px and up) */
+.cs-editorial .cs-section .cs-note-small p{font-family:var(--read);font-size:clamp(18px,1.5vw,19px);line-height:1.6}
+
+/* A door with no words: the moving picture alone, without the dark corner */
+.cs-door a.cs-door-plain::after{display:none}
+.cs-door a.cs-door-plain .cs-media{opacity:.92}
+.cs-door a.cs-door-plain:hover .cs-media{opacity:1}
+
+/* A clip with its own sound, and its mute button in the corner */
+.cs-sounded{position:relative}
+.cs-sounded .cs-media{display:block;width:100%}
+.cs-mute{position:absolute;right:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(20,16,14,.42);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+.cs-mute:hover{background:rgba(20,16,14,.62)}
+.cs-mute svg{width:16px;height:16px;display:block}

@@ -57,8 +57,8 @@ export const leads = [
     links: [{ label: 'Read', url: '/work/#water-whisper-room' }, { label: 'Room', url: 'https://water-whisper-room.vercel.app/' }],
   },
   {
-    id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions', only: 'sand,ice',
-    title: 'Natural Effects as the New Brush',
+    id: 'natural-effects', n: 133, short: 'Natural Effects', slug: 'natural-expressions',
+    title: 'Natural Effects',
     kind: 'Open-source framework', form: 'Materials as interface',
     // (no question under the title: the reading opens with it)
     line: 'An open framework for water, ice, fog, sand and snow you can touch.',

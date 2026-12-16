@@ -53,6 +53,17 @@ function loop(src, poster, label) {
   return v;
 }
 
+// A clip with its own sound: it plays muted (browsers allow no sound before a tap); the button in its corner turns the sound on and off.
+const speakerIcon = on => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+function sounded(v) {
+  const box = el('div', 'cs-sounded'), b = el('button', 'cs-mute');
+  b.type = 'button';
+  const paint = () => { b.innerHTML = speakerIcon(!v.muted); b.setAttribute('aria-label', v.muted ? 'Play sound' : 'Mute'); b.setAttribute('aria-pressed', String(!v.muted)); };
+  b.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) v.play().catch(() => {}); paint(); });
+  paint(); box.append(v, b);
+  return box;
+}
+
 // Size a player from its poster so recordings keep their own proportions.
 function fitToPoster(v) {
   if (!v.poster) return;
@@ -123,8 +134,14 @@ function block(b) {
     return grid;
   }
   if (b.lead) return el('p', 'cs-lead', b.lead);
+  // A short list: each item's title in bold, its text running on from it (the text carries its own leading space or comma).
+  if (b.items) {
+    const list = el(b.ordered ? 'ol' : 'ul', 'cs-items');
+    for (const item of b.items) { const li = el('li'); li.append(el('strong', '', item.title), item.text || ''); list.append(li); }
+    return list;
+  }
   if (b.study) { const h = el('div', 'cs-study'); h.append(el('h3', '', b.study)); if (b.sub) h.append(el('span', '', b.sub)); return h; }
-  if (b.note) { const n = el('aside', 'cs-note'); n.append(el('h3', '', b.note), el('p', '', b.text)); return n; }
+  if (b.note) { const n = el('aside', b.small ? 'cs-note cs-note-small' : 'cs-note'); n.append(el('h3', '', b.note), el('p', '', b.text)); return n; }
   if (b.step) { const n = el('div', 'cs-step'); n.append(el('h3', '', b.step), el('p', '', b.text)); return n; }
   if (b.meta) return el('p', 'cs-meta', b.meta);
   if (b.context) {
@@ -206,7 +223,8 @@ function block(b) {
   if (b.door) {
     const figure = el('figure', 'cs-door'), a = el('a');
     a.href = b.door.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.append(loop(b.door.video, b.door.poster, ''), el('span', 'cs-door-label', b.door.label));
+    a.append(loop(b.door.video, b.door.poster, ''));
+    if (b.door.label) a.append(el('span', 'cs-door-label', b.door.label)); else { a.setAttribute('aria-label', b.door.title); a.classList.add('cs-door-plain'); }   // (no label: the picture alone is the door)
     figure.append(a);
     return figure;
   }
@@ -228,7 +246,7 @@ function block(b) {
   }
   else if (b.photos) { // upright photographs side by side
     const grid = el('div', 'cs-loops cs-photos');
-    for (const p of b.photos) grid.append(p.video ? loop(p.video, p.poster, p.alt) : media({image: p.image}, p.alt || ''));   // (a clip among them plays as a moving photograph)
+    for (const p of b.photos) grid.append(p.video ? (p.sound ? sounded(loop(p.video, p.poster, p.alt)) : loop(p.video, p.poster, p.alt)) : media({image: p.image}, p.alt || ''));   // (a clip among them plays as a moving photograph)
     fig.append(grid);
   }
   else if (b.image) fig.append(media({image:b.image},b.alt||b.caption||''));
@@ -248,15 +266,16 @@ if (!study) {
   if (parts?.length && study.materials) {
     const solo = parts.length === 1;
     study.materials = study.materials.filter(m => parts.includes(m.id));
-    study.chapters = study.chapters.filter(ch => ch.material ? parts.includes(ch.key) : !solo);
+    study.chapters = study.chapters.filter(ch => (ch.material ? parts.includes(ch.key) : !solo) && ch.only !== (solo ? 'full' : 'solo'));
     if (solo) { study.opening = null; main.classList.add('cs-solo'); }   // (its piece has its own title: the chapter's heading would repeat it)
-  }
+  } else if (study.chapters) study.chapters = study.chapters.filter(ch => ch.only !== 'solo');
+  // A chapter's `only`: 'solo' when it is shown only as a material on its own (?parts=water), 'full' only in the whole study.
   const hero = el('section', 'cs-hero');
   if (study.chapters) { // editorial layout: title, standfirst, then the chapters. No strip of year, medium and status, and no numbers.
     main.classList.add('cs-editorial');
     hero.append(el('h1', 'cs-title', study.title));
     if (study.tagline) hero.append(el('p', 'cs-tagline', study.tagline));
-    if (study.links[0]) { // the live demo, where a reader looks first
+    if (study.links[0] && study.demo !== false) { // the live demo, where a reader looks first (demo: false leaves it to the links at the end)
       const demo = el('a', 'cs-demo', study.links[0].label); demo.href = study.links[0].url; demo.target = '_blank'; demo.rel = 'noopener noreferrer';
       hero.append(demo);
     }
@@ -268,7 +287,7 @@ if (!study) {
       }
       hero.append(opening);
     }
-    if (study.materials?.length > 1) {
+    if (study.materials?.length > 1 && study.materialNav !== false) {
       const materials = el('nav', 'cs-materials');
       materials.setAttribute('aria-label', 'Explore the materials');
       for (const material of study.materials) {
@@ -309,7 +328,7 @@ if (!study) {
     if (part) {
       partCount += 1;
       const kind = study.materials?.find(m => m.id === ch.key)?.kind || ch.toc;
-      if (kind) sec.append(el('p', 'cs-part-label', kind));
+      if (kind && kind !== ch.label) sec.append(el('p', 'cs-part-label', kind));
       sec.append(el('h2', ch.label.length > 24 ? 'cs-part-title is-long' : 'cs-part-title', ch.label));
     } else {
       sec.append(el('h2', ch.label.length > 60 ? 'cs-h2-question' : '', ch.label));

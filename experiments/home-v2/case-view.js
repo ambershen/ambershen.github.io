@@ -29,7 +29,7 @@ export function caseView(p, opts = {}) {
   let pb = null;
   if (study) {
     const body = el('div', 'case-body'), rail = el('nav', 'rail'), read = el('iframe', 'read');
-    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed${p.only ? '&parts=' + p.only : ''}`;   // (only: the chapters of a shared page that are this piece's) read.setAttribute('scrolling', 'no');
+    rail.setAttribute('aria-label', 'Chapters'); read.title = p.title + ': the case study'; read.src = `/work/${p.slug}/?embed${p.only ? '&parts=' + p.only : ''}${import.meta.env.DEV && /[?&]preview=local/.test(location.search) ? '&preview=local' : ''}`;   // (only: the chapters of a shared page that are this piece's) read.setAttribute('scrolling', 'no');
     body.append(rail, read); root.append(body);
     read.addEventListener('load', () => {
       const doc = read.contentDocument; if (!doc) return;
@@ -121,6 +121,11 @@ function projectBody(pr, line) {
     const s = el('section', 'study'); s.append(el('p', 'mono', esc(st.kind || '')), el('h3', '', esc(st.title)));
     if (st.description) s.append(para(st.description));
     s.append(media(st)); body.append(s);
+  }
+  if (pr.door) {   // the way into the piece itself, at the end: its own picture, with the words to open it inside (as a case study's door)
+    const a = el('a', 'proj-door'); a.href = pr.door.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const img = el('img'); img.src = pr.door.image; img.alt = ''; img.loading = 'lazy';
+    a.append(img, el('span', 'proj-door-label', esc(pr.door.label))); body.append(a);
   }
   return body;
 }

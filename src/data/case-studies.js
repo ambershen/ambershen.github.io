@@ -150,37 +150,42 @@ export const caseStudies = [
       'All four Soft Matter typefaces are part of the commons under the SIL Open Font License. Each family comes in five weights. You can download the OpenType fonts or export the material lettering as PNGs and glyph packs.',
       {link:{label:'Download fonts',url:'https://softmatter.vercel.app/#typefaces',more:{label:'View on GitHub',url:'https://github.com/ambershen/softmatter'}}},
       {loops:[{video:img(new URL('../../images/soft-matter/flavors-3d.mp4',import.meta.url)),poster:img(new URL('../../images/soft-matter/flavors-3d.jpg',import.meta.url))}],caption:'Ganache in motion'},
-      {specimens:softMatterMedia,compact:true}
+      {specimens:softMatterMedia,compact:true},
+      {door:{label:'Open Soft Matter',url:'https://softmatter.vercel.app/',video:img(new URL('../../images/soft-matter/laundromat-card.mp4',import.meta.url)),poster:img(new URL('../../images/soft-matter/laundromat-card.jpg',import.meta.url))}},   // the laundromat film, at the end
     ]},
     chapters:[],links:[]
   },
   {
     slug: 'natural-expressions', // Keep the existing public URL.
-    title: 'Natural Effects as the New Brush',
+    // Text source: the "Natural Effects — case study copy" doc (Dec 2026). Each material carries its own live window
+    // (/artwork/natural-effects/?only=<id>). The long water chapter is Water Whisper Room's reading (?parts=water) only.
+    title: 'Natural Effects',
     year: '2026',
     medium: 'Creative coding · Interactive materials',
+    tagline: 'Turning the physics of natural materials into new ways to draw, speak and touch.',
     status: 'in-progress',
     thumb: ne.waterPoster,
     cover: false,
     materials: naturalMedia,
+    materialNav: false,   // each material has its own window in its section instead
+    demo: false,          // no link under the title
     opening: {
-      title: 'What if natural materials became a language for interaction?',
-      toc: 'The inquiry',
+      title: 'Nature keeps making temporary canvases.',
       blocks: [
-        'Natural Effects explores how the familiar behavior of a material can become a way to express something.',
-        {loops: [{video: ne.film, poster: ne.filmPoster}], caption: 'Five materials, each opened from its own folder: fog, ice, snow, sand and water.'},
-        'How can natural materials become a new canvas for self-expression, and how can that canvas be handed on?',
+        'Natural Effects began on a rainy drive. Watching the windshield wipers, I wondered whether an interface could answer the body the same way. That leads to [Dirty Window](https://ambershen.world/work/#dirty-window).',
+        'This project asks how the physical behaviour of a material can become a way to interact with a screen. I studied three states of matter: liquid, vapour and solid.',
+        {loops: [{video: ne.windowHeart, poster: ne.windowHeartPoster, alt: 'A heart drawn on a fogged window'}]},
       ],
     },
     gallery: [],
     sections: {},
     chapters: [
-      {key: 'drawing', label: 'It began with a drawing.', toc: 'The drawing', blocks: [
-        'I drew on a fogged window and watched the moisture gradually change the mark. Nature became a temporary canvas: a surface to draw on, with its own texture, movement, and sense of time.',
-        {loops: [{video: ne.windowHeart, poster: ne.windowHeartPoster}], caption: 'Drawing on a fogged window — the starting point.'},
-        'The window left me with a question: what makes a material feel like itself on a screen, and can that feeling be described precisely enough for someone else to rebuild it? I studied five materials (water, ice, fog, sand and snow), each tied to a place, and recorded how each one looks, answers to touch, makes a sound and recovers, including the versions that felt wrong.',
+      {key: 'water', label: 'Water', toc: 'Water · Ripples', material: true, only: 'full', blocks: [
+        'Water studies propagation. A voice, a hand in front of the camera, a key or a touch sets off ripples that spread, overlap and settle. Speech is tagged with emotion, so the feeling in a voice decides how its ripples move.',
+        {embed: {url: '/artwork/natural-effects/index.html?only=water', title: 'Water, live: drag, tap or curl a stroke'}},
+        'Learn more at [Water Whisper Room](https://ambershen.world/work/#water-whisper-room).',
       ]},
-      {key: 'water', label: 'Water', toc: 'Water · Voice', material: true, blocks: [
+      {key: 'water', label: 'Water', toc: 'Water · Voice', material: true, only: 'solo', blocks: [
         {lead: 'Where inner emotions become visible'},
         'I use the voice of water to retell human emotions. Spoken words become ripples that gather, spread, and gradually settle. The water gives a feeling its own movement and duration, making an inner emotion visible on a surface we can respond to.',
         {experience: {
@@ -213,80 +218,35 @@ export const caseStudies = [
         'Everything the microphone hears, people talking, music, footsteps, keeps the water gently in motion, like a sound visualizer. A voice up close is different: only someone speaking near the microphone, clearly louder than the room, is heard as a voice.',
         'The two layers can be balanced against each other, so the water answers to the room it is in.',
         {link: {label: 'The version for sound-visual installations', url: 'https://water-room-nine.vercel.app/'}},
-        {loops: [
-          {video: img(new URL('../../images/natural-expressions/water-space-room.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-room.jpg', import.meta.url)), alt: 'The water moving on the wall of the empty room'},
-          {video: img(new URL('../../images/natural-expressions/water-space-people.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-people.jpg', import.meta.url)), alt: 'People in the room under the moving water'},
+        {photos: [   // the room as a still (left), and moving with its own sound (right), both upright
+          {image: img(new URL('../../images/natural-expressions/water-space-0131.jpg', import.meta.url)), alt: 'Water ripples projected across the end wall of a long room, over a table set with flowers'},
+          {video: img(new URL('../../images/natural-expressions/water-space-room-sound.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-space-room.jpg', import.meta.url)), sound: true, alt: 'The water moving across the end wall of the room'},
         ]},
-        {image: img(new URL('../../images/natural-expressions/water-space-0131.jpg', import.meta.url)), narrow: true, alt: 'Water ripples projected across the end wall of a long room, over a table set with flowers'},
+        {lead: 'The Water Whisper Room'},
+        {door: {title: 'Enter the Water Whisper Room', url: 'https://water-whisper-room.vercel.app/', video: img(new URL('../../images/natural-expressions/water-ripple.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/water-ripple.jpg', import.meta.url))}},   // no words: the ripple alone
       ]},
-      {key: 'sand', label: 'Sand', toc: 'Sand · Storytelling', material: true, blocks: [
-        {lead: 'From a temporary canvas to an infinite canvas'},
-        'The story began with a drawing on a fogged window: a fleeting mark on a canvas that nature would eventually take back. I captured that temporary, ephemeral canvas and carried the idea into sand. Through sound and projected imagery, it becomes an infinite canvas for visuals and stories, able to hold another drawing, another rhythm, and another story.',
-        'I choose to tell art history through the agent’s act of drawing. Brush simulation gives the canvas its material behavior; BPM-driven visuals give it rhythm. The storyteller agent interprets artistic references and styles as sketches in the sand, making the audiovisual gallery a story told through marks.',
-        {experience: {
-          label: 'The interaction', video: ne.sand, poster: ne.sandPoster,
-          caption: 'Sand — drawing demonstration.',
-          actions: [
-            {title: 'Establish the rhythm', text: 'BPM provides the foundation for the beat visualization, connecting the music to movement on the sand.', phase: 'Beat visualization'},
-            {title: 'Draw a story', text: 'A storyteller agent draws sketches into the surface, informed by artistic learning and styles.', phase: 'Storyteller agent'},
-            {title: 'Watch the gallery unfold', text: 'Rhythm and drawing come together as an audiovisual sand gallery, exploring different artistic styles.', phase: 'Sand gallery visualization'},
-          ],
-          link: {label: 'Try the sand surface', url: 'https://naturaleffects.vercel.app/?mode=sand'},
-        }},
-        {interaction: {input: 'Music / BPM and artistic styles', mapping: 'Beat visualization and storyteller agent', output: 'An audiovisual sand gallery'}},
-        {context: {
-          title: 'A canvas for images and sound',
-          paragraphs: [
-            'Early drawings on stone and cave walls remind me that an image begins with a material. Sand carries that relationship into a surface that can be drawn, erased, and drawn again.',
-            'The temporary canvas becomes infinite through the images and sound it can carry. Sound gives the drawing a rhythm; projected imagery gives it a shared space. Each drawing can become part of a continuing audiovisual gallery.',
-          ],
-          references: [
-            {label: 'Blombos drawing · Natural History Museum', url: 'https://www.nhm.ac.uk/discover/news/2018/september/the-oldest-drawing-ever-found-is-a-stone-hashtag.html'},
-            {label: 'Mineral pigments · Lascaux', url: 'https://archeologie.culture.gouv.fr/lascaux/en/raw-materials'},
-          ],
-        }},
-        {development: {
-          title: 'From a sand brush to a gallery',
-          intro: 'The process starts with the temporary canvas and expands what it can hold: simulated material, musical rhythm, and agent-led stories, composed across artistic styles.',
-          stages: [
-            {title: 'Simulate the sand brush', text: 'I began with movement, brush shape, and gravity: a stroke displaces sand into a groove with raised edges. This initial simulation became the drawing tool for the gallery. I later exported the sand brush as a reusable skill, so its material behavior could carry into other experiments.', media: {video: ne.sandDraft, poster: ne.sandDraftPoster, caption: 'Early sand study — testing the brush and the marks it leaves.'}},
-            {title: 'Map music to the brush', text: 'BPM sets the pace of strokes and the scrolling canvas. Beats trigger new marks; volume and bass change simulated pressure and brush width. Drops introduce broader strokes, while quieter passages draw calmer patterns. Together, these mappings give the drawing a rhythm and a changing weight.'},
-            {title: 'Create the storyteller agent', text: 'I prototype the storyteller in Claude Code with skills for building a motif library, shaping a story, and composing connected scenes. The agent combines existing motifs with its own SVG strokes, then reviews rendered previews. These composed scenes become a scroll that the music brings to life.'},
-            {title: 'Compose the sand gallery', text: 'Combine the material, beat visualization, and agent-led drawing into an audiovisual gallery. Different artistic styles shape the sketches and the character of each visualization.'},
-          ],
-        }},
+      {key: 'sand', label: 'Sand', toc: 'Sand · The brush', material: true, blocks: [
+        'A sand mark is temporary. I wanted to see whether the canvas could become infinite instead: a surface that keeps scrolling and keeps holding the next drawing. Music sets the pace. Each beat starts a new mark, and the volume and bass change the pressure and width of the brush.',
+        {embed: {url: '/artwork/natural-effects/index.html?only=sand', title: 'Sand, live: draw a groove'}},
+        'Then the agent draws. I built a storyteller agent with its own initial ways of drawing, plus skills for building a library of motifs, shaping a story and composing connected scenes. It draws scenes from art history as strokes in the sand, checks each rendered preview, and the music carries them along the scroll as an audiovisual gallery.',
+        {video: ne.sand, poster: ne.sandPoster, caption: 'The storyteller agent drawing the sand gallery.'},
       ]},
-      {key: 'ice', label: 'Ice', toc: 'Ice · Touch', material: true, blocks: [
-        {lead: 'From a gentle touch to a growing fracture'},
-        'Ice makes effort visible. A light movement, repeated rubbing, and a sustained press each leave a different kind of mark, from a faint impression to a fractured surface.',
-        {experience: {
-          label: 'The interaction', video: ne.ice, poster: ne.icePoster,
-          caption: 'Ice prototype — faint friction marks, accumulated contact, and irregular fractures. Touch duration acts as a pressure proxy.',
-          actions: [
-            {title: 'Glide across', text: 'An ordinary movement leaves a soft, damp impression. It does not immediately break the ice.'},
-            {title: 'Rub and retrace', text: 'Slow, repeated passes build a faint mark through the frost. The trace gradually fades as the surface refrosts.'},
-            {title: 'Hold, then release', text: 'Near-stationary contact builds simulated load. Jagged cracks grow, accompanied by short fracture sounds. Growth stops on release; the damage remains.'},
-          ],
-          link: {label: 'Try the ice prototype', url: 'https://naturaleffects.vercel.app/?mode=ice'},
-        }},
-        {interaction: {input: 'Touchscreen or mouse contact', mapping: 'Motion, retracing, and contact duration', output: 'Faint marks and fractured ice'}},
-        {development: {
-          title: 'Developing the ice brush',
-          intro: 'The iterations focused on separating the sensation of writing from the sensation of breaking, so every touch does not produce the same response.',
-          stages: [
-            {title: 'Establish the material', text: 'Ice references guided a gray-white surface, cloudy frost, and connected irregular plates. Shared jagged boundaries let neighboring pieces fit together as seams open.'},
-            {title: 'Give friction a memory', text: 'Bright scratches and loose particles were replaced by faint, accumulated rubbing. Slow passes contribute more than fast ones; retracing increases visibility within a low opacity ceiling.'},
-            {title: 'Separate pressure from movement', text: 'Near-stationary contact builds load, while ordinary slow writing stays separate. Cracks branch over time. Continuous rubbing audio and sparse fracture events replace short, repeatedly triggered sounds.'},
-          ],
-          decision: {title: 'Effort comes from accumulation, not delay.', text: 'The contact tracks immediately. Resistance comes from how slowly a mark builds and how load accumulates before a fracture. Ordinary touch uses dwell as a pressure proxy, not a force sensor.'},
-        }},
-        {note: 'Ongoing exploration · Temperature', text: 'I am exploring temperature as another input: how could warmth trigger or change the fractures? Adding a temperature sensor is the next step in testing this interaction.'},
+      {key: 'snow-fog', label: 'Snow and fog', toc: 'Snow and fog', material: true, blocks: [
+        'Similarly, from sand I made snow and fog. Each forgets in its own way: falling snow covers the prints, and moisture clouds the glass again. Both can lie over a working page, so digging or wiping reveals the links beneath.',
+        {embed: {url: '/artwork/natural-effects/index.html?only=snow,fog', title: 'Snow and fog, live: dig, write or wipe'}},
       ]},
-      {key: 'tools', label: 'From a brush to a framework', toc: 'From brush to framework', blocks: [
-        {lead: 'A material study can become something other people build with.'},
-        'Once the five materials existed, I assembled each one into a skill: instructions a coding agent reads before it builds. A skill holds the material’s starter code (one JavaScript file with no dependencies, for mouse, touch and pen), a demo page, its sounds, and a written study of how the material looks, answers touch and recovers, including the versions I rejected, so an agent starts from what the studies found instead of from nothing. Two more skills work across all five: natural motion, which turns touch, a mouse or hands seen by a camera (MediaPipe) into one steady stroke, and temporary canvas, the fogged window as a principle: drawing and storytelling on surfaces that slowly forget. Together they are an open framework under the MIT licence, installed in Claude Code or Codex. Water also has a piece of its own, [Water Whisper Room](https://ambershen.world/work/#water-whisper-room).',
-        {embed: {url: '/artwork/natural-effects/', title: 'Natural Effects: water, ice, fog, sand and snow, live'}},
-        {link: {text: 'Touch, drag or hold on each material above. The gallery adds looks, sliders and sound, and writes the request for your coding agent.', label: 'Explore the Natural Effect skills', url: 'https://github.com/ambershen/natural-effect', more: {label: 'Try the materials', url: 'https://naturaleffects.vercel.app/'}}},
+      {key: 'ice', label: 'Ice', toc: 'Ice · Pressure', material: true, blocks: [
+        'Ice studies pressure. A light glide leaves a soft, damp impression. Rubbing the same place builds a faint mark that frosts over again. Holding still builds load until cracks branch out with a short fracture sound, and when the finger lifts, the cracks stop growing but stay.',
+        {embed: {url: '/artwork/natural-effects/index.html?only=ice', title: 'Ice, live: slide to rub, hold still to crack'}},
+        {note: 'Open question', small: true, text: 'A hand on real ice brings two things at once: pressure and warmth. If the ice moved off the screen onto another physical surface, such as a wooden board, with sensors for pressure and temperature, could the same fracture be felt again? And how would warmth change the way it breaks?'},
+      ]},
+      {key: 'tools', label: 'An open framework', toc: 'Open source', blocks: [
+        'I decomposed the materials in two steps:',
+        {items: [
+          {title: 'Reusable components', text: ' that simulate how nature answers touch, such as the ripple of water and the pressure of ice.'},
+          {title: 'Agent Skills for design', text: ', composed from those components to build new interactions.'},
+        ], ordered: true},
+        {door: {label: 'Explore the Natural Effect skills', url: 'https://github.com/ambershen/natural-effect', video: img(new URL('../../images/natural-expressions/natural-effects-cover.mp4', import.meta.url)), poster: img(new URL('../../images/natural-expressions/natural-effects-cover.jpg', import.meta.url))}},
       ]},
     ],
     links: [{label: 'Try the material prototypes', url: 'https://naturaleffects.vercel.app/'}, {label: 'Agent skills on GitHub', url: 'https://github.com/ambershen/natural-effect'}],
