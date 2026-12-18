@@ -94,6 +94,8 @@ const paintings=[
 const interactiveAssets=import.meta.glob('../../images/art-interactive/*.mp4',{eager:true,query:'?url',import:'default'});
 // (a film kept only in storage, not in the repo, is named with new URL(): the glob finds only files that are here)
 const interactive=[
+  {title:'M Pot',video:new URL('../../images/art-interactive/m-pot.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/m-pot-poster.jpg',import.meta.url).href,sound:true},
+  {title:'Koi Pond',video:new URL('../../images/art-interactive/koi-pond.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/koi-pond-poster.jpg',import.meta.url).href,sound:true},
   {title:'Ferrari',video:new URL('../../images/art-interactive/ferrari.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/ferrari-poster.jpg',import.meta.url).href,sound:true},
   {title:'The Persistence of Taste',video:new URL('../../images/art-interactive/the-persistence-of-taste.mp4',import.meta.url).href,poster:new URL('../../images/art-interactive/the-persistence-of-taste-poster.jpg',import.meta.url).href,sound:true},
   {title:'Places to Be',video:interactiveAssets['../../images/art-interactive/places_to_be.mp4'],description:'Interactive installation, 2025.'},

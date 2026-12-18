@@ -33,8 +33,8 @@ const spots = [];
 for (let by = 0; by < 2; by++) for (let bx = 0; bx < 2; bx++) {
   const order = pieces.map((_, i) => i);
   for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  // the first block opens with Calligramme in its middle cell and Looping Chapel beside it
-  if (!bx && !by) [['Calligramme', 0], ['Looping Chapel', 1]].forEach(([name, step]) => {
+  // the first block opens with Calligramme in its middle cell between M Pot and Koi Pond, and Looping Chapel under it
+  if (!bx && !by) [['Calligramme', 0], ['M Pot', -1], ['Koi Pond', 1], ['Looping Chapel', COLS]].forEach(([name, step]) => {
     const p = pieces.findIndex(it => it.title.startsWith(name)), at = Math.floor(ROWS / 2) * COLS + Math.floor(COLS / 2) + step;
     if (p < 0 || at >= order.length) return; const k = order.indexOf(p); [order[k], order[at]] = [order[at], order[k]];
   });
@@ -42,7 +42,7 @@ for (let by = 0; by < 2; by++) for (let bx = 0; bx < 2; bx++) {
     const c = k % COLS, r = Math.floor(k / COLS);
     const a = aspects[p];
     let w = ROOM_W * (0.42 + 0.58 * Math.pow(rnd(), 1.4)), h = w / a;   // mostly smaller, now and then one fills its cell
-    if (!bx && !by && /^(Calligramme|Looping Chapel)/.test(pieces[p].title)) { w = ROOM_W * 0.95; h = w / a; }   // the two the sheet opens on, at their fullest
+    if (!bx && !by && /^(Calligramme|Looping Chapel|M Pot|Koi Pond)/.test(pieces[p].title)) { w = ROOM_W * 0.95; h = w / a; }   // the ones the sheet opens on, at their fullest
     if (h > ROOM_H) { h = ROOM_H; w = h * a; }
     spots.push({ p, first: !bx && !by, layer: 1, w, h,
       x: bx * BW + (c + 0.5 + (r % 2) * 0.3) * CW + (rnd() - 0.5) * (ROOM_W - w), y: by * BH + (r + 0.5) * CH - 14 + (rnd() - 0.5) * (ROOM_H - h) });
