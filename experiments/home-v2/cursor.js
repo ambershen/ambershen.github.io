@@ -10,7 +10,7 @@
 // is a line to draw (nothing runs while the mouse is still).
 import { bakeWings, kindOf, STYLES, TEX } from './house.js';
 
-const VERSION = 8;                      // change to redraw every visitor's cursor
+const VERSION = 9;                      // change to redraw every visitor's cursor
 const BOX = 64;                         // CSS px: the largest a cursor may be everywhere (128 device px at 2x)
 const FOLD = Math.cos(0.15);            // the wings open, as the pointer held them (house.js: 'follow')
 const CLOSE = 1.6;                      // CSS px: slits narrower than twice this are closed before the rim is drawn
@@ -29,8 +29,9 @@ export function butterflyLook(n) {
   const g = randomGene(n), tx = bakeWings(g), size = STYLES[kindOf(g)]?.size || 1;
   const fit = (BOX - 6) / (2.4 * FOLD);                     // the widest that still fits the box (each wing reaches 1.2 units out)
   const scale = Math.min(23 * size, fit * 0.9);              // as big as the pointer was (house.js: size 0.32)
-  // over a link it perches: smaller and lighter, sitting just above the point, so the word under it stays readable
-  const look = { normal: picture(tx, scale), hover: perched(tx, scale * 0.74), scale, drop: DROP * scale, wash: washOf(tx) };
+  // over a link it is a little smaller and lighter, at the same point, so going onto a link it does not jump
+  const normal = picture(tx, scale);
+  const look = { normal, hover: perched(tx, scale * 0.86, normal.hot), scale, drop: DROP * scale, wash: washOf(tx) };
   try { localStorage.setItem(key, JSON.stringify(look)); } catch {}
   return look;
 }
@@ -42,11 +43,10 @@ function picture(tx, scale) {
   return { x1: render(tx, scale, ax, ay, 1), x2: render(tx, scale, ax, ay, 2), hot };
 }
 
-// the butterfly sitting on the word: its tails just above the point, the wings a little see-through
-function perched(tx, scale) {
-  const ax = BOX / 2, ay = BOX / 2 - 0.25 * scale;
-  const hot = [Math.round(ax), Math.min(BOX - 1, Math.round(ay + 1.35 * scale))];
-  return { x1: render(tx, scale, ax, ay, 1, 0.78), x2: render(tx, scale, ax, ay, 2, 0.78), hot };
+// over something to click: smaller, the wings a little see-through, its head on the same point as the ordinary one
+function perched(tx, scale, hot) {
+  const ax = BOX / 2, ay = hot[1] + DROP * scale;
+  return { x1: render(tx, scale, ax, ay, 1, 0.8), x2: render(tx, scale, ax, ay, 2, 0.8), hot: [...hot] };
 }
 
 function render(tx, scale, ax, ay, pd, fade = 1) {
@@ -125,7 +125,8 @@ export function cursorCss(look) {
     `cursor: url(${x1}) ${hx} ${hy}, auto !important; cursor: -webkit-image-set(url(${x1}) 1x, url(${x2}) 2x) ${hx} ${hy}, auto !important; cursor: image-set(url(${x1}) 1x, url(${x2}) 2x) ${hx} ${hy}, auto !important;`;
   return `html.fly, html.fly * { ${decl(look.normal)} }
 html.fly :is(a, button, summary, label, select, [role=button], [role=tab]), html.fly :is(a, button, summary) * { ${decl(look.hover)} }
-html.fly :is(textarea, input:not([type=button], [type=submit], [type=checkbox], [type=radio], [type=range])) { cursor: text !important; }`;
+html.fly :is(textarea, input:not([type=button], [type=submit], [type=checkbox], [type=radio], [type=range])) { cursor: text !important; }
+html.fly.fly-edge, html.fly.fly-edge *, html.fly.fly-edge :is(a, button, summary, label, [role=button], [role=tab]) { cursor: none !important; }   /* by the window's edges: the page draws it (page.js: companion) */`;
 }
 
 // ---- the line it leaves

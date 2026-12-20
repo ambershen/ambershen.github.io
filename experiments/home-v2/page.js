@@ -143,8 +143,25 @@ export function companion({ on = true } = {}) {
   let n = lastHatched() || 1;
   let look = null, css = '', line = null;
   const style = el('style'); document.head.append(style);
-  const root = document.documentElement, frames = [];
+  const root = document.documentElement, frames = [], docs = [document];
   if (on) root.classList.add('fly');
+  // Near the window's edges Chrome will not show a cursor picture bigger than 32px (it could cover the browser's
+  // own bar), and shows the arrow instead. There the system cursor is hidden and the same picture is drawn here,
+  // at the same point, so the butterfly never turns into the arrow.
+  const ghost = el('img', 'fly-ghost'); ghost.alt = ''; ghost.setAttribute('aria-hidden', 'true'); ghost.hidden = true; document.body.append(ghost);
+  let edge = false, ghostSrc = '';
+  const HOVER = 'a, button, summary, label, select, [role=button], [role=tab]';
+  const setEdge = v => { if (v === edge) return; edge = v; ghost.hidden = !v; for (const d of docs) d.documentElement?.classList.toggle('fly-edge', v); };
+  const place = (x, y, target) => {
+    if (!look || !root.classList.contains('fly') || target?.closest?.('dialog, textarea, input, select')) return setEdge(false);
+    const L = target?.closest?.(HOVER) ? look.hover : look.normal, [hx, hy] = L.hot, B = 64;
+    const W = root.clientWidth, H = root.clientHeight;
+    const near = x - hx < 1 || y - hy < 1 || x + B - hx > W - 1 || y + B - hy > H - 1;
+    setEdge(near);
+    if (!near) return;
+    if (ghostSrc !== L.x2) ghost.src = ghostSrc = L.x2;
+    ghost.style.transform = `translate(${x - hx}px, ${y - hy}px)`;
+  };
   const dress = l => {   // wear this butterfly: the cursor, and the colour of its line
     if (look) Object.assign(look, l); else look = l;
     style.textContent = css = cursorCss(look);
@@ -155,19 +172,39 @@ export function companion({ on = true } = {}) {
   let paused = false;
   // every point the mouse went through, not only one a frame, so a quick stroke is a smooth line
   const follow = (e, dx = 0, dy = 0) => {
-    if (!line || e.pointerType === 'touch' || paused || !root.classList.contains('fly') || e.target.closest?.('dialog')) return;
+    if (e.pointerType === 'touch') return;
+    place(e.clientX + dx, e.clientY + dy, e.target);
+    if (!line || paused || !root.classList.contains('fly') || e.target.closest?.('dialog')) return;
     const all = e.getCoalescedEvents?.();
     for (const p of all?.length ? all : [e]) line.add(p.clientX + dx, p.clientY + dy, p.timeStamp);
   };
   addEventListener('pointermove', e => follow(e), { passive: true });
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) setEdge(false); });   // out of the window (or into a frame, which picks it up)
+  // A page of this site shown in a frame (a case study's text, a live piece, a piece inside a case study): the same
+  // cursor there, and its moves drawn here. Frames from elsewhere (YouTube) keep their own.
+  const listened = new WeakSet();
+  const watch = (scope, at) => {
+    const hook = f => {
+      if (listened.has(f)) return; listened.add(f);
+      const go = () => { try { if (f.contentDocument?.documentElement) adopt(f, at); } catch { /* another origin */ } };
+      f.addEventListener('load', go); go();
+    };
+    scope.querySelectorAll('iframe').forEach(hook);
+    new MutationObserver(() => scope.querySelectorAll('iframe').forEach(hook)).observe(scope.body || scope, { childList: true, subtree: true });
+  };
+  function adopt(frame, at = () => [0, 0]) {
+    const doc = frame.contentDocument; if (!doc || docs.includes(doc) || doc.URL === 'about:blank') return;
+    docs.push(doc);
+    const st = Object.assign(doc.createElement('style'), { textContent: css }); (doc.head || doc.documentElement).append(st); frames.push(st);
+    doc.documentElement.classList.add('fly'); doc.documentElement.classList.toggle('fly-edge', edge);
+    const off = () => { const r = frame.getBoundingClientRect(), [bx, by] = at(); return [bx + r.left, by + r.top]; };
+    doc.addEventListener('pointermove', e => { const [ox, oy] = off(); follow(e, ox, oy); }, { passive: true });
+    doc.addEventListener('pointerout', e => { if (!e.relatedTarget) setEdge(false); });
+    if (doc.body) watch(doc, off); else doc.addEventListener('DOMContentLoaded', () => watch(doc, off));
+  }
+  watch(document, () => [0, 0]);
   return {
-    // A page of this site shown in a frame (a case study's text): the same cursor there, and its moves drawn here
-    adopt(frame) {
-      const doc = frame.contentDocument; if (!doc) return;
-      const st = Object.assign(doc.createElement('style'), { textContent: css }); doc.head.append(st); frames.push(st);
-      doc.documentElement.classList.add('fly');
-      doc.addEventListener('pointermove', e => { const r = frame.getBoundingClientRect(); follow(e, r.left, r.top); }, { passive: true });
-    },
+    adopt,
     point(x, y) { if (!paused && line) line.add(x, y); },   // something other than the mouse is pointing (a hand before the camera): the line follows it
     pause(v) { paused = v; if (v && line) line.clear(); },  // e.g. while a film plays
     on(v) { root.classList.toggle('fly', v); if (!v && line) line.clear(); },
